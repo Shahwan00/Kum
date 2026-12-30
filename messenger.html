@@ -392,6 +392,11 @@ if (Number.isInteger(unreadCount) && unreadCount > 0) {
 dtmdConversations.appendChild(row);
 });
 }
+try {
+  dtmdShowConversations(JSON.parse(localStorage.getItem("dtmdShareContacts") || "[]"));
+} catch {
+  dtmdConversations.textContent = "تعذّرت قراءة المحادثات.";
+}
 </script>
 
 </body>

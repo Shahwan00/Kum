@@ -602,10 +602,10 @@ transform: scale(1);
 <button
     type="button"
     class="dtmd-flag-button"
-    onclick="window.location.href='ezidi.html'"
+    onclick="window.location.href='file4.html'"
     aria-label="تعليم اللغة الإيزيدية">
 
- <img src="./5008.webp.webp" alt="Ezidi">
+ <span style="color:#075637;font-weight:bold">𐺩</span>
 </button>
 
     
@@ -1372,54 +1372,7 @@ button.onclick = function () {
 </script>
   
   
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const profileImage = document.getElementById("dtmdStoryProfileImage");
-  const profileName = document.getElementById("dtmdStoryProfileName");
-
-  const savedProfile = JSON.parse(
-    localStorage.getItem("dtmdProfile") || "{}"
-  );
-
-  if (profileImage && savedProfile.profileImage) {
-    profileImage.src = savedProfile.profileImage;
-  }
-
-  if (profileName && savedProfile.fullName) {
-    profileName.textContent = savedProfile.fullName;
-  }
-});
-</script>
-
-  
-  
-  
-  
-  
-</span>
-    </button>
-
-
-
-
-
-
-  </div>
-</section>
-
- 
-
- 
-
-
-
-
-
-
-
-
-  
-  <section id="feed" aria-label="المنشورات"></section>
+    <section id="feed" aria-label="المنشورات"></section>
   <script>
 document.addEventListener("DOMContentLoaded", async function () {
   const feed = document.getElementById("feed");
@@ -1429,8 +1382,19 @@ document.addEventListener("DOMContentLoaded", async function () {
     return;
   }
 
+  const syncEmpty = () => {
+    document.getElementById("feedEmpty").hidden = feed.childElementCount > 0;
+    const ids = new Set(Array.from(feed.children, card => card.dataset.postId));
+    DTMDPosts.visibleIds = ids;
+  };
+  new MutationObserver(syncEmpty).observe(feed, {childList:true});
   const posts = DTMDPosts.getPosts();
-await DTMDPosts.render(feed, posts, { showExpired: true });
+  await DTMDPosts.render(feed, posts, { showExpired: true });
+  const sharedId = new URLSearchParams(location.search).get("post");
+  if (sharedId) {
+    const target = Array.from(feed.children).find(card => card.dataset.postId === sharedId);
+    target?.scrollIntoView({block: "center"});
+  }
 });
 </script>
   <div class="empty-card" id="feedEmpty">
@@ -1440,14 +1404,14 @@ await DTMDPosts.render(feed, posts, { showExpired: true });
   </div>
 
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">
-    <button class="nav-item active" data-page="home"><span class="nav-icon">🏠</span><span>الرئيسية</span></button>
-    <button class="nav-item" data-page="search"><span class="nav-icon">⌕</span><span>بحث</span></button>
+    <button class="nav-item active" data-page="home" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="nav-icon">🏠</span><span>الرئيسية</span></button>
+    <button class="nav-item" data-page="search" onclick="location.href='search.html'"><span class="nav-icon">⌕</span><span>بحث</span></button>
     <button class="nav-item" type="button"
   onclick="window.location.href='create.html'">
   <span class="nav-icon">✚</span>
   <span>منشور</span>
 </button>
-    <button class="nav-item" data-page="live"><span class="nav-icon"><div></div>🎞</span><span>مباشر</span></button>
+    <button class="nav-item" data-page="live" onclick="location.href='live.html'"><span class="nav-icon"><div></div>🎞</span><span>مباشر</span></button>
     <button class="nav-item" type="button" onclick="window.location.href='profile.html'">
   <span class="nav-icon">⚖️</span>
   <span>حسابي</span>
@@ -1458,167 +1422,6 @@ await DTMDPosts.render(feed, posts, { showExpired: true });
 <div class="story-viewer" id="storyViewer" role="dialog" aria-modal="true" aria-label="عرض الحالة" tabindex="-1">
   <div class="story-viewer-card"><button class="story-viewer-close" id="storyViewerClose" type="button" aria-label="إغلاق">×</button><div class="story-viewer-title" id="storyViewerTitle"></div><div id="storyViewerContent"></div></div>
 </div>
-
-<script>
-/*
-  ربط البيانات:
-  - مرّر بيانات تطبيقك إلى setSocialData({ currentUser, stories, posts, unreadMessages, unreadNotifications })
-  - أو أرسل حدثًا: window.dispatchEvent(new CustomEvent('social:data', { detail: data }))
-  - لا توجد أسماء أو منشورات أو حالات شخصية ثابتة داخل هذه الصفحة.
-*/
-(() => {
-  const storiesList = $('dtmdStoriesList');
-  function postCard(post) {
-    const article = document.createElement('article');
-    article.className = 'post';
-    article.dataset.search = `${post.author?.name || ''} ${post.text || ''}`.toLocaleLowerCase();
-    const author = post.author || {};
-    const liked = Boolean(post.likedByMe);
-    article.innerHTML = `
-      <div class="post-head">
-        ${avatarMarkup(author)}
-        <div class="post-user"><div class="post-name">${safe(author.name || '')}</div>
-          <div class="post-meta">${safe(post.timeLabel || '')}${post.visibility ? ' · ' + safe(post.visibility) : ''}</div>
-        </div>
-        <button class="more" type="button" aria-label="خيارات المنشور">···</button>
-      </div>
-      ${post.text ? `<div class="post-text">${safe(post.text)}</div>` : ''}
-      ${post.image ? `<img class="post-media" src="${safe(post.image)}" alt="" loading="lazy">` : ''}
-      <div class="post-actions">
-        <button class="action like-btn ${liked ? 'liked' : ''}" type="button" aria-pressed="${liked}"><span>${liked ? '💚' : '♡'}</span><span class="like-count">${Number(post.likes) || 0}</span></button>
-        <button class="action comment-btn" type="button"><span>▢</span><span>${Number(post.comments) || 0}</span></button>
-        <button class="action share-btn" type="button"><span>↗</span><span>${Number(post.shares) || 0}</span></button>
-        <button class="action bookmark" type="button" aria-label="حفظ المنشور">♧</button>
-      </div>`;
-    article.querySelector('.like-btn').addEventListener('click', (e) => {
-      const btn = e.currentTarget;
-      const nextLiked = btn.getAttribute('aria-pressed') !== 'true';
-      btn.setAttribute('aria-pressed', String(nextLiked));
-      btn.classList.toggle('liked', nextLiked);
-      btn.querySelector('span').textContent = nextLiked ? '♥' : '♡';
-      const count = btn.querySelector('.like-count');
-      count.textContent = Math.max(0, (Number(count.textContent) || 0) + (nextLiked ? 1 : -1));
-      window.dispatchEvent(new CustomEvent('social:like', { detail: { postId: post.id, liked: nextLiked } }));
-    });
-    article.querySelector('.comment-btn').addEventListener('click', () => {
-  if (window.DTMDComments) {
-    window.DTMDComments.open(post);
-  } else {
-    console.error("ملف التعليقات غير محمّل");
-  }
-});
-    article.querySelector('.share-btn').addEventListener('click', async () => {
-      try {
-        if (navigator.share) await navigator.share({ text: post.text || '', url: post.url || location.href });
-        else { await navigator.clipboard.writeText(post.url || location.href); showToast('تم نسخ الرابط'); }
-      } catch (_) {}
-      window.dispatchEvent(new CustomEvent('social:share', { detail: post }));
-    });
-    article.querySelector('.bookmark').addEventListener('click', () => {
-      const btn = article.querySelector('.bookmark'); btn.textContent = btn.textContent === '♧' ? '♥' : '♧';
-      window.dispatchEvent(new CustomEvent('social:bookmark', { detail: post }));
-    });
-    article.querySelector('.more').addEventListener('click', () =>
-      window.dispatchEvent(new CustomEvent('social:post-menu', { detail: post })));
-    return article;
-  }
-
-  function renderFeed() {
-    // عرض المنشورات مسؤول عنه DTMDPosts
-    const posts = (Array.isArray(data.posts) ? data.posts : []).filter(post =>
-      !searchTerm || `${post.author?.name || ''} ${post.text || ''}`.toLocaleLowerCase().includes(searchTerm));
-    $('feedEmpty').hidden = posts.length > 0;
-    if (!posts.length && searchTerm) {
-      $('feedEmpty').hidden = false;
-      $('feedEmpty').querySelector('strong').textContent = 'لا توجد نتائج';
-      $('feedEmpty').lastChild.textContent = 'جرّب كلمة بحث أخرى.';
-    } else {
-      $('feedEmpty').querySelector('strong').textContent = 'لا توجد منشورات للعرض بعد';
-      $('feedEmpty').lastChild.textContent = 'ستظهر هنا المنشورات التي تصل من تطبيقك.';
-    }
-    posts.forEach(post => feed.appendChild(postCard(post)));
-  }
-
-  function setSocialData(next = {}) {
-    data = {
-      ...data, ...next,
-      stories: Array.isArray(next.stories) ? next.stories : data.stories,
-      posts: Array.isArray(next.posts) ? next.posts : data.posts
-    };
-    if (data.currentUser?.avatar) {
-      $('currentUserAvatar').src = data.currentUser.avatar;
-      $('currentUserAvatar').hidden = false; $('currentUserFallback').hidden = true;
-    }
-    if (data.appName) $('appBrand').textContent = data.appName;
-    setBadge('messageBadge', data.unreadMessages);
-    setBadge('notificationBadge', data.unreadNotifications);
-    renderStories(); renderFeed();
-  }
-  window.setSocialData = setSocialData;
-  window.addEventListener('social:data', e => setSocialData(e.detail || {}));
-
-  $('searchInput').addEventListener('input', e => {
-    searchTerm = e.target.value.trim().toLocaleLowerCase();
-    renderFeed();
-  });
-  $('composerForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const text = $('postInput').value.trim();
-    if (!text) { showToast('اكتب شيئًا أولًا.'); return; }
-    const draft = { text, author: data.currentUser || {}, timeLabel: 'الآن', likes: 0, comments: 0, shares: 0 };
-    window.dispatchEvent(new CustomEvent('social:create-post', { detail: draft }));
-    showToast('تم تجهيز المنشور — اربط الحدث بخادم تطبيقك للحفظ.');
-    $('postInput').value = '';
-  });
-  
-  
-  
-  const languageBtn = $('languageBtn');
-
-if (languageBtn) {
-  languageBtn.addEventListener('click', () => {
-  
-  
-  
-  
-  
-  
-   window.dispatchEvent(new Event('social:open-english-language'));
-  $('messagesBtn').addEventListener('click', () => window.dispatchEvent(new Event('social:open-messages')));
-  $('notificationsBtn').addEventListener('click', () => window.dispatchEvent(new Event('social:open-notifications')));
-  document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b === btn));
-    const page = btn.dataset.page;
-    if (page === 'create') $('postInput').focus();
-    else if (page === 'search') $('searchInput').focus();
-    else window.dispatchEvent(new CustomEvent('social:navigate', { detail: { page } }));
-  }));
-
-  }));
-
-</script>
-
-
-
-<script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</script>
-
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -1896,6 +1699,7 @@ html, body {
 <script src="video-feed.js"></script>
 </body>
 </html>
+
 
 
 

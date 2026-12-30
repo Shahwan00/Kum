@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منشور جديد</title>
+<link rel="stylesheet" href="local-pages.css">
+<main>
+  <a href="main.html">العودة للرئيسية</a>
+  <h1>منشور جديد</h1>
+  <p>يظهر المنشور على هذا الجهاز فقط.</p>
+  <form>
+    <textarea aria-label="نص المنشور" rows="6" placeholder="ماذا تريد أن تشارك؟" maxlength="5000"></textarea>
+    <label>صورة أو فيديو اختياري<input type="file" accept="image/*,video/*"></label>
+    <button>نشر</button>
+    <output role="status"></output>
+  </form>
+</main>
+<script src="posts.js"></script>
+<script>
+function storeMedia(id, blob) {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open("DTMD_Local_DB");
+    req.onupgradeneeded = () => req.result.createObjectStore("media", {keyPath:"id"});
+    req.onerror = () => reject(req.error);
+    req.onsuccess = () => {
+      const db = req.result;
+      try {
+        const tx = db.transaction("media", "readwrite");
+        tx.oncomplete = resolve;
+        tx.onabort = () => reject(tx.error);
+        const store = tx.objectStore("media");
+        if (!blob) store.delete(id);
+        else if (store.keyPath === null) store.put({id,blob}, id);
+        else store.put({id,blob});
+      } catch (error) { reject(error); }
+      finally { db.close(); }
+    };
+  });
+}
+document.querySelector("form").onsubmit = async function(event) {
+  event.preventDefault();
+  const output = this.querySelector("output");
+  const button = this.querySelector("button");
+  const text = this.querySelector("textarea").value.trim();
+  const file = this.querySelector("input").files[0];
+  if (button.disabled) return;
+  if (!text && !file) return output.textContent = "اكتب نصاً أو اختر ملفاً.";
+  if (file && !/^(image|video)\//.test(file.type)) return output.textContent = "اختر صورة أو فيديو.";
+  button.disabled = true;
+  let storedId;
+  try {
+    const {id,username,fullName} = JSON.parse(localStorage.getItem("dtmdProfile") || "{}");
+    if (!username) return output.textContent = "سجّل الدخول أولاً.";
+    const post = {id:crypto.randomUUID(),author:{id,username,fullName},text,
+      createdAt:Date.now(),likes:0,comments:0};
+    if (file) {
+      await storeMedia(post.id,file);
+      storedId = post.mediaId = post.id;
+      post.mediaType = file.type;
+    }
+    DTMDPosts.savePosts([post,...DTMDPosts.getPosts()]);
+    location.replace("main.html?post=" + post.id);
+  } catch {
+    if (storedId) await storeMedia(storedId,null).catch(() => {});
+    output.textContent = "تعذّر حفظ المنشور. تحقق من مساحة التخزين وافتح الموقع عبر HTTPS.";
+  } finally { button.disabled = false; }
+};
+</script>
+</html>

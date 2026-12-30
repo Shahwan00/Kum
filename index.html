@@ -1432,6 +1432,7 @@ and (max-width:900px){
 
 </style>
 
+<script src="local-auth.js"></script>
 </head>
 
 
@@ -2446,8 +2447,11 @@ and (max-width:900px){
 */
 
 
-const STORAGE_KEY =
-    "dtmdProfile";
+const today = new Date();
+today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+document.getElementById("birthday").max = today.toISOString().slice(0,10);
+
+
 
 
 let selectedProfileImage = "";
@@ -3361,7 +3365,7 @@ document.getElementById(
             );
 
 
-        if(this.value){
+        if(this.value && this.value <= this.max){
 
             message.textContent =
                 "✓ تاريخ الميلاد مكتمل.";
@@ -3377,7 +3381,7 @@ document.getElementById(
         }else{
 
             message.textContent =
-                "رجاءً أدخل تاريخ الميلاد.";
+                "أدخل تاريخ ميلاد صحيحاً لا يتجاوز اليوم.";
 
             message.className =
                 "validation bad";
@@ -3664,7 +3668,7 @@ function updateProgress(){
 
         document.getElementById(
             "birthday"
-        ).value,
+        ).value && document.getElementById("birthday").validity.valid,
 
         document.getElementById(
             "maritalStatus"
@@ -3686,9 +3690,6 @@ function updateProgress(){
             "profession"
         ).value.trim(),
 
-        document.getElementById(
-            "bio"
-        ).value.trim(),
 
         document.getElementById(
             "ezidiClass"
@@ -3698,7 +3699,7 @@ function updateProgress(){
             "community"
         ).value,
 
-        collectLanguages().length > 0
+        collectLanguages().length > 0 && collectLanguages().length === document.querySelectorAll(".language-row").length
 
     ];
 
@@ -3878,7 +3879,7 @@ function focusElement(id){
    REGISTER ACCOUNT
 ========================================================= */
 
-function registerAccount(){
+async function registerAccount(){
 
     const fullName =
         document.getElementById(
@@ -4063,11 +4064,11 @@ function registerAccount(){
 
 
 
-    if(!birthday){
+    if(!birthday || birthday > document.getElementById("birthday").max){
 
         showValidation(
             "birthdayMessage",
-            "رجاءً أدخل تاريخ الميلاد."
+            "أدخل تاريخ ميلاد صحيحاً لا يتجاوز اليوم."
         );
 
         focusElement("birthday");
@@ -4342,44 +4343,18 @@ function registerAccount(){
        مؤقت للتجربة المحلية فقط
     ===================================================== */
 
-    const auth = {
-
-        email:
-            email,
-
-        password:
-            password
-
-    };
-
-
-
-    /* =====================================================
-       SAVE PROFILE
-    ===================================================== */
-
+    if (!globalThis.crypto?.subtle) {
+        alert("افتح التطبيق عبر HTTPS لإنشاء الحساب.");
+        return;
+    }
+    const button = document.getElementById("registerButton");
+    if (button.disabled) return;
+    button.disabled = true;
     try{
-
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(profile)
-        );
-
-
-        localStorage.setItem(
-            "dtmdAuth",
-            JSON.stringify(auth)
-        );
-
-
-        localStorage.setItem(
-            "dtmdLoggedIn",
-            "true"
-        );
-
-
+        const auth = await localAuth.create(email,password);
+        localAuth.saveAccount(profile, auth, true);
     }catch(error){
-
+        button.disabled = false;
         alert(
             "تعذر حفظ الحساب. حاول استخدام صورة أصغر."
         );
@@ -4392,16 +4367,6 @@ function registerAccount(){
     /* =====================================================
        SUCCESS
     ===================================================== */
-
-    const button =
-        document.getElementById(
-            "registerButton"
-        );
-
-
-    button.disabled =
-        true;
-
 
     button.textContent =
         "✓ تم إنشاء الحساب";
@@ -4441,7 +4406,7 @@ function showLogin(){
    LOGIN
 ========================================================= */
 
-function loginAccount(){
+async function loginAccount(){
 
     const email =
         document.getElementById(
@@ -4502,18 +4467,17 @@ function loginAccount(){
 
 
 
-    if(
-        email === auth.email
-        &&
-        password === auth.password
-    ){
-
-        localStorage.setItem(
-            "dtmdLoggedIn",
-            "true"
-        );
-
-
+    try {
+        if (!email || email.toLowerCase() !== auth.email.toLowerCase() ||
+            !await localAuth.matches(auth, password)) {
+            message.textContent = "✕ البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+            message.className = "login-message bad";
+            return;
+        }
+        if (!auth.hash && globalThis.crypto?.subtle) {
+            localStorage.setItem("dtmdAuth", JSON.stringify(await localAuth.create(auth.email, password)));
+        }
+        localStorage.setItem("dtmdLoggedIn", "true");
         message.textContent =
             "✓ تم تسجيل الدخول بنجاح.";
 
@@ -4531,10 +4495,8 @@ function loginAccount(){
             600
         );
 
-    }else{
-
-        message.textContent =
-            "✕ البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+    }catch{
+        message.textContent = "تعذّر تسجيل الدخول. تحقق من التخزين واتصال HTTPS.";
 
         message.className =
             "login-message bad";

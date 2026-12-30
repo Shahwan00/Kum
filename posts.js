@@ -454,9 +454,8 @@ document.addEventListener("click", event => {
   // قراءة المنشورات
   getPosts() {
     try {
-      return JSON.parse(
-        localStorage.getItem("dtmdPosts") || "[]"
-      );
+      const posts = JSON.parse(localStorage.getItem("dtmdPosts") || "[]");
+      return Array.isArray(posts) ? posts : [];
     } catch {
       return [];
     }
@@ -553,6 +552,7 @@ savePosts(posts) {
           const db = request.result;
 
           if (!db.objectStoreNames.contains("media")) {
+            db.close();
             resolve(null);
             return;
           }
@@ -584,6 +584,7 @@ savePosts(posts) {
             };
 
             getRequest.onerror = () => resolve(null);
+            db.close();
           } catch {
             resolve(null);
           }
@@ -1753,6 +1754,7 @@ async render(container, posts, options = {}) {
   }
 
 
+  if (container.id === "feed") this.feedPosts = visiblePosts;
   for (const post of visiblePosts) {
     const card = await this.create(post, options);
 
@@ -1798,7 +1800,12 @@ const authorHeader = document.createElement("div");
 authorHeader.className = "post-author";
 
 const authorImage = document.createElement("img");
-authorImage.src = currentProfile.profileImage || "";
+card.dataset.postId = String(post.id);
+card.dataset.author = author.username || "";
+const own = author.username && author.username === currentProfile.username;
+const avatar = own ? currentProfile.profileImage : author.avatarUrl || author.profileImage;
+if (avatar) authorImage.src = avatar;
+else authorImage.hidden = true;
 authorImage.alt = "صورة البروفايل";
 
 
@@ -1829,10 +1836,9 @@ authorImage.style.outline = "none";
 authorImage.style.webkitTapHighlightColor = "transparent";
 
 authorImage.addEventListener("click", () => {
-  if (!author.username) return;
-
-  window.location.href =
-    "profile.html?username=" + encodeURIComponent(author.username);
+  const userId = author.id || author.userId || author.username;
+  if (own) location.href = "profile.html";
+  else if (userId) location.href = "user-profile.html?id=" + encodeURIComponent(userId);
 });
 
 
@@ -1842,7 +1848,7 @@ authorImage.addEventListener("click", () => {
 
 
 const authorName = document.createElement("span");
-authorName.textContent = author.fullName || currentProfile.fullName || "مستخدم DTMD";
+authorName.textContent = (own && currentProfile.fullName) || author.fullName || author.username || "مستخدم DTMD";
 
 
 
@@ -2292,14 +2298,14 @@ moreMenu.appendChild(closeMenuButton);
 
 
 
-const currentUsername = currentProfile.username || "";
+const currentUsername = currentProfile.username || "guest";
 
 const oldProfilePosts = Array.isArray(currentProfile.posts)
   ? currentProfile.posts
   : [];
 
 const isMyPost =
-  post.author?.username === currentUsername ||
+  (currentProfile.username && post.author?.username === currentUsername) ||
   oldProfilePosts.some(
     oldPost => String(oldPost.id) === String(post.id)
   );
@@ -2503,7 +2509,12 @@ menuOptions.forEach(option => {
           );
         }
 
-        card.remove();
+        const container = card.parentElement;
+        if (container) {
+          for (const item of Array.from(container.children)) {
+            if (item.dataset.author === blockedUsername) item.remove();
+          }
+        }
       }
     }
 

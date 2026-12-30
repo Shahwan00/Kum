@@ -218,6 +218,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
  .value{max-width:100%;text-align:right}.avatar-change{font-size:9px}
 }
 </style>
+<script src="local-auth.js"></script>
 </head>
 <body>
 
@@ -372,7 +373,7 @@ function defaults(){
   profession:"",motherTongue:"Ezidisch",ezidiClass:"",
   profileImage:"",profileImageChangedAt:0,
   maritalStatusChangedAt:0,posts:[],followersCount:0,followingCount:0,
-  friendsVisible:true,password:"123456"
+  friendsVisible:true
  };
 }
 
@@ -380,6 +381,7 @@ function load(){
  try{
   profile=JSON.parse(localStorage.getItem(KEY))||defaults();
  }catch(e){profile=defaults()}
+ delete profile.password;
  normalize(); render();
 }
 
@@ -604,10 +606,13 @@ function saveProfile(){
  if(changed&&last&&Date.now()-last<limit){
   toast("💍 لا يمكنك تغيير الحالة الاجتماعية الآن");return;
  }
+ const email=document.getElementById("eEmail").value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast("البريد الإلكتروني غير صحيح");return}
+ const previous={...profile};
  profile.fullName=document.getElementById("eName").value.trim()||profile.fullName;
  profile.username=document.getElementById("eUsername").value.trim().replace(/^@/,"")||profile.username;
  profile.bio=document.getElementById("eBio").value.trim();
- profile.email=document.getElementById("eEmail").value.trim();
+ profile.email=email;
  profile.birthday=document.getElementById("eBirthday").value;
  profile.gender=document.getElementById("eGender").value;
  profile.country=document.getElementById("eCountry").value.trim();
@@ -615,7 +620,11 @@ function saveProfile(){
  profile.profession=document.getElementById("eProfession").value.trim();
  profile.motherTongue="Ezidisch";
  if(changed){profile.maritalStatus=newMarital;profile.maritalStatusChangedAt=Date.now()}
- save();render();closeEdit();showInfo();toast("✓ تم حفظ التغييرات");
+ try {
+  const auth=JSON.parse(localStorage.getItem("dtmdAuth"));
+  localAuth.saveAccount(profile, auth && {...auth,email});
+ } catch { profile=previous; toast("تعذر حفظ البيانات");return }
+ render();closeEdit();showInfo();toast("✓ تم حفظ التغييرات");
 }
 
 function chooseProfileImage(){
@@ -656,17 +665,21 @@ function updateToggle(){
  b.classList.toggle("on",profile.friendsVisible!==false);
 }
 
-function changePassword(){
+async function changePassword(){
+ try {
+ const auth = JSON.parse(localStorage.getItem("dtmdAuth"));
  closeSettings();
  const old=prompt("أدخل كلمة المرور الحالية:");
  if(old===null)return;
- if(old!==profile.password){toast("كلمة المرور الحالية غير صحيحة");return}
+ if(!auth || !await localAuth.matches(auth,old)){toast("كلمة المرور الحالية غير صحيحة");return}
  const n=prompt("كلمة المرور الجديدة:");
  if(n===null)return;
  if(n.length<6){toast("كلمة المرور 6 أحرف على الأقل");return}
  const c=prompt("أعد كتابة كلمة المرور:");
  if(n!==c){toast("كلمتا المرور غير متطابقتين");return}
- profile.password=n;save();toast("🔐 تم تغيير كلمة المرور");
+ localStorage.setItem("dtmdAuth",JSON.stringify(await localAuth.create(auth.email,n)));
+ toast("🔐 تم تغيير كلمة المرور");
+ } catch {toast("تعذر تغيير كلمة المرور على هذا الجهاز")}
 }
 
 function openPostMenu(button,index){
@@ -738,8 +751,8 @@ function closeViewer(e){
  document.getElementById("viewer").classList.remove("active");document.body.style.overflow="";
 }
 
-function goHome(){window.location.href="Mian.html"}
-function logout(){if(confirm("هل تريد تسجيل الخروج؟"))window.location.href="index.html"}
+function goHome(){window.location.href="main.html"}
+function logout(){if(confirm("هل تريد تسجيل الخروج؟")){localStorage.removeItem("dtmdLoggedIn");location.replace("index.html")}}
 
 function fmt(n){
  n=Number(n)||0;

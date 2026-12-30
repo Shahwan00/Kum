@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحادثة المحلية</title>
+<link rel="stylesheet" href="local-pages.css">
+<main>
+  <a href="messenger.html">الرسائل</a>
+  <h1>المحادثة</h1>
+  <p>هذه الرسائل محفوظة على جهازك فقط. الإرسال إلى الطرف الآخر يحتاج إلى خادم.</p>
+  <section></section>
+  <form>
+    <textarea rows="3" required maxlength="4000" aria-label="نص الرسالة"></textarea>
+    <button>حفظ محلياً</button>
+    <output role="status"></output>
+  </form>
+</main>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const key = "dtmd-chat-" + id;
+const form = document.querySelector("form");
+const field = form.querySelector("textarea");
+const output = form.querySelector("output");
+const list = document.querySelector("section");
+function read(key) {
+  const values = JSON.parse(localStorage.getItem(key) || "[]");
+  if (!Array.isArray(values)) throw new Error();
+  return values;
+}
+function render(messages) {
+  list.replaceChildren();
+  for (const message of messages) {
+    const row = document.createElement("article");
+    row.textContent = message.text;
+    if (message.sharedPostId) {
+      const link = document.createElement("a");
+      link.href = "main.html?post=" + encodeURIComponent(message.sharedPostId);
+      link.textContent = "فتح المنشور";
+      row.append(document.createElement("br"),link);
+    }
+    list.append(row);
+  }
+}
+try {
+  if (!id) throw new Error();
+  const contact = read("dtmdShareContacts").find(item => String(item.id) === id);
+  document.querySelector("h1").textContent = contact?.name || id;
+  render(read(key));
+} catch {
+  form.querySelector("button").disabled = true;
+  output.textContent = "تعذّر فتح المحادثة.";
+}
+form.onsubmit = event => {
+  event.preventDefault();
+  const text = field.value.trim();
+  if (!text || !id) return;
+  try {
+    const contacts = read("dtmdShareContacts");
+    const messages = read(key);
+    const sentAt = new Date().toISOString();
+    messages.push({text,sentAt});
+    localStorage.setItem(key,JSON.stringify(messages));
+    field.value = "";
+    render(messages);
+    const contact = contacts.find(item => String(item.id) === id) || {id,name:id};
+    Object.assign(contact,{lastMessage:text.slice(0,100),lastMessageAt:sentAt});
+    if (!contacts.includes(contact)) contacts.push(contact);
+    localStorage.setItem("dtmdShareContacts",JSON.stringify(contacts));
+    output.textContent = "تم الحفظ على الجهاز.";
+  } catch { output.textContent = "تعذّر إكمال الحفظ."; }
+};
+</script>
+</html>

@@ -12,7 +12,8 @@ window.DTMDVideoFeed = {
   async open(startPost) {
     if (typeof DTMDPosts === "undefined" || !startPost) return;
 
-    this.videos = DTMDPosts.getPosts().filter(post =>
+    this.videos = (DTMDPosts.feedPosts || DTMDPosts.getPosts()).filter(post =>
+      (!DTMDPosts.visibleIds || DTMDPosts.visibleIds.has(String(post.id))) &&
       post.mediaType &&
       post.mediaType.startsWith("video/")
     );
@@ -186,20 +187,30 @@ followButton.style.cssText = `
   cursor: pointer;
 `;
 
-followButton.addEventListener("click", (event) => {
+this.followButton = followButton;
+followButton.addEventListener("click", async event => {
   event.stopPropagation();
-
-  if (followButton.textContent === "متابعة") {
-    followButton.textContent = "أنت تتابع";
-    followButton.style.background = "#258bff";
-    followButton.style.color = "#fff";
-  } else {
-    followButton.textContent = "متابعة";
-    followButton.style.background = "#00e676";
-    followButton.style.color = "#000";
-  }
+  const author = this.videos[this.currentIndex]?.author;
+  const id = author?.id || author?.userId || author?.username;
+  if (!id || followButton.disabled) return;
+  const following = Boolean(author.isFollowing);
+  followButton.disabled = true;
+  try {
+    const response = await fetch("/api/users/" + encodeURIComponent(id) + "/follow", {
+      method: following ? "DELETE" : "POST", credentials: "include",
+      headers: {Accept: "application/json"}
+    });
+    if (!response.ok) throw new Error();
+    for (const video of this.videos) {
+      const other = video.author;
+      if ((other?.id || other?.userId || other?.username) === id) other.isFollowing = !following;
+    }
+    const current = this.videos[this.currentIndex]?.author;
+    followButton.textContent = current?.isFollowing ? "تتابعه" : "متابعة";
+  } catch {
+    alert("تعذّر تحديث المتابعة. تحقق من اتصال الخادم.");
+  } finally { followButton.disabled = false; }
 });
-
 overlay.appendChild(followButton);
 
 
@@ -300,6 +311,11 @@ commentButton.appendChild(commentsCount);
 this.likesCount = likesCount;
 this.commentsCount = commentsCount;
 
+shareButton.addEventListener("click", event => {
+  event.stopPropagation();
+  const post = this.videos[this.currentIndex];
+  if (post) DTMDPosts.openShareSheet(post);
+});
 videoActions.append(heartButton, commentButton, shareButton);
 overlay.appendChild(videoActions);
 heartButton.addEventListener("click", (event) => {
@@ -634,6 +650,8 @@ video.addEventListener("click", () => {
     );
 
     if (savedPost) {
+      const following = this.videos[this.currentIndex]?.author?.isFollowing;
+      if (savedPost.author && following !== undefined) savedPost.author.isFollowing = following;
       this.videos[this.currentIndex] = savedPost;
 
       if (this.likesCount) {
@@ -649,6 +667,12 @@ video.addEventListener("click", () => {
     const post = this.videos[this.currentIndex];
     if (!post) return;
 
+    const profile = JSON.parse(localStorage.getItem("dtmdProfile") || "{}");
+    const author = post.author || {};
+    const own = author.username && author.username === profile.username;
+    this.followButton.style.display = own || !(author.id || author.userId || author.username) ? "none" : "block";
+    this.followButton.textContent = author.isFollowing ? "تتابعه" : "متابعة";
+    this.profileAvatar.src = (own ? profile.profileImage : author.avatarUrl || author.profileImage) || "";
     const user = DTMDPosts.getCurrentReactionUser();
 
 const liked = Boolean(user.username) &&
@@ -666,7 +690,9 @@ if (heartFill) {
 
 this.video.pause();
 
+const activeVideo = this.video;
 const url = await DTMDPosts.getMedia(post);
+if (activeVideo !== this.video || post !== this.videos[this.currentIndex]) return;
 
     if (!this.overlay || !this.overlay.isConnected) return;
 

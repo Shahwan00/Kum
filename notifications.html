@@ -214,7 +214,7 @@
       const link = document.createElement("a");
       link.className = "profile-link";
       link.textContent = name || "المستخدم";
-      link.href = "profile.html?id=" + encodeURIComponent(userId);
+      link.href = "user-profile.html?id=" + encodeURIComponent(userId);
       return link;
     }
 
@@ -222,7 +222,7 @@
       const img = document.createElement("img");
       img.className = "avatar";
       img.alt = "صورة المستخدم";
-      img.src = url || "default-avatar.png";
+      if (url) img.src = url;
       img.onerror = () => {
         img.onerror = null;
         img.removeAttribute("src");

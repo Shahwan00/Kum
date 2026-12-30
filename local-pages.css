@@ -1,0 +1,10 @@
+*{box-sizing:border-box}
+body{margin:0;background:#071b16;color:#edfff6;font:17px/1.6 system-ui,sans-serif}
+main{width:min(100%,560px);margin:auto;padding:24px 16px}
+h1{font-size:1.55rem}
+nav,form{display:grid;gap:14px}
+a{color:#71efaf;text-decoration:none}
+nav a,textarea,input,article{display:block;width:100%;padding:14px;border:1px solid #306954;border-radius:16px;background:#103027;color:inherit;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+button{border:none;border-radius:24px;background:#53eaa1;color:#05281d;padding:12px;font:bold 17px system-ui}
+p{color:#a7d2bd}
+article{margin:12px 0}

@@ -1,0 +1,7 @@
+.dtmd-comments{background:#102921;color:white;border:1px solid #34775a;border-radius:20px;padding:18px;width:min(94vw,480px)}
+.dtmd-comments::backdrop{background:#0009}
+.dtmd-comments section{max-height:48vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.dtmd-comments p{padding:10px 0;border-bottom:1px solid #34775a}
+.dtmd-comments form{display:flex;gap:8px;margin-top:12px}
+.dtmd-comments input{flex:1;min-width:0;border:0;border-radius:16px;padding:12px;font:inherit}
+.dtmd-comments button{color:#082019;background:#6beaad;padding:8px 14px;border-radius:18px;border:0;font:inherit}
