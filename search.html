@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البحث</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  background: #101510;
+}
+
+/* الصفحة الرئيسية في الخلفية */
+.home-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* طبقة التعتيم */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+
+/* نافذة البحث */
+.search-window {
+  width: 100%;
+  max-width: 650px;
+  min-height: 430px;
+  background: #151e18;
+  border: 2px solid #39ff14;
+  border-radius: 28px;
+  padding: 25px;
+  box-shadow:
+    0 0 12px #39ff14,
+    0 0 35px rgba(57,255,20,0.35);
+}
+
+/* رأس النافذة */
+.header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 28px;
+}
+
+.close {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #ff3434;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* خانة البحث */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 62px;
+  padding: 0 18px;
+  border: 2px solid #39ff14;
+  border-radius: 18px;
+  background: #202b23;
+  box-shadow: 0 0 13px rgba(57,255,20,0.22);
+}
+
+.search-icon {
+  color: #39ff14;
+  font-size: 30px;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 17px;
+}
+
+.search-box input::placeholder {
+  color: #c1d1c1;
+}
+/* بطاقة المستخدم في نتائج البحث */
+.dtmd-user-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 4px;
+  border-bottom: 1px solid rgba(57,255,20,0.18);
+  direction: rtl;
+}
+
+.dtmd-user-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #25352a;
+  flex-shrink: 0;
+}
+
+.dtmd-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dtmd-user-name {
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dtmd-user-username {
+  color: #a5bba9;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.dtmd-follow-btn {
+  border: none;
+  border-radius: 20px;
+  background: #00e676;
+  color: #06200e;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dtmd-follow-btn.following {
+  background: #263a2d;
+  color: #b8ffcf;
+  border: 1px solid #00e676;
+}
+/* النتائج */
+.results {
+  margin-top: 28px;
+  min-height: 230px;
+  border-top: 1px solid rgba(57,255,20,0.35);
+  padding-top: 20px;
+}
+
+.empty {
+  text-align: center;
+  color: #c5d0c5;
+  padding-top: 55px;
+  font-size: 15px;
+}
+
+/* ألوان أسفل النافذة */
+.colors {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.colors span {
+  width: 32px;
+  height: 5px;
+  border-radius: 10px;
+}
+
+.colors span:nth-child(1) { background: #39ff14; }
+.colors span:nth-child(2) { background: #ff3434; }
+.colors span:nth-child(3) { background: #258cff; }
+
+@media (max-width: 600px) {
+  .search-window {
+    min-height: 400px;
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<iframe class="home-background" src="Mian.html"></iframe>
+
+<div class="overlay">
+  <div class="search-window">
+
+    <div class="header">
+      <button class="close" onclick="history.back()">×</button>
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="ابحث عن مستخدم..."
+        autocomplete="off">
+    </div>
+
+    <div class="results" id="resultsArea">
+
+  <div class="empty" id="searchEmpty">
+    ابحث عن الأشخاص هنا
+  </div>
+
+  <div id="dtmdUsersList"></div>
+
+</div>
+
+    <div class="colors">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </div>
+</div>
+<script>
+function dtmdCreateUserCard(user) {
+  const card = document.createElement("div");
+  card.className = "dtmd-user-card";
+
+  const avatar = document.createElement("img");
+  avatar.className = "dtmd-user-avatar";
+  avatar.alt = "صورة المستخدم";
+  avatar.src = user.avatarUrl || user.profileImage ||
+    "data:image/svg+xml," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">' +
+      '<rect width="100" height="100" fill="#25352a"/>' +
+      '<circle cx="50" cy="36" r="18" fill="#829a87"/>' +
+      '<path d="M15 95 Q15 60 50 60 Q85 60 85 95" fill="#829a87"/>' +
+      '</svg>'
+    );
+
+  const info = document.createElement("div");
+  info.className = "dtmd-user-info";
+
+  const name = document.createElement("div");
+  name.className = "dtmd-user-name";
+  name.textContent = user.fullName || user.name || "مستخدم DTMD";
+
+  const username = document.createElement("div");
+  username.className = "dtmd-user-username";
+  username.textContent = user.username
+    ? "@" + user.username.replace(/^@/, "")
+    : "";
+
+  info.append(name, username);
+function openUserProfile() {
+  if (!user.id) {
+    alert("ملف هذا المستخدم غير متاح حالياً");
+    return;
+  }
+
+  window.location.href =
+    "user-profile.html?id=" + encodeURIComponent(user.id);
+}
+
+avatar.style.cursor = "pointer";
+info.style.cursor = "pointer";
+
+avatar.addEventListener("click", openUserProfile);
+info.addEventListener("click", openUserProfile);
+if (user.followsYou === true) {
+  const followsYouLabel = document.createElement("div");
+
+  followsYouLabel.textContent = "يتابعك";
+  followsYouLabel.style.cssText = `
+    color: #00e676;
+    font-size: 12px;
+    margin-top: 5px;
+    font-weight: bold;
+  `;
+
+  info.appendChild(followsYouLabel);
+}
+
+  const followButton = document.createElement("button");
+  followButton.type = "button";
+  followButton.className = "dtmd-follow-btn";const isFollowing = user.isFollowing === true;
+
+followButton.textContent = isFollowing
+  ? "تتابعه"
+  : "متابعة";
+
+if (isFollowing) {
+  followButton.classList.add("following");
+}
+followButton.addEventListener("click", async function () {
+  if (!user.id) {
+    alert("لا يمكن متابعة هذا الحساب حالياً");
+    return;
+  }
+
+  followButton.disabled = true;
+
+  try {
+    const response = await fetch(
+      "/api/users/" + encodeURIComponent(user.id) + "/follow",
+      {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Accept": "application/json"
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Follow failed");
+    }
+if (alreadyFollowing) {
+  followButton.textContent = "متابعة";
+  followButton.classList.remove("following");
+} else {
+  followButton.textContent = "تتابعه";
+  followButton.classList.add("following");
+}
+
+  } catch (error) {
+    alert("المتابعة غير متاحة حتى يتم ربط السيرفر ❤️");
+  } finally {
+    followButton.disabled = false;
+  }
+});
+});
+
+card.append(avatar, info, followButton);
+  return card;
+}
+
+const dtmdSearchInput = document.getElementById("searchInput");
+const dtmdUsersList = document.getElementById("dtmdUsersList");
+const dtmdSearchEmpty = document.getElementById("searchEmpty");
+
+let dtmdSearchTimer;
+
+dtmdSearchInput.addEventListener("input", function () {
+  clearTimeout(dtmdSearchTimer);
+
+  const query = this.value.trim();
+
+  dtmdUsersList.replaceChildren();
+  dtmdSearchEmpty.style.display = "block";
+
+  if (!query) {
+    dtmdSearchEmpty.textContent = "ابحث عن الأشخاص هنا";
+    return;
+  }
+
+  dtmdSearchEmpty.textContent = "جارٍ البحث...";
+
+  dtmdSearchTimer = setTimeout(async function () {
+    try {
+      const alreadyFollowing =
+  followButton.classList.contains("following");
+
+const response = await fetch(
+  "/api/users/" + encodeURIComponent(user.id) + "/follow",
+  {
+    method: alreadyFollowing ? "DELETE" : "POST",
+    credentials: "include",
+    headers: {
+      "Accept": "application/json"
+    }
+  }
+);
+
+      if (!response.ok) throw new Error("Search unavailable");
+
+      const data = await response.json();
+      const users = Array.isArray(data) ? data : data.users;
+
+      if (!Array.isArray(users)) {
+        throw new Error("Invalid search response");
+      }
+
+      if (dtmdSearchInput.value.trim() !== query) return;
+
+      dtmdUsersList.replaceChildren();
+
+      users.forEach(function (user) {
+        dtmdUsersList.appendChild(dtmdCreateUserCard(user));
+      });
+
+      dtmdSearchEmpty.textContent = users.length
+        ? ""
+        : "لم يتم العثور على حسابات";
+
+      dtmdSearchEmpty.style.display = users.length ? "none" : "block";
+
+    } catch (error) {
+      if (dtmdSearchInput.value.trim() !== query) return;
+
+      dtmdUsersList.replaceChildren();
+      dtmdSearchEmpty.style.display = "block";
+      dtmdSearchEmpty.textContent =
+        "البحث غير متصل بالسيرفر حالياً";
+    }
+  }, 350);
+});
+</script>
+</body>
+</html>

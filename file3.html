@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>عالم المعلومات الغريبة</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #00d9ff;
+    --bg: #050d1a;
+    --card: #0c1d32;
+    --border: #164b70;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+    background: linear-gradient(
+        135deg,
+        #07182e,
+        #073d65,
+        #061326
+    );
+    border-bottom: 2px solid var(--blue);
+    animation: light 4s infinite alternate;
+}
+
+header h1 {
+    color: var(--blue);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+header p {
+    color: #d6eaff;
+    line-height: 2;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 24px;
+    color: #00111f;
+    background: var(--blue);
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.back:hover {
+    background: white;
+    transform: scale(1.05);
+    box-shadow: 0 0 18px var(--blue);
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.intro {
+    background: #0b1c30;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    text-align: center;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.intro h2 {
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.section-title {
+    color: var(--blue);
+    font-size: 23px;
+    margin: 35px 0 18px;
+    padding-right: 12px;
+    border-right: 4px solid var(--blue);
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+    gap: 18px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        #102640,
+        #081525
+    );
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 21px;
+    transition: .35s;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--blue);
+    opacity: .8;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+    box-shadow: 0 0 20px #007da8;
+}
+
+.badge {
+    display: inline-block;
+    background: #063d5a;
+    color: #65eaff;
+    border: 1px solid #12648b;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+.card h3 {
+    color: #55e5ff;
+    font-size: 18px;
+    margin-bottom: 12px;
+    line-height: 1.7;
+}
+
+.card p {
+    color: #e0ebf7;
+    font-size: 15px;
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid var(--border);
+    color: #b5d2e7;
+    line-height: 2;
+}
+
+@keyframes light {
+    from {
+        box-shadow: 0 0 5px #007ca8;
+    }
+    to {
+        box-shadow: 0 0 22px #00d9ff;
+    }
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .section-title {
+        font-size: 20px;
+    }
+
+    .facts {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>🌌 عالم المعلومات الغريبة</h1>
+
+    <p>
+        حقائق مذهلة عن الكون والأرض والتاريخ والعلم
+        وأسرار لم تسمع بها من قبل!
+    </p>
+
+    <a href="library.html"
+       class="back"
+       onclick="return goBack(event)">
+       ↩ الرجوع إلى المكتبة
+    </a>
+
+</header>
+
+<main class="container">
+
+<div class="intro">
+    <h2>✨ هل أنت مستعد لاكتشاف المجهول؟</h2>
+    <p>
+        هنا تجد معلومات علمية وتاريخية قصيرة،
+        عن أشياء حقيقية قد تبدو أغرب من الخيال.
+    </p>
+</div>
+
+<!-- الكون -->
+
+<h2 class="section-title">🌌 أسرار الكون والفضاء</h2>
+
+<div class="facts">
+
+<div class="card">
+<span class="badge">الفضاء</span>
+<h3>هل تعلم؟ يوم أطول من سنة</h3>
+<p>على كوكب الزهرة، تستغرق دورة واحدة حول محوره نحو 243 يومًا أرضيًا، بينما تستغرق دورته حول الشمس نحو 225 يومًا أرضيًا.</p>
+</div>
+
+<div class="card">
+<span class="badge">الفضاء</span>
+<h3>هل تعلم؟ نجوم من الماضي</h3>
+<p>عندما تنظر إلى نجم بعيد، فإنك ترى ضوءًا انطلق منه قبل سنوات أو آلاف أو حتى ملايين السنين، بحسب بعده.</p>
+</div>
+
+<div class="card">
+<span class="badge">الفضاء</span>
+<h3>هل تعلم؟ المطر المعدني</h3>
+<p>يُعتقد أن بعض الكواكب خارج المجموعة الشمسية شديدة الحرارة قد تشهد ظواهر جوية غريبة، منها احتمال هطول قطرات من معادن متبخرة ومتكثفة.</p>
+</div>
+
+<div class="card">
+<span class="badge">الفضاء</span>
+<h3>هل تعلم؟ النجوم النيوترونية</h3>
+<p>النجوم النيوترونية بقايا شديدة الكثافة لبعض النجوم الضخمة، ويمكن أن تتركز فيها كتلة هائلة داخل كرة صغيرة نسبيًا.</p>
+</div>
+
+<div class="card">
+<span class="badge">الفضاء</span>
+<h3>هل تعلم؟ رائحة الفضاء</h3>
+<p>وصف بعض رواد الفضاء رائحة بدلاتهم بعد العودة من السير الفضائي بأنها تشبه المعدن المحترق، لكن الفضاء نفسه فراغ لا يمكن شمّه بالطريقة المعتادة.</p>
+</div>
+
+<div class="card">
+<span class="badge">الفضاء</span>
+<h3>هل تعلم؟ الكون المرئي</h3>
+<p>الكون المرئي أكبر بكثير من المسافة التي قطعها الضوء خلال عمر الكون، بسبب تمدد الفضاء نفسه.</p>
+</div>
+
+<div class="card">
+<span class="badge">الفضاء</span>
+<h3>هل تعلم؟ المشتري</h3>
+<p>يمتلك المشتري عاصفة ضخمة تُعرف بالبقعة الحمراء الكبرى، وقد رُصدت منذ قرون، وهي أكبر من الأرض.</p>
+</div>
+
+<div class="card">
+<span class="badge">الفضاء</span>
+<h3>هل تعلم؟ صمت الفضاء</h3>
+<p>الصوت يحتاج إلى مادة لينتقل، لذلك لا ينتشر الصوت العادي عبر الفراغ الفضائي كما ينتشر في الهواء.</p>
+</div>
+
+</div>
+
+<!-- الأرض والبحار -->
+
+<h2 class="section-title">🌊 أسرار الأرض والمحيطات</h2>
+
+<div class="facts">
+
+<div class="card">
+<span class="badge">المحيطات</span>
+<h3>هل تعلم؟ الجبال تحت البحر</h3>
+<p>توجد سلاسل جبلية طويلة تحت المحيطات، وبعضها جزء من نظام جبلي عالمي يمتد عبر قيعان البحار.</p>
+</div>
+
+<div class="card">
+<span class="badge">المحيطات</span>
+<h3>هل تعلم؟ بحيرات تحت الماء</h3>
+<p>في بعض قيعان البحار توجد برك شديدة الملوحة، تسمى البحيرات الملحية العميقة، وقد تكون كثافتها أكبر من كثافة المياه المحيطة بها.</p>
+</div>
+
+<div class="card">
+<span class="badge">الأرض</span>
+<h3>هل تعلم؟ البرق الحار</h3>
+<p>يمكن أن تبلغ حرارة قناة البرق في الهواء نحو 30 ألف درجة مئوية لفترة قصيرة، وهي أعلى من حرارة سطح الشمس.</p>
+</div>
+
+<div class="card">
+<span class="badge">الأرض</span>
+<h3>هل تعلم؟ قارة مغمورة</h3>
+<p>زيلانديا منطقة قارية واسعة يقع معظمها تحت مياه جنوب غرب المحيط الهادئ، ويعدها كثير من الجيولوجيين قارة جيولوجية.</p>
+</div>
+
+<div class="card">
+<span class="badge">الأرض</span>
+<h3>هل تعلم؟ صخور تتحرك</h3>
+<p>في وادي الموت بكاليفورنيا، تركت بعض الصخور آثارًا طويلة على سطح الأرض، وتبيّن أن الجليد الرقيق والرياح يمكن أن يساعدا على تحريكها.</p>
+</div>
+
+<div class="card">
+<span class="badge">المحيطات</span>
+<h3>هل تعلم؟ أعمق نقطة</h3>
+<p>تقع تشالنجر ديب في خندق ماريانا بالمحيط الهادئ، وهي أعمق نقطة معروفة في قاع المحيطات.</p>
+</div>
+
+<div class="card">
+<span class="badge">الأرض</span>
+<h3>هل تعلم؟ قارة تتحرك</h3>
+<p>تتحرك الصفائح التكتونية عادةً بمعدلات تقاس بالسنتيمترات سنويًا، وهي حركة تغيّر شكل الأرض عبر ملايين السنين.</p>
+</div>
+
+<div class="card">
+<span class="badge">الأرض</span>
+<h3>هل تعلم؟ بحيرة وردية</h3>
+<p>توجد بحيرات وردية اللون في أماكن مختلفة من العالم، ويمكن أن ينتج لونها عن كائنات دقيقة ومحبة للملوحة وصبغاتها.</p>
+</div>
+
+</div>
+
+<!-- جسم الإنسان -->
+
+<h2 class="section-title">🧠 ألغاز جسم الإنسان</h2>
+
+<div class="facts">
+
+<div class="card">
+<span class="badge">الدماغ</span>
+<h3>هل تعلم؟ الدماغ والكهرباء</h3>
+<p>تتواصل الخلايا العصبية عبر إشارات كهربائية وكيميائية، وتُقاس بعض أنشطة الدماغ بأجهزة تخطيط كهربائية الدماغ.</p>
+</div>
+
+<div class="card">
+<span class="badge">الجسم</span>
+<h3>هل تعلم؟ بصمة اللسان</h3>
+<p>للسان خصائص تشريحية تختلف بين الأشخاص، لكن استخدام بصمة اللسان للتعرف إلى الهوية ليس وسيلة شائعة أو معتمدة مثل بصمات الأصابع.</p>
+</div>
+
+<div class="card">
+<span class="badge">الجسم</span>
+<h3>هل تعلم؟ العظام الحية</h3>
+<p>العظام ليست مادة جامدة بلا حياة؛ فهي نسيج حي يعيد بناء نفسه باستمرار ويتفاعل مع احتياجات الجسم.</p>
+</div>
+
+<div class="card">
+<span class="badge">الدماغ</span>
+<h3>هل تعلم؟ ذكرياتك تتغير</h3>
+<p>عندما تسترجع ذكرى، قد تتأثر بالتجارب والمعلومات الجديدة، لذلك لا تعمل الذاكرة كأنها تسجيل حرفي لكل ما حدث.</p>
+</div>
+
+<div class="card">
+<span class="badge">الحواس</span>
+<h3>هل تعلم؟ أنفك يميز روائح كثيرة</h3>
+<p>يمتلك الإنسان حاسة شم معقدة تستطيع التمييز بين عدد كبير من الروائح، وتتأثر قدراتها بالعمر والحالة الصحية والتجربة.</p>
+</div>
+
+<div class="card">
+<span class="badge">الجسم</span>
+<h3>هل تعلم؟ بصمات الأصابع</h3>
+<p>تتكون أنماط بصمات الأصابع قبل الولادة، وتتميز بتفاصيل دقيقة تجعلها مفيدة في التعرف إلى الهوية.</p>
+</div>
+
+</div>
+
+<!-- التاريخ -->
+
+<h2 class="section-title">🏛️ أسرار التاريخ والآثار</h2>
+
+<div class="facts">
+
+<div class="card">
+<span class="badge">التاريخ</span>
+<h3>هل تعلم؟ الهرم الأكبر</h3>
+<p>ظل الهرم الأكبر في الجيزة أطول بناء من صنع الإنسان لآلاف السنين، حتى تجاوزته منشآت لاحقة في العصور الوسطى.</p>
+</div>
+
+<div class="card">
+<span class="badge">التاريخ</span>
+<h3>هل تعلم؟ مكتبة الإسكندرية</h3>
+<p>كانت مكتبة الإسكندرية القديمة مركزًا بارزًا للعلم والثقافة في العالم الهلنستي، لكن تفاصيل حجم مجموعتها وكيفية زوالها ما تزال موضع بحث.</p>
+</div>
+
+<div class="card">
+<span class="badge">التاريخ</span>
+<h3>هل تعلم؟ مدينة مدفونة</h3>
+<p>دفن ثوران بركان فيزوف عام 79 ميلاديًا مدينة بومبي الرومانية تحت طبقات من الرماد والمواد البركانية، ما ساعد على حفظ كثير من آثارها.</p>
+</div>
+
+<div class="card">
+<span class="badge">التاريخ</span>
+<h3>هل تعلم؟ أولى المدن</h3>
+<p>ظهرت بعض أقدم المدن المعروفة في بلاد الرافدين، حيث تطورت الزراعة والتجارة والإدارة والكتابة.</p>
+</div>
+
+<div class="card">
+<span class="badge">الآثار</span>
+<h3>هل تعلم؟ تماثيل جزيرة القيامة</h3>
+<p>تشتهر جزيرة القيامة بتماثيل حجرية ضخمة تُعرف باسم مواي، صنعها سكانها القدماء.</p>
+</div>
+
+<div class="card">
+<span class="badge">الآثار</span>
+<h3>هل تعلم؟ مدينة تحت الأرض</h3>
+<p>تضم كابادوكيا في تركيا مدنًا تحت الأرض، استُخدمت في فترات مختلفة للسكن والاحتماء والتخزين.</p>
+</div>
+
+<div class="card">
+<span class="badge">التاريخ</span>
+<h3>هل تعلم؟ رسالة عمرها آلاف السنين</h3>
+<p>استخدم سكان بلاد الرافدين ألواح الطين لتسجيل الرسائل والعقود والحسابات، وبعض هذه الألواح بقي محفوظًا حتى اليوم.</p>
+</div>
+
+<div class="card">
+<span class="badge">الآثار</span>
+<h3>هل تعلم؟ ستونهنج</h3>
+<p>ستونهنج في إنجلترا معلم أثري يتكون من أحجار ضخمة، ويرتبط بنشاطات احتفالية أو فلكية محتملة لدى المجتمعات القديمة.</p>
+</div>
+
+</div>
+
+<!-- الحيوانات -->
+
+<h2 class="section-title">🐙 مخلوقات مذهلة</h2>
+
+<div class="facts">
+
+<div class="card">
+<span class="badge">البحار</span>
+<h3>هل تعلم؟ الأخطبوط الذكي</h3>
+<p>للأخطبوط جهاز عصبي موزع على نحو غير مألوف، إذ توجد نسبة كبيرة من خلاياه العصبية في أذرعه.</p>
+</div>
+
+<div class="card">
+<span class="badge">الحيوانات</span>
+<h3>هل تعلم؟ دب الماء</h3>
+<p>دببة الماء كائنات مجهرية تستطيع دخول حالة خمول شديد، ما يساعد بعض أنواعها على تحمل ظروف بيئية قاسية.</p>
+</div>
+
+<div class="card">
+<span class="badge">الحيوانات</span>
+<h3>هل تعلم؟ قنديل البحر الخالد</h3>
+<p>يستطيع نوع من قناديل البحر، في ظروف معينة، العودة من مرحلة البلوغ إلى مرحلة سابقة من دورة حياته، لكنه ليس خالدًا بصورة مطلقة.</p>
+</div>
+
+<div class="card">
+<span class="badge">الحيوانات</span>
+<h3>هل تعلم؟ الخفاش يرى بالصدى</h3>
+<p>تستخدم أنواع كثيرة من الخفافيش تحديد الموقع بالصدى، إذ تصدر أصواتًا وتستفيد من صداها لمعرفة مواقع الأجسام.</p>
+</div>
+
+<div class="card">
+<span class="badge">الحيوانات</span>
+<h3>هل تعلم؟ ذاكرة الفيلة</h3>
+<p>تستطيع الفيلة تذكر أفراد ومواقع مهمة لفترات طويلة، وتعتمد على حواسها وخبرتها في التنقل والتفاعل الاجتماعي.</p>
+</div>
+
+<div class="card">
+<span class="badge">الحيوانات</span>
+<h3>هل تعلم؟ الغربان</h3>
+<p>أظهرت دراسات أن بعض الغربان تستطيع حل مشكلات واستخدام أدوات، كما يمكنها تذكر وجوه بشرية.</p>
+</div>
+
+<div class="card">
+<span class="badge">الحيوانات</span>
+<h3>هل تعلم؟ قروش قديمة</h3>
+<p>ظهرت أسلاف القروش قبل مئات الملايين من السنين، أي قبل ظهور الديناصورات بزمن طويل.</p>
+</div>
+
+<div class="card">
+<span class="badge">الحيوانات</span>
+<h3>هل تعلم؟ الهجرة الطويلة</h3>
+<p>تقطع بعض الطيور المهاجرة آلاف الكيلومترات بين مناطق التكاثر ومناطق قضاء الشتاء كل عام.</p>
+</div>
+
+</div>
+
+<!-- التكنولوجيا -->
+
+<h2 class="section-title">🤖 اكتشافات وتكنولوجيا المستقبل</h2>
+
+<div class="facts">
+
+<div class="card">
+<span class="badge">التكنولوجيا</span>
+<h3>هل تعلم؟ الإنترنت تحت البحر</h3>
+<p>تعبر نسبة كبيرة من حركة البيانات الدولية عبر كابلات ألياف ضوئية ممتدة في قاع المحيطات.</p>
+</div>
+
+<div class="card">
+<span class="badge">التكنولوجيا</span>
+<h3>هل تعلم؟ آثار الأقدام على القمر</h3>
+<p>يمكن أن تبقى آثار الأقدام على سطح القمر لفترات طويلة جدًا، لأن القمر لا يمتلك رياحًا وأمطارًا مثل الأرض.</p>
+</div>
+
+<div class="card">
+<span class="badge">التكنولوجيا</span>
+<h3>هل تعلم؟ الروبوتات على المريخ</h3>
+<p>أرسلت وكالات فضاء مركبات روبوتية إلى المريخ لدراسة الصخور والتربة والمناخ والبحث عن دلائل على بيئات قديمة ملائمة للحياة.</p>
+</div>
+
+<div class="card">
+<span class="badge">التكنولوجيا</span>
+<h3>هل تعلم؟ الحوسبة الكمومية</h3>
+<p>تستخدم الحواسيب الكمومية مبادئ فيزياء الكم، وقد تساعد مستقبلًا في حل بعض المسائل التي يصعب على الحواسيب التقليدية التعامل معها.</p>
+</div>
+
+<div class="card">
+<span class="badge">التكنولوجيا</span>
+<h3>هل تعلم؟ تلسكوب جيمس ويب</h3>
+<p>يرصد تلسكوب جيمس ويب الفضائي الكون أساسًا بالأشعة تحت الحمراء، ويساعد العلماء على دراسة المجرات والكواكب خارج المجموعة الشمسية.</p>
+</div>
+
+<div class="card">
+<span class="badge">التكنولوجيا</span>
+<h3>هل تعلم؟ الطباعة ثلاثية الأبعاد</h3>
+<p>تستطيع الطباعة ثلاثية الأبعاد إنشاء أجسام بإضافة طبقات متتالية من المواد، وتُستخدم في الصناعة والطب والبحث العلمي.</p>
+</div>
+
+</div>
+
+</main>
+
+
+</script>
+
+</body>

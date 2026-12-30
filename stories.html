@@ -1,0 +1,2357 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTMD Stories</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --background: #f3fff8;
+    --mint: #d5f8e6;
+    --green: #359b70;
+    --button: #a6eac6;
+    --text: #254c3c;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    color: var(--text);
+}
+
+button:disabled {
+    opacity: .5;
+}
+
+.app {
+    width: 100%;
+    max-width: 760px;
+    min-height: 100dvh;
+    margin: auto;
+    padding: 14px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.header h2 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.circle-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: white;
+    font-size: 23px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.editor {
+    position: relative;
+    height: 56dvh;
+    min-height: 300px;
+    background: var(--mint);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.preview {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.preview img,
+.preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.placeholder {
+    text-align: center;
+    color: var(--green);
+    cursor: pointer;
+}
+
+.placeholder-icon {
+    width: 76px;
+    height: 76px;
+    background: white;
+    border-radius: 50%;
+    margin: auto auto 15px;
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+}
+
+.preview-label {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: white;
+    font-size: 12px;
+    z-index: 2;
+}
+
+.tools {
+    position: absolute;
+    right: 12px;
+    top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    z-index: 3;
+}
+
+.tool {
+    width: 39px;
+    height: 39px;
+    background: white;
+    color: var(--green);
+    border-radius: 50%;
+    font-size: 20px;
+    display: grid;
+    place-items: center;
+}
+
+.caption-input {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    left: 14px;
+    width: calc(100% - 28px);
+    border: none;
+    border-radius: 30px;
+    background: #fffffff0;
+    padding: 13px 18px;
+    outline: none;
+    color: var(--text);
+    z-index: 3;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.option {
+    background: white;
+    border-radius: 18px;
+    padding: 16px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+}
+
+.option svg {
+    width: 27px;
+    height: 27px;
+    stroke: var(--green);
+    fill: none;
+    stroke-width: 1.8;
+}
+
+.privacy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 17px 5px;
+    font-size: 14px;
+}
+
+.privacy select {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--green);
+}
+
+.publish {
+    width: 100%;
+    padding: 17px;
+    border-radius: 35px;
+    background: var(--button);
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding-top: 12px;
+}
+
+.thumb {
+    position: relative;
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--mint);
+    overflow: hidden;
+    border: 2px solid transparent;
+}
+
+.thumb.active {
+    border-color: var(--green);
+}
+
+.thumb img,
+.thumb video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    background: #ffffffee;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+}
+
+.text-editor {
+    width: 80%;
+    min-height: 150px;
+    resize: none;
+    border: none;
+    outline: none;
+    background: transparent;
+    text-align: center;
+    color: var(--text);
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+
+<!-- DTMD Face Detection Engine -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js"></script>
+
+<script>
+
+/* DTMD Face Beauty Engine */
+
+let dtmdFaceEngine = null;
+let dtmdFacePoints = null;
+let dtmdFaceBusy = false;
+
+function initializeFaceEngine() {
+
+    if (dtmdFaceEngine) {
+        return dtmdFaceEngine;
+    }
+
+    if (typeof FaceMesh === 'undefined') {
+        throw new Error('تعذر تحميل مكتبة الوجه');
+    }
+
+    dtmdFaceEngine = new FaceMesh({
+
+        locateFile: function(file) {
+
+            return 'https://cdn.jsdelivr.net/npm/' +
+                '@mediapipe/face_mesh@0.4.1633559619/' +
+                file;
+        }
+
+    });
+
+    dtmdFaceEngine.setOptions({
+
+        maxNumFaces: 1,
+
+        refineLandmarks: true,
+
+        staticImageMode: true,
+
+        minDetectionConfidence: 0.5,
+
+        minTrackingConfidence: 0.5
+
+    });
+
+    dtmdFaceEngine.onResults(function(results) {
+
+        dtmdFacePoints = null;
+
+        if (
+            results.multiFaceLandmarks &&
+            results.multiFaceLandmarks.length
+        ) {
+
+            dtmdFacePoints =
+                results.multiFaceLandmarks[0];
+
+        }
+
+    });
+
+    return dtmdFaceEngine;
+}
+
+async function detectDTMDFace() {
+
+    if (dtmdFaceBusy) return null;
+
+    const media = document.querySelector(
+        '#preview img, #preview video'
+    );
+
+    if (!media) {
+
+        alert('اختر صورة أو فيديو أولاً.');
+
+        return null;
+    }
+
+    dtmdFaceBusy = true;
+    dtmdFacePoints = null;
+
+    try {
+
+        const engine = initializeFaceEngine();
+
+        if (media.tagName === 'IMG') {
+            await media.decode();
+        }
+
+        if (
+            media.tagName === 'VIDEO' &&
+            media.readyState < 2
+        ) {
+            alert('انتظر حتى يتم تحميل الفيديو.');
+            return null;
+        }
+
+        await engine.send({
+            image: media
+        });
+
+        if (!dtmdFacePoints) {
+
+            alert('لم يتم العثور على وجه واضح.');
+
+            return null;
+        }
+
+        return dtmdFacePoints;
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert('تعذر تشغيل محرك التعرف على الوجه.');
+
+        return null;
+
+    } finally {
+
+        dtmdFaceBusy = false;
+
+    }
+}
+
+
+
+
+</script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <button class="circle-button"
+            onclick="location.href='main.html'">×</button>
+
+        <h2>إنشاء حالة</h2>
+
+        <button class="circle-button"
+            onclick="document.getElementById('privacy').focus()">
+            ⚙
+        </button>
+    </header>
+
+    <div class="editor" id="editor">
+
+        <div class="preview" id="preview"></div>
+
+        <span class="preview-label">معاينة الحالة</span>
+
+        <div class="tools">
+            <button class="tool" id="textTool"
+                title="الكتابة" disabled>Aa</button>
+
+            <button class="tool" id="emojiTool"
+                title="الملصقات" disabled>☺</button>
+
+            <button class="tool" id="drawTool"
+                title="الرسم" disabled>✎</button>
+
+            <button class="tool" id="musicTool"
+                title="الموسيقى" disabled>♫</button>
+
+            <button class="tool" id="cropTool"
+                title="القص" disabled>⌗</button>
+
+            
+<button class="tool" id="colorTool"
+    title="الألوان" onclick="changeColor()">◉</button>
+
+<button class="tool" id="beautyTool"
+    title="الفلاتر والتجميل"
+    onclick="openBeautyPanel()">
+
+    <svg width="23" height="23"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <path d="M12 2l2.5 7.5L22 12
+                 l-7.5 2.5L12 22
+                 l-2.5-7.5L2 12
+                 l7.5-2.5Z"/>
+
+        <path d="M20 2v4M18 4h4"/>
+    </svg>
+
+</button>
+
+        </div>
+
+        <input class="caption-input"
+            id="caption"
+            placeholder="أضف وصفًا للحالة...">
+
+    </div>
+
+    <div class="thumbnails" id="thumbnails"></div>
+
+    <div class="options">
+
+        <button class="option"
+            onclick="document.getElementById('gallery').click()">
+
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <circle cx="8" cy="8" r="2"/>
+                <path d="M3 17l6-6 4 4 3-3 5 5"/>
+            </svg>
+
+            المعرض
+        </button>
+
+        <button class="option"
+            onclick="openDTMDCamera()">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M3 7h4l2-3h6l2 3h4v13H3z"/>
+                <circle cx="12" cy="13" r="4"/>
+            </svg>
+
+            الكاميرا
+        </button>
+
+        <button class="option" onclick="createText()">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M4 5h16M12 5v15M8 20h8"/>
+            </svg>
+
+            حالة نصية
+        </button>
+
+    </div>
+
+    <div class="privacy">
+        <span>♧ خصوصية الحالة</span>
+
+        <select id="privacy">
+            <option value="public">الجميع</option>
+            <option value="friends">الأصدقاء</option>
+            
+        </select>
+    </div>
+
+    <button class="publish" id="publishButton"
+        onclick="publishStories()">
+        نشر الحالة ➤
+    </button>
+
+</div>
+
+<input type="file" id="gallery"
+    accept="image/*,video/*"
+    multiple class="hidden">
+
+<script>
+
+const preview = document.getElementById('preview');
+const editor = document.getElementById('editor');
+const caption = document.getElementById('caption');
+const thumbnails = document.getElementById('thumbnails');
+
+let items = [];
+let selected = -1;
+
+const colors = [
+    '#d5f8e6',
+    '#dbeafe',
+    '#fce7f3',
+    '#fef3c7',
+    '#e9d5ff',
+    '#ffffff'
+];
+
+let colorIndex = 0;
+
+function showPlaceholder() {
+    preview.innerHTML = `
+        <div class="placeholder"
+            onclick="document.getElementById('gallery').click()">
+            <div class="placeholder-icon">＋</div>
+            اختر صورة أو فيديو
+        </div>
+    `;
+    editor.style.background = colors[0];
+    caption.value = '';
+}
+
+async function addFiles(files) {
+
+    const selectedFiles = Array.from(files || []);
+
+    const supported = {
+        jpg: 'image/jpeg',
+        jpeg: 'image/jpeg',
+        png: 'image/png',
+        webp: 'image/webp',
+        gif: 'image/gif',
+        avif: 'image/avif',
+        heic: 'image/heic',
+        heif: 'image/heif',
+        mp4: 'video/mp4',
+        mov: 'video/quicktime',
+        webm: 'video/webm',
+        m4v: 'video/mp4',
+        '3gp': 'video/3gpp'
+    };
+
+    let added = 0;
+    let failed = 0;
+
+    for (const file of selectedFiles) {
+
+        try {
+
+            const extension = file.name
+                .split('.').pop().toLowerCase();
+
+            let mime = file.type || '';
+
+            if (!mime.startsWith('image/') &&
+                !mime.startsWith('video/')) {
+
+                mime = supported[extension] || '';
+            }
+
+            if (!mime) {
+                failed++;
+                continue;
+            }
+
+            const type = mime.startsWith('video/')
+                ? 'video' : 'image';
+
+            const buffer = await file.arrayBuffer();
+
+            if (!buffer.byteLength) {
+                failed++;
+                continue;
+            }
+
+            const savedFile = new File(
+                [buffer],
+                file.name,
+                { type: mime }
+            );
+
+            let url;
+
+            if (type === 'image') {
+
+                url = await new Promise((resolve, reject) => {
+
+                    const reader = new FileReader();
+
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = () => reject(reader.error);
+
+                    reader.readAsDataURL(savedFile);
+
+                });
+
+            } else {
+
+                url = URL.createObjectURL(savedFile);
+
+            }
+
+            items.push({
+                type: type,
+                file: savedFile,
+                url: url,
+                caption: '',
+                background: colors[0],
+                filter: 'none'
+            });
+
+            added++;
+
+        } catch (error) {
+
+            console.error(error);
+            failed++;
+
+        }
+    }
+
+    if (added > 0) {
+
+        showItem(items.length - 1);
+
+    }
+
+    if (failed > 0) {
+
+        let status = document.getElementById('dtmdPublishStatus');
+
+        if (!status) {
+            status = document.createElement('p');
+            status.id = 'dtmdPublishStatus';
+            document.getElementById('publishButton').after(status);
+        }
+
+        status.textContent = 'تعذر قراءة بعض الملفات.';
+        status.style.color = '#c0392b';
+
+    }
+}
+
+document.getElementById('gallery').onchange = async function () {
+
+    if (!this.files.length) return;
+
+    const input = this;
+    const before = items.length;
+
+    const placeholder = preview.querySelector('.placeholder');
+
+    if (placeholder) {
+        placeholder.textContent = 'جارٍ فتح الملف...';
+    }
+
+    try {
+
+        await addFiles(input.files);
+
+        if (items.length === before && placeholder) {
+            placeholder.textContent =
+                'تعذر فتح الملف. اضغط لاختيار ملف آخر.';
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        if (placeholder) {
+            placeholder.textContent =
+                'تعذر فتح الملف. اضغط لاختيار ملف آخر.';
+        }
+
+    } finally {
+
+        input.value = '';
+
+    }
+
+};
+
+function showItem(index) {
+
+    const item = items[index];
+
+    if (!item) return;
+
+    selected = index;
+    preview.innerHTML = '';
+    editor.style.background = item.background;
+    caption.value = item.caption || '';
+
+    if (item.type === 'text') {
+
+        const input = document.createElement('textarea');
+
+        input.className = 'text-editor';
+        input.placeholder = 'اكتب حالتك هنا...';
+        input.value = item.text;
+
+        input.oninput = function() {
+            item.text = this.value;
+        };
+
+        preview.appendChild(input);
+
+    } else {
+
+        const media = document.createElement(
+            item.type === 'video' ? 'video' : 'img'
+        );
+
+        media.src = item.url;
+media.style.filter = item.filter || 'none';
+        if (item.type === 'video') {
+            media.controls = true;
+            media.playsInline = true;
+            media.preload = 'metadata';
+        }
+
+        preview.appendChild(media);
+    }
+
+    drawThumbnails();
+}
+
+caption.oninput = function() {
+    if (items[selected]) {
+        items[selected].caption = this.value;
+    }
+};
+
+function createText() {
+
+    items.push({
+        type: 'text',
+        text: '',
+        caption: '',
+        background: colors[colorIndex]
+    });
+
+    showItem(items.length - 1);
+
+    preview.querySelector('textarea').focus();
+}
+
+function changeColor() {
+
+    colorIndex = (colorIndex + 1) % colors.length;
+
+    editor.style.background = colors[colorIndex];
+
+    if (items[selected]) {
+        items[selected].background = colors[colorIndex];
+    }
+}
+
+function drawThumbnails() {
+
+    thumbnails.innerHTML = '';
+
+    items.forEach((item, index) => {
+
+        const box = document.createElement('div');
+
+        box.className = 'thumb';
+
+        if (index === selected) {
+            box.classList.add('active');
+        }
+
+        if (item.type === 'text') {
+
+            box.style.background = item.background;
+            box.style.display = 'grid';
+            box.style.placeItems = 'center';
+            box.textContent = 'Aa';
+
+        } else {
+
+            const media = document.createElement(
+                item.type === 'video' ? 'video' : 'img'
+            );
+
+            media.src = item.url;
+
+            if (item.type === 'video') {
+                media.muted = true;
+                media.preload = 'metadata';
+            }
+
+            box.appendChild(media);
+        }
+
+        box.onclick = () => showItem(index);
+
+        const remove = document.createElement('button');
+
+        remove.className = 'remove';
+        remove.textContent = '×';
+
+        remove.onclick = function(event) {
+
+            event.stopPropagation();
+
+            if (item.url) {
+                URL.revokeObjectURL(item.url);
+            }
+
+            items.splice(index, 1);
+
+            if (!items.length) {
+                selected = -1;
+                showPlaceholder();
+                drawThumbnails();
+            } else {
+                showItem(Math.min(index, items.length - 1));
+            }
+        };
+
+        box.appendChild(remove);
+        thumbnails.appendChild(box);
+    });
+}
+
+function readFile(file) {
+
+    return new Promise((resolve, reject) => {
+
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+
+        reader.readAsDataURL(file);
+    });
+}
+
+function textToImage(item) {
+
+    const canvas = document.createElement('canvas');
+
+    canvas.width = 720;
+    canvas.height = 1280;
+
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = item.background;
+    ctx.fillRect(0, 0, 720, 1280);
+
+    ctx.fillStyle = '#254c3c';
+    ctx.font = 'bold 42px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    const lines = [];
+
+    for (const paragraph of item.text.split('\n')) {
+
+        let line = '';
+
+        for (const char of paragraph) {
+
+            if (ctx.measureText(line + char).width > 620) {
+                lines.push(line);
+                line = char;
+            } else {
+                line += char;
+            }
+        }
+
+        lines.push(line);
+    }
+
+    const start = 640 - (lines.length - 1) * 28;
+
+    lines.forEach((line, index) => {
+        ctx.fillText(line, 360, start + index * 56);
+    });
+
+    return canvas.toDataURL('image/png');
+}
+
+
+async function publishStories() {
+
+    const button = document.getElementById('publishButton');
+
+    if (button.disabled) return;
+
+    let status = document.getElementById('dtmdPublishStatus');
+
+    if (!status) {
+        status = document.createElement('p');
+        status.id = 'dtmdPublishStatus';
+        status.style.textAlign = 'center';
+        status.style.fontSize = '13px';
+        button.after(status);
+    }
+
+    if (!items.length) {
+        status.textContent = 'أضف صورة أو فيديو أولاً.';
+        return;
+    }
+
+    if (items.some(item =>
+        item.type === 'text' && !item.text.trim())) {
+        status.textContent = 'اكتب نص الحالة أولاً.';
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'جارٍ تجهيز الحالة...';
+    status.textContent = '';
+
+    try {
+
+        const db = await new Promise((resolve, reject) => {
+
+            const request = indexedDB.open(
+                'DTMD_Stories_Media', 1
+            );
+
+            request.onupgradeneeded = function() {
+
+                if (!request.result.objectStoreNames.contains('stories')) {
+
+                    request.result.createObjectStore(
+                        'stories',
+                        { keyPath: 'id' }
+                    );
+
+                }
+            };
+
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+            request.onblocked = () => reject(new Error('Database blocked'));
+        });
+
+        let profile = {};
+
+        try {
+            profile = JSON.parse(
+                localStorage.getItem('dtmdProfile') || '{}'
+            ) || {};
+        } catch {}
+
+        const owner = String(
+            profile.userId ||
+            profile.id ||
+            profile.email ||
+            profile.username ||
+            'local-device'
+        );
+
+        const now = Date.now();
+
+        const privacy =
+            document.getElementById('privacy').value;
+
+        const records = items.map((item, index) => {
+
+            let media = item.file;
+
+            if (item.type === 'text') {
+
+                const url = textToImage(item);
+
+                const bytes = Uint8Array.from(
+                    atob(url.split(',')[1]),
+                    c => c.charCodeAt(0)
+                );
+
+                media = new Blob(
+                    [bytes],
+                    { type: 'image/png' }
+                );
+
+            }
+
+            return {
+                id: now + '-' + Math.random().toString(36).slice(2),
+                owner: owner,
+                queuedAt: now,
+                index: index,
+                state: 'queued',
+                type: item.type === 'text' ? 'image' : item.type,
+                media: media,
+                caption: item.caption || '',
+                name: item.file ? item.file.name : 'text-story.png',
+                filter: item.filter || 'none',
+                privacy: privacy
+            };
+
+        });
+
+        try {
+
+            await new Promise((resolve, reject) => {
+
+                const transaction = db.transaction(
+                    'stories', 'readwrite'
+                );
+
+                const store = transaction.objectStore('stories');
+
+                transaction.oncomplete = resolve;
+                transaction.onerror = () => reject(transaction.error);
+                transaction.onabort = () => reject(transaction.error);
+
+                records.forEach(record => store.add(record));
+
+            });
+
+        } finally {
+            db.close();
+        }
+
+        window.location.href = 'main.html';
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.style.color = '#c0392b';
+        status.textContent = 'تعذر حفظ الحالة. حاول مرة أخرى.';
+
+        button.disabled = false;
+        button.textContent = 'نشر الحالة ➤';
+
+    }
+}
+
+showPlaceholder();
+
+</script>
+
+<style>
+.beauty-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 65dvh;
+    overflow-y: auto;
+    background: #f3fff8;
+    border-radius: 28px 28px 0 0;
+    padding: 18px;
+    z-index: 9999;
+    box-shadow: 0 -8px 35px #00000020;
+    display: none;
+}
+
+.beauty-panel.open {
+    display: block;
+    animation: beautySlide .25s ease;
+}
+
+@keyframes beautySlide {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.beauty-handle {
+    width: 38px;
+    height: 4px;
+    background: #b4d7c5;
+    border-radius: 10px;
+    margin: 0 auto 18px;
+}
+
+.beauty-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #254c3c;
+}
+
+.beauty-header button {
+    background: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 23px;
+}
+
+.beauty-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.beauty-tabs button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 25px;
+    background: white;
+    color: #254c3c;
+}
+
+.beauty-tabs button.active {
+    background: #a6eac6;
+    color: #164d34;
+}
+
+.beauty-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.beauty-filter {
+    background: white;
+    border-radius: 15px;
+    padding: 8px;
+    font-size: 12px;
+    border: 2px solid transparent;
+}
+
+.beauty-filter.active {
+    border-color: #359b70;
+}
+
+.beauty-sample {
+    height: 54px;
+    border-radius: 10px;
+    margin-bottom: 7px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    color: #359b70;
+}
+
+.beauty-strength {
+    margin: 20px 0;
+}
+
+.beauty-strength input {
+    width: 100%;
+    accent-color: #359b70;
+}
+
+.beauty-apply {
+    width: 100%;
+    padding: 15px;
+    border-radius: 30px;
+    background: #a6eac6;
+    color: #164d34;
+    font-weight: bold;
+}
+</style>
+
+<div class="beauty-panel" id="beautyPanel">
+
+    <div class="beauty-handle"></div>
+
+    <div class="beauty-header">
+
+        <button onclick="closeBeautyPanel()">×</button>
+
+        <strong>الفلاتر والتجميل</strong>
+
+        <button onclick="closeBeautyPanel()">✓</button>
+
+    </div>
+
+    <div class="beauty-tabs">
+
+        <button class="active"
+            onclick="showBeautyTab('filters', this)">
+            الفلاتر
+        </button>
+
+        <button
+            onclick="showBeautyTab('beauty', this)">
+            التجميل
+        </button>
+
+        <button
+            onclick="showBeautyTab('makeup', this)">
+            المكياج
+        </button>
+
+    </div>
+
+    <div class="beauty-grid" id="beautyGrid"></div>
+
+    <div class="beauty-strength">
+
+        <span>قوة التأثير</span>
+
+        <span id="beautyValue">50%</span>
+
+        <input type="range"
+            min="0"
+            max="100"
+            value="50"
+            id="beautyRange"
+            oninput="updateBeauty()">
+
+    </div>
+
+    <button class="beauty-apply"
+        onclick="closeBeautyPanel()">
+
+        تطبيق التأثير ✓
+
+    </butt
+    
+</div>
+
+<script>
+
+let currentBeautyFilter = 'normal';
+
+const beautyFilters = [
+    ['normal', 'طبيعي', '#d5f8e6'],
+    ['soft', 'ناعم', '#f7e3dc'],
+    ['bright', 'مشرق', '#fff1c8'],
+    ['cinema', 'سينمائي', '#b8c5c0'],
+    ['warm', 'دافئ', '#f7d0ac'],
+    ['cold', 'بارد', '#cce3ff'],
+    ['rose', 'وردي', '#f8d3e5'],
+    ['mono', 'أبيض وأسود', '#d1d5db']
+];
+
+function openBeautyPanel() {
+
+    if (!items[selected] ||
+        items[selected].type === 'text') {
+
+        alert('اختر صورة أو فيديو أولاً.');
+        return;
+    }
+
+    document.getElementById('beautyPanel')
+        .classList.add('open');
+
+    showBeautyTab(
+        'filters',
+        document.querySelector('.beauty-tabs button')
+    );
+}
+
+function closeBeautyPanel() {
+
+    document.getElementById('beautyPanel')
+        .classList.remove('open');
+}
+
+function showBeautyTab(tab, button) {
+
+    document.querySelectorAll('.beauty-tabs button')
+        .forEach(b => b.classList.remove('active'));
+
+    button.classList.add('active');
+
+    const grid = document.getElementById('beautyGrid');
+
+    grid.innerHTML = '';
+
+    if (tab !== 'filters') {
+
+        grid.textContent =
+            'ستتم إضافة أدوات التجميل والمكياج في المرحلة التالية.';
+
+        return;
+    }
+
+    beautyFilters.forEach(filter => {
+
+        const element = document.createElement('button');
+
+        element.className = 'beauty-filter';
+
+        if (filter[0] === currentBeautyFilter) {
+            element.classList.add('active');
+        }
+
+        element.innerHTML = `
+            <div class="beauty-sample"
+                style="background:${filter[2]}">
+                ✧
+            </div>
+            ${filter[1]}
+        `;
+
+        element.onclick = function() {
+
+            currentBeautyFilter = filter[0];
+
+            grid.querySelectorAll('button')
+                .forEach(b => b.classList.remove('active'));
+
+            element.classList.add('active');
+
+            updateBeauty();
+        };
+
+        grid.appendChild(element);
+    });
+}
+
+function updateBeauty() {
+
+    const value = Number(
+        document.getElementById('beautyRange').value
+    );
+
+    document.getElementById('beautyValue')
+        .textContent = value + '%';
+
+    const s = value / 100;
+
+    const filters = {
+
+        normal: 'none',
+
+        soft: `brightness(${1 + s * .15})
+               contrast(${1 - s * .15})`,
+
+        bright: `brightness(${1 + s * .45})`,
+
+        cinema: `contrast(${1 + s * .35})
+                 saturate(${1 - s * .35})`,
+
+        warm: `sepia(${s * .5})
+               saturate(${1 + s * .3})`,
+
+        cold: `hue-rotate(${s * 25}deg)
+               saturate(${1 - s * .2})`,
+
+        rose: `sepia(${s * .3})
+               hue-rotate(${-s * 35}deg)`,
+
+        mono: `grayscale(${s})`
+    };
+
+    const media = document.querySelector(
+        '#preview img, #preview video'
+    );
+
+    if (media) {
+
+        media.style.filter =
+            filters[currentBeautyFilter];
+
+        items[selected].filter =
+            filters[currentBeautyFilter];
+    }
+}
+
+</script>
+
+
+<script>
+
+beautyFilters.push(
+    ['skinSoft', 'تنعيم', '#ffe8dc'],
+    ['skinLight', 'تفتيح', '#fff4e5'],
+    ['skinGlow', 'نضارة', '#fce4ec'],
+    ['skinNatural', 'جمال طبيعي', '#d5f8e6']
+);
+
+const originalBeautyTab = showBeautyTab;
+
+showBeautyTab = function(tab, button) {
+
+    if (tab !== 'beauty') {
+        originalBeautyTab(tab, button);
+        return;
+    }
+
+    document.querySelectorAll('.beauty-tabs button')
+        .forEach(b => b.classList.remove('active'));
+
+    button.classList.add('active');
+
+    const grid = document.getElementById('beautyGrid');
+
+    grid.innerHTML = '';
+
+    const effects = [
+        ['skinSoft', 'تنعيم البشرة', '✧'],
+        ['skinLight', 'تفتيح البشرة', '☀'],
+        ['skinGlow', 'نضارة البشرة', '♡'],
+        ['skinNatural', 'جمال طبيعي', '✦'],
+        ['normal', 'إعادة الضبط', '↻']
+    ];
+
+    effects.forEach(effect => {
+
+        const btn = document.createElement('button');
+
+        btn.className = 'beauty-filter';
+
+        btn.innerHTML = `
+            <div class="beauty-sample"
+                style="background:#d5f8e6">
+                ${effect[2]}
+            </div>
+            ${effect[1]}
+        `;
+
+        btn.onclick = function() {
+
+            currentBeautyFilter = effect[0];
+
+            grid.querySelectorAll('button')
+                .forEach(b => b.classList.remove('active'));
+
+            btn.classList.add('active');
+
+            updateBeauty();
+        };
+
+        grid.appendChild(btn);
+    });
+};
+
+const originalUpdateBeauty = updateBeauty;
+
+updateBeauty = function() {
+
+    const value = Number(
+        document.getElementById('beautyRange').value
+    );
+
+    const s = value / 100;
+
+    const effects = {
+
+        skinSoft:
+            `brightness(${1 + s * .12})
+             contrast(${1 - s * .18})
+             saturate(${1 - s * .08})`,
+
+        skinLight:
+            `brightness(${1 + s * .30})
+             contrast(${1 - s * .08})`,
+
+        skinGlow:
+            `brightness(${1 + s * .15})
+             saturate(${1 + s * .22})`,
+
+        skinNatural:
+            `brightness(${1 + s * .08})
+             contrast(${1 - s * .05})
+             saturate(${1 + s * .10})`
+    };
+
+    if (!effects[currentBeautyFilter]) {
+        originalUpdateBeauty();
+        return;
+    }
+
+    document.getElementById('beautyValue')
+        .textContent = value + '%';
+
+    const media = document.querySelector(
+        '#preview img, #preview video'
+    );
+
+    if (media && items[selected]) {
+
+        media.style.filter =
+            effects[currentBeautyFilter];
+
+        items[selected].filter =
+            effects[currentBeautyFilter];
+    }
+};
+
+</script>
+
+<!-- DTMD Camera: single full-screen capture interface -->
+<style>
+#dtmdCameraDialog {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #050505;
+    overflow: hidden;
+    direction: ltr;
+    color: #fff;
+}
+#dtmdCameraDialog:not([open]) { display: none; }
+#dtmdCameraDialog::backdrop { background: #050505; }
+#dtmdCameraPreview {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+    pointer-events: none;
+}
+.dtmd-camera-top {
+    position: absolute;
+    z-index: 2;
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    direction: ltr;
+}
+.dtmd-camera-top button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: rgba(0,0,0,.52);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 24px;
+}
+.dtmd-camera-top svg { display: block; width: 25px; height: 25px; }
+#dtmdCameraStatus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    direction: rtl;
+    text-align: center;
+    width: max-content;
+    max-width: 80%;
+    padding: 10px 14px;
+    background: rgba(0,0,0,.62);
+    color: #fff;
+    border-radius: 14px;
+}
+#dtmdCameraStatus[hidden] { display: none; }
+#dtmdCapture {
+    position: absolute;
+    display: block;
+    z-index: 3;
+    bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: 76px;
+    height: 76px;
+    padding: 0;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: linear-gradient(120deg, #ff293e, #1670ff, #00cf62, #ff293e);
+    background-size: 320% 320%;
+    animation: dtmdShutterColors 8s linear infinite;
+    box-shadow: inset 0 0 0 3px #151515, 0 4px 20px #0005;
+    transition: transform .15s ease;
+}
+#dtmdCapture:not(:disabled):active {
+    transform: translateX(-50%) scale(.94);
+}
+#dtmdCapture.is-captured {
+    opacity: 1;
+    animation: none;
+    background: #00d466;
+}
+@keyframes dtmdShutterColors {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #dtmdCapture { animation: none; }
+}
+</style>
+
+<dialog id="dtmdCameraDialog" aria-label="كاميرا DTMD">
+    <video id="dtmdCameraPreview" autoplay muted playsinline></video>
+
+    <div class="dtmd-camera-top">
+        <button type="button" onclick="closeDTMDCamera()" aria-label="إغلاق الكاميرا">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+        </button>
+        <button type="button" id="dtmdFlip" onclick="flipDTMDCamera()"
+                aria-label="التبديل بين الكاميرا الأمامية والخلفية" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 7a9 9 0 0 0-15-1L3 8M3 3v5h5M4 17a9 9 0 0 0 15 1l2-2m0 5v-5h-5"/>
+            </svg>
+        </button>
+    </div>
+
+    <p id="dtmdCameraStatus" role="status" hidden></p>
+
+    <button type="button" id="dtmdCapture" onclick="captureDTMDPhoto()"
+            aria-label="التقاط صورة" disabled></button>
+</dialog>
+
+<script>
+const dtmdCameraDialog = document.getElementById('dtmdCameraDialog');
+const dtmdCameraPreview = document.getElementById('dtmdCameraPreview');
+const dtmdCapture = document.getElementById('dtmdCapture');
+const dtmdFlip = document.getElementById('dtmdFlip');
+const dtmdCameraStatus = document.getElementById('dtmdCameraStatus');
+
+let dtmdCameraStream = null;
+let dtmdCameraRequest = 0;
+let dtmdFacing = 'environment';
+
+function setDTMDCameraStatus(message = '') {
+    dtmdCameraStatus.textContent = message;
+    dtmdCameraStatus.hidden = !message;
+}
+
+function stopDTMDStream() {
+    if (dtmdCameraStream) {
+        dtmdCameraStream.getTracks().forEach(track => track.stop());
+        dtmdCameraStream = null;
+    }
+    dtmdCameraPreview.srcObject = null;
+}
+
+function syncDTMDControls() {
+    const ready = dtmdCameraDialog.open && dtmdCameraStream &&
+        dtmdCameraPreview.readyState >= 2 &&
+        dtmdCameraPreview.videoWidth > 0 &&
+        !dtmdCapture.classList.contains('is-captured');
+    dtmdCapture.disabled = !ready;
+}
+
+dtmdCameraPreview.addEventListener('loadeddata', syncDTMDControls);
+dtmdCameraPreview.addEventListener('playing', syncDTMDControls);
+
+async function startDTMDCamera(facing, exact = false) {
+    const request = ++dtmdCameraRequest;
+    dtmdCapture.disabled = true;
+    dtmdFlip.disabled = true;
+    dtmdCapture.classList.remove('is-captured');
+    stopDTMDStream();
+    setDTMDCameraStatus('جارٍ تشغيل الكاميرا…');
+
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: exact ? { exact: facing } : { ideal: facing },
+                width: { ideal: 1920 },
+                height: { ideal: 1080 }
+            },
+            audio: false
+        });
+
+        if (request !== dtmdCameraRequest || !dtmdCameraDialog.open) {
+            stream.getTracks().forEach(track => track.stop());
+            return false;
+        }
+
+        dtmdCameraStream = stream;
+        const track = stream.getVideoTracks()[0];
+        dtmdFacing = track.getSettings?.().facingMode || facing;
+
+        if (exact && dtmdFacing !== facing) {
+            stopDTMDStream();
+            return false;
+        }
+
+        dtmdCameraPreview.style.transform =
+            dtmdFacing === 'user' ? 'scaleX(-1)' : 'none';
+        dtmdCameraPreview.srcObject = stream;
+        await dtmdCameraPreview.play();
+
+        if (request !== dtmdCameraRequest || !dtmdCameraDialog.open) return false;
+
+        syncDTMDControls();
+        dtmdFlip.disabled = false;
+        setDTMDCameraStatus('');
+        return true;
+    } catch (error) {
+        if (request === dtmdCameraRequest) stopDTMDStream();
+        console.warn('DTMD camera:', error);
+        return false;
+    }
+}
+
+async function openDTMDCamera() {
+    if (dtmdCameraDialog.open) return;
+
+    if (!navigator.mediaDevices?.getUserMedia ||
+        typeof dtmdCameraDialog.showModal !== 'function') {
+        alert('الكاميرا غير متاحة في هذه المعاينة. افتح التطبيق في بيئة تدعم الكاميرا.');
+        return;
+    }
+
+    dtmdCameraDialog.showModal();
+    const request = dtmdCameraRequest + 1;
+    const ok = await startDTMDCamera('environment');
+    if (!ok && request === dtmdCameraRequest && dtmdCameraDialog.open) {
+        closeDTMDCamera();
+        alert('تعذر فتح الكاميرا. تحقق من صلاحية الكاميرا في التطبيق وإعدادات الجهاز.');
+    }
+}
+
+async function flipDTMDCamera() {
+    if (dtmdFlip.disabled || !dtmdCameraDialog.open) return;
+    const previous = dtmdFacing;
+    const next = previous === 'user' ? 'environment' : 'user';
+    const request = dtmdCameraRequest + 1;
+    const ok = await startDTMDCamera(next, true);
+    if (!ok && request === dtmdCameraRequest && dtmdCameraDialog.open) {
+        const retry = dtmdCameraRequest + 1;
+        const restored = await startDTMDCamera(previous);
+        if (retry !== dtmdCameraRequest || !dtmdCameraDialog.open) return;
+        if (!restored) closeDTMDCamera();
+        alert('تعذر تشغيل الكاميرا الأخرى.');
+    }
+}
+
+function closeDTMDCamera() {
+    ++dtmdCameraRequest;
+    stopDTMDStream();
+    dtmdCapture.classList.remove('is-captured');
+    dtmdCapture.disabled = true;
+    dtmdFlip.disabled = true;
+    setDTMDCameraStatus('');
+    if (dtmdCameraDialog.open) dtmdCameraDialog.close();
+}
+
+dtmdCameraDialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeDTMDCamera();
+});
+window.addEventListener('pagehide', closeDTMDCamera);
+
+async function captureDTMDPhoto() {
+    if (dtmdCapture.disabled || !dtmdCameraDialog.open) return;
+    const v = dtmdCameraPreview;
+    if (v.readyState < 2 || !v.videoWidth || !v.videoHeight) return;
+
+    const request = dtmdCameraRequest;
+    dtmdCapture.disabled = true;
+    dtmdFlip.disabled = true;
+    dtmdCapture.classList.add('is-captured');
+
+    try {
+        // Freeze the exact image visible in the full-screen camera.
+        const canvas = document.createElement('canvas');
+        const ratio = v.clientWidth / v.clientHeight ||
+            v.videoWidth / v.videoHeight;
+        let width = v.videoWidth;
+        let height = v.videoHeight;
+        if (width / height > ratio) width = height * ratio;
+        else height = width / ratio;
+
+        const scale = Math.min(1, 1440 / Math.max(width, height));
+        canvas.width = Math.max(1, Math.round(width * scale));
+        canvas.height = Math.max(1, Math.round(height * scale));
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas unavailable');
+
+        if (dtmdFacing === 'user') {
+            ctx.translate(canvas.width, 0);
+            ctx.scale(-1, 1);
+        }
+
+        ctx.drawImage(v, (v.videoWidth - width) / 2,
+            (v.videoHeight - height) / 2, width, height,
+            0, 0, canvas.width, canvas.height);
+
+        // A data URL remains viewable even if the camera stream is closed.
+        const url = canvas.toDataURL('image/jpeg', 0.9);
+        if (!url.startsWith('data:image/')) throw new Error('Image encoding failed');
+        const bytes = Uint8Array.from(atob(url.split(',')[1]), c => c.charCodeAt(0));
+        const file = new File([bytes], 'camera-' + Date.now() + '.jpg', {
+            type: 'image/jpeg'
+        });
+
+        // Keep the shutter green for 500 ms before returning to the editor.
+        await new Promise(resolve => setTimeout(resolve, 500));
+        if (request !== dtmdCameraRequest || !dtmdCameraDialog.open) return;
+
+        items.push({
+            type: 'image',
+            file,
+            url,
+            caption: '',
+            background: '#ffffff'
+        });
+
+        closeDTMDCamera();
+        showItem(items.length - 1);
+    } catch (error) {
+        if (request !== dtmdCameraRequest) return;
+        console.error(error);
+        dtmdCapture.classList.remove('is-captured');
+        syncDTMDControls();
+        dtmdFlip.disabled = false;
+        alert('تعذر التقاط الصورة. حاول مرة أخرى.');
+    }
+}
+</script>
+
+<style>
+#dtmdStoriesList {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+}
+
+.dtmd-save-ring {
+    position: absolute;
+    inset: -4px;
+    z-index: 8;
+    border-radius: 50%;
+    padding: 3px;
+    pointer-events: none;
+
+    background: conic-gradient(
+        #10d98b,
+        #38bdf8,
+        #10d98b
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    animation: dtmdStorySpin 1s linear infinite;
+}
+
+@keyframes dtmdStorySpin {
+    to { transform: rotate(360deg); }
+}
+
+#dtmdMyStory {
+    flex: 0 0 78px;
+    width: 78px;
+    border: 0;
+    background: transparent;
+    color: #176449;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+}
+
+.dtmd-my-ring {
+    width: 68px;
+    height: 68px;
+    padding: 3px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #17d88b, #38bdf8, #17d88b
+    );
+    margin: 0 auto 6px;
+    display: grid;
+    place-items: center;
+}
+
+.dtmd-my-ring img,
+.dtmd-my-ring span {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: 2px solid white;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e1f8eb;
+}
+
+#dtmdLocalStoryStatus {
+    color: #087d5b;
+    font-size: 13px;
+    padding: 6px 14px;
+}
+
+#dtmdLocalViewer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    box-sizing: border-box;
+    margin: 0;
+    border: none;
+    padding: 16px;
+    background: #0c0c0c;
+    color: white;
+}
+
+#dtmdLocalViewer[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#dtmdLocalViewer::backdrop {
+    background: #0c0c0c;
+}
+
+#dtmdLocalViewer button {
+    background: #ffffff20;
+    color: white;
+    border: 1px solid #ffffff40;
+    padding: 10px 14px;
+    border-radius: 20px;
+}
+
+#dtmdLocalMedia {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+}
+
+#dtmdLocalMedia img,
+#dtmdLocalMedia video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dtmd-save-ring { animation: none; }
+}
+</style>
+
+<script>
+(function () {
+
+    const DAY = 86400000;
+    let active = [];
+    let busy = false;
+
+    function openDB() {
+        return new Promise((resolve, reject) => {
+            const req = indexedDB.open('DTMD_Stories_Media', 1);
+
+            req.onupgradeneeded = () => {
+                if (!req.result.objectStoreNames.contains('stories')) {
+                    req.result.createObjectStore('stories', { keyPath: 'id' });
+                }
+            };
+
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+            req.onblocked = () => reject(new Error('Database blocked'));
+        });
+    }
+
+    function all(db) {
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction('stories', 'readonly');
+            const req = tx.objectStore('stories').getAll();
+
+            tx.oncomplete = () => resolve(req.result || []);
+            tx.onabort = () => reject(tx.error);
+            tx.onerror = () => reject(tx.error);
+        });
+    }
+
+    function activate(db, id, owner) {
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction('stories', 'readwrite');
+            const store = tx.objectStore('stories');
+            const req = store.get(id);
+
+            req.onsuccess = () => {
+                const item = req.result;
+
+                if (!item || item.owner !== owner ||
+                    item.state !== 'queued') return;
+
+                const now = Date.now();
+
+                store.put({
+                    ...item,
+                    state: 'active',
+                    createdAt: now,
+                    expiresAt: now + DAY
+                });
+            };
+
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+            tx.onabort = () => reject(tx.error);
+        });
+    }
+
+    function removeExpired(db, rows) {
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction('stories', 'readwrite');
+            const store = tx.objectStore('stories');
+
+            rows.forEach(row => store.delete(row.id));
+
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+            tx.onabort = () => reject(tx.error);
+        });
+    }
+
+    function paint() {
+        return new Promise(resolve => {
+            const timer = setTimeout(resolve, 200);
+
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                clearTimeout(timer);
+                resolve();
+            }));
+        });
+    }
+
+    function viewMyStories() {
+
+        const stories = active.filter(
+            s => s.expiresAt > Date.now()
+        );
+
+        if (!stories.length) return;
+
+        let index = 0;
+        let url = '';
+
+        const viewer = document.createElement('dialog');
+        viewer.id = 'dtmdLocalViewer';
+
+        viewer.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <strong>حالتي</strong>
+                <span>على هذا الجهاز</span>
+                <button type="button" class="dtmd-view-close">×</button>
+            </div>
+
+            <div id="dtmdLocalMedia"></div>
+
+            <div class="dtmd-view-caption"
+                style="text-align:center;overflow-wrap:anywhere">
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <button type="button" class="dtmd-view-prev">السابق</button>
+                <span class="dtmd-view-count"></span>
+                <button type="button" class="dtmd-view-next">التالي</button>
+            </div>
+        `;
+
+        function show() {
+
+            if (url) URL.revokeObjectURL(url);
+
+            const item = stories[index];
+
+            url = URL.createObjectURL(item.media);
+
+            const media = document.createElement(
+                item.type === 'video' ? 'video' : 'img'
+            );
+
+            media.src = url;
+            media.style.filter = item.filter || 'none';
+
+            if (item.type === 'video') {
+                media.controls = true;
+                media.playsInline = true;
+            }
+
+            viewer.querySelector('#dtmdLocalMedia')
+                .replaceChildren(media);
+
+            viewer.querySelector('.dtmd-view-caption')
+                .textContent = item.caption || '';
+
+            viewer.querySelector('.dtmd-view-count')
+                .textContent = (index + 1) + ' / ' + stories.length;
+
+            viewer.querySelector('.dtmd-view-prev')
+                .disabled = index === 0;
+
+            viewer.querySelector('.dtmd-view-next')
+                .disabled = index === stories.length - 1;
+        }
+
+        viewer.querySelector('.dtmd-view-close').onclick =
+            () => viewer.close();
+
+        viewer.querySelector('.dtmd-view-prev').onclick = () => {
+            if (index > 0) { index--; show(); }
+        };
+
+        viewer.querySelector('.dtmd-view-next').onclick = () => {
+            if (index < stories.length - 1) { index++; show(); }
+        };
+
+        viewer.addEventListener('close', () => {
+            if (url) URL.revokeObjectURL(url);
+            viewer.remove();
+        }, { once: true });
+
+        document.body.appendChild(viewer);
+        viewer.showModal();
+        show();
+    }
+
+    async function refresh() {
+
+        const list = document.getElementById('dtmdStoriesList');
+
+        if (!list || busy) return;
+
+        busy = true;
+
+        let profile = {};
+
+        try {
+            profile = JSON.parse(
+                localStorage.getItem('dtmdProfile') || '{}'
+            ) || {};
+        } catch {}
+
+        const owner = String(
+            profile.userId ||
+            profile.id ||
+            profile.email ||
+            profile.username ||
+            'local-device'
+        );
+
+        const addButton = list.querySelector('.dtmd-story-add');
+
+        const avatar =
+            addButton?.querySelector('.dtmd-story-avatar');
+
+        let status =
+            document.getElementById('dtmdLocalStoryStatus');
+
+        if (!status) {
+            status = document.createElement('div');
+            status.id = 'dtmdLocalStoryStatus';
+            status.setAttribute('role', 'status');
+            list.after(status);
+        }
+
+        status.hidden = true;
+
+        let db;
+        let ring;
+
+        try {
+
+            db = await openDB();
+
+            const rows = await all(db);
+
+            const waiting = rows.filter(r =>
+                r.owner === owner &&
+                r.state === 'queued'
+            );
+
+            if (waiting.length) {
+
+                if (avatar) {
+
+                    avatar.style.position = 'relative';
+
+                    ring = document.createElement('span');
+
+                    ring.className = 'dtmd-save-ring';
+
+                    avatar.appendChild(ring);
+                }
+
+                status.hidden = false;
+                status.textContent = 'جارٍ حفظ الحالة على الجهاز...';
+
+                await paint();
+
+                for (let i = 0; i < waiting.length; i++) {
+
+                    await activate(db, waiting[i].id, owner);
+
+                    status.textContent = 'جارٍ حفظ الحالة — ' +
+                        Math.round((i + 1) / waiting.length * 100) + '%';
+
+                    await paint();
+                }
+            }
+
+            const latest = await all(db);
+
+            const expired = latest.filter(r =>
+                r.state === 'active' &&
+                r.expiresAt <= Date.now()
+            );
+
+            if (expired.length) {
+                await removeExpired(db, expired);
+            }
+
+            active = latest.filter(r =>
+                r.owner === owner &&
+                r.state === 'active' &&
+                r.expiresAt > Date.now()
+            ).sort((a,b) =>
+                a.createdAt - b.createdAt || a.index - b.index
+            );
+
+            document.getElementById('dtmdMyStory')?.remove();
+
+            if (active.length) {
+
+                const card = document.createElement('button');
+
+                card.type = 'button';
+                card.id = 'dtmdMyStory';
+
+                const circle = document.createElement('div');
+
+                circle.className = 'dtmd-my-ring';
+
+                const fallback = () => {
+                    const icon = document.createElement('span');
+                    icon.textContent = '👤';
+                    circle.replaceChildren(icon);
+                };
+
+                if (profile.profileImage) {
+
+                    const img = document.createElement('img');
+
+                    img.src = profile.profileImage;
+                    img.alt = 'صورتي الشخصية';
+                    img.onerror = fallback;
+
+                    circle.appendChild(img);
+
+                } else fallback();
+
+                card.appendChild(circle);
+
+                const label = document.createElement('span');
+
+                label.textContent = 'حالتي';
+
+                card.appendChild(label);
+
+                card.onclick = viewMyStories;
+
+                if (addButton) addButton.after(card);
+                else list.prepend(card);
+            }
+
+            if (waiting.length) {
+                status.textContent = 'تم حفظ حالتك على هذا الجهاز.';
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            status.hidden = false;
+
+            status.textContent =
+                'تعذر حفظ الحالة. حدّث الصفحة للمحاولة مرة أخرى.';
+
+        } finally {
+
+            ring?.remove();
+
+            db?.close();
+
+            busy = false;
+        }
+    }
+
+    function start() {
+
+        refresh();
+
+        setInterval(refresh, 60000);
+
+        window.addEventListener('pageshow', refresh);
+    }
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener(
+            'DOMContentLoaded', start, { once: true }
+        );
+
+    } else start();
+
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>الجينوسايد | ذاكرة الإيزيديين</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #050b1b;
+    --card: #0d1830;
+    --blue: #00d9ff;
+    --purple: #9270ff;
+    --text: #f0f6ff;
+    --muted: #b2c2db;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background:
+        radial-gradient(circle at top right, #112b58, transparent 35%),
+        radial-gradient(circle at bottom left, #201044, transparent 35%),
+        var(--bg);
+    color: var(--text);
+    line-height: 1.9;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: auto;
+}
+
+/* الشريط العلوي */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(5, 11, 27, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 217, 255, 0.25);
+}
+
+.navbar {
+    min-height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    color: var(--blue);
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 12px rgba(0, 217, 255, 0.6);
+}
+
+.back-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--blue);
+    border-radius: 12px;
+    color: var(--blue);
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: var(--blue);
+    color: #06101f;
+    box-shadow: 0 0 18px rgba(0, 217, 255, 0.5);
+}
+
+/* الواجهة الرئيسية */
+
+.hero {
+    text-align: center;
+    padding: 75px 15px 55px;
+}
+
+.hero-symbol {
+    font-size: 50px;
+    color: var(--blue);
+    animation: glow 2s infinite alternate;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 46px);
+    margin: 10px 0;
+    background: linear-gradient(90deg, #00d9ff, #b39aff, #00d9ff);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: gradient 5s linear infinite;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 15px auto;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.hero-label {
+    display: inline-block;
+    border: 1px solid rgba(0, 217, 255, 0.4);
+    border-radius: 30px;
+    padding: 5px 15px;
+    color: var(--blue);
+    font-size: 13px;
+}
+
+/* أقسام الصفحة */
+
+.section {
+    margin: 30px auto;
+    scroll-margin-top: 90px;
+}
+
+.section-title {
+    font-size: 25px;
+    color: var(--blue);
+    margin-bottom: 18px;
+    border-right: 4px solid var(--blue);
+    padding-right: 12px;
+}
+
+.card {
+    background: linear-gradient(
+        145deg,
+        rgba(18, 34, 65, 0.96),
+        rgba(9, 17, 37, 0.96)
+    );
+    border: 1px solid rgba(0, 217, 255, 0.19);
+    border-radius: 18px;
+    padding: 23px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.12);
+}
+
+.card h3 {
+    color: #b8eaff;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.icon {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+/* الخط الزمني */
+
+.timeline {
+    border-right: 2px solid var(--blue);
+    margin-right: 12px;
+    padding-right: 22px;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 5px 0 25px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    right: -29px;
+    top: 14px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 12px var(--blue);
+}
+
+.year {
+    display: inline-block;
+    color: var(--blue);
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* مربع المعلومات */
+
+.notice {
+    background: rgba(146, 112, 255, 0.08);
+    border: 1px solid rgba(146, 112, 255, 0.4);
+    border-radius: 15px;
+    padding: 18px;
+    color: #e4dcff;
+    margin: 20px 0;
+}
+
+.highlight {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+/* البحث */
+
+.search-box {
+    width: 100%;
+    background: #091329;
+    color: white;
+    border: 1px solid #25466b;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 22px;
+}
+
+.search-box:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.15);
+}
+
+.reference-list {
+    padding-right: 22px;
+    color: var(--muted);
+}
+
+.reference-list li {
+    margin-bottom: 10px;
+}
+
+.reference-list a {
+    color: var(--blue);
+}
+
+.reference-list a:hover {
+    text-decoration: underline;
+}
+
+/* أسفل الصفحة */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 50px;
+    border-top: 1px solid rgba(0, 217, 255, 0.2);
+    color: #8da2c1;
+    font-size: 13px;
+}
+
+.top-btn {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--blue);
+    background: #0b1a33;
+    color: var(--blue);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* الحركات */
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px var(--blue);
+    }
+    to {
+        text-shadow: 0 0 25px var(--blue);
+    }
+}
+
+@keyframes gradient {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* الهاتف */
+
+@media (max-width: 650px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 50px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<header>
+    <div class="container navbar">
+        <div class="logo">✦ ذاكرة الإيزيديين</div>
+
+        <a href="library.html" class="back-btn">
+            ↩ الرجوع إلى المكتبة
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-symbol">✧</div>
+
+        <span class="hero-label">التاريخ والذاكرة والتوثيق</span>
+
+        <h1>الإبادة الجماعية ضد الإيزيديين</h1>
+
+        <p>
+            مساحة معرفية لتوثيق ما حدث للإيزيديين في سنجار عام 2014،
+            والتعريف بتاريخهم وثقافتهم، وتكريم ذكرى الضحايا،
+            والتأكيد على أهمية حماية الإنسان وحقوقه.
+        </p>
+    </section>
+
+    <!-- البحث -->
+
+    <input
+        type="search"
+        id="search"
+        class="search-box"
+        placeholder="🔎 ابحث في أقسام الصفحة..."
+        aria-label="البحث في أقسام الصفحة"
+    >
+
+    <!-- تعريف -->
+
+    <section class="section searchable">
+        <h2 class="section-title">📖 ما معنى الإبادة الجماعية؟</h2>
+
+        <div class="card">
+            <h3>تعريف مبسط</h3>
+
+            <p>
+                الإبادة الجماعية جريمة خطيرة يُقصد بها تدمير جماعة قومية
+                أو إثنية أو عرقية أو دينية، كليًا أو جزئيًا، من خلال
+                أفعال محددة يعرّفها القانون الدولي.
+            </p>
+
+            <div class="notice">
+                لا تعني الإبادة الجماعية مجرد وقوع أعداد كبيرة من
+                الضحايا؛ بل يتطلب توصيفها القانوني توافر عناصر محددة،
+                من بينها القصد الخاص لتدمير جماعة محمية بصفتها تلك.
+            </div>
+        </div>
+    </section>
+
+    <!-- الإيزيديون -->
+
+    <section class="section searchable">
+        <h2 class="section-title">🕊️ الإيزيديون وسنجار</h2>
+
+        <div class="card">
+            <h3>من هم الإيزيديون؟</h3>
+
+            <p>
+                الإيزيديون جماعة دينية لها تراث روحي وثقافي ولغة
+                وتقاليد متوارثة عبر الأجيال. وتُعد منطقة سنجار في
+                شمال العراق من أبرز المناطق المرتبطة بتاريخهم
+                ووجودهم المجتمعي.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>أحداث آب/أغسطس 2014</h3>
+
+            <p>
+                في 3 آب/أغسطس 2014، هاجم تنظيم داعش منطقة سنجار
+                ومناطق إيزيدية مجاورة في العراق. قُتل مدنيون،
+                واختُطف آلاف الإيزيديين، وتعرض كثيرون للتهجير
+                والانتهاكات الجسيمة، وتشتتت عائلات عديدة.
+            </p>
+
+            <p style="margin-top:12px">
+                تركت هذه الأحداث آثارًا عميقة على الناجين وعائلاتهم
+                والمجتمع الإيزيدي، ولا تزال قضايا المفقودين والعودة
+                وإعادة الإعمار والعدالة مهمة حتى اليوم.
+            </p>
+        </div>
+    </section>
+
+    <!-- التسلسل الزمني -->
+
+    <section class="section searchable">
+        <h2 class="section-title">📅 التسلسل الزمني للأحداث</h2>
+
+        <div class="card">
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <span class="year">3 آب/أغسطس 2014</span>
+                    <h3>الهجوم على سنجار</h3>
+                    <p>
+                        شن تنظيم داعش هجومًا على سنجار ومناطق
+                        إيزيدية مجاورة، وبدأت موجات من النزوح
+                        والاختطاف والقتل.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="year">2014 وما بعده</span>
+                    <h3>النزوح واللجوء</h3>
+                    <p>
+                        اضطر كثير من الإيزيديين إلى مغادرة منازلهم،
+                        ولجأ عدد كبير منهم إلى مناطق أخرى داخل
+                        العراق أو إلى بلدان مختلفة.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="year">2015 وما بعده</span>
+                    <h3>التوثيق وجمع الشهادات</h3>
+                    <p>
+                        عمل ناجون وناجيات ومنظمات حقوقية وجهات
+                        دولية على توثيق الجرائم وجمع الأدلة
+                        وحفظ شهادات المتضررين.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="year">2021</span>
+                    <h3>اعتراف البرلمان الألماني</h3>
+                    <p>
+                        اعترف البرلمان الألماني في كانون الثاني/يناير
+                        2021 بالإبادة الجماعية التي ارتكبها تنظيم
+                        داعش ضد الإيزيديين.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="year">السنوات اللاحقة</span>
+                    <h3>العدالة وحقوق الناجين</h3>
+                    <p>
+                        استمرت الجهود الرامية إلى محاسبة المسؤولين،
+                        ودعم الناجين، والبحث عن المفقودين،
+                        والحفاظ على الذاكرة التاريخية.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- المناطق -->
+
+    <section class="section searchable">
+        <h2 class="section-title">🗺️ المناطق المتضررة</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="icon">🏔️</div>
+                <h3>سنجار</h3>
+                <p>
+                    منطقة في شمال غرب العراق، وترتبط ارتباطًا
+                    وثيقًا بالتاريخ والوجود الإيزيدي.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🏘️</div>
+                <h3>القرى والمناطق المحيطة</h3>
+                <p>
+                    تعرضت قرى ومجتمعات إيزيدية في محيط سنجار
+                    للهجوم، واضطر سكانها إلى النزوح.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">⛺</div>
+                <h3>مناطق النزوح</h3>
+                <p>
+                    انتقلت عائلات كثيرة إلى مناطق أخرى في إقليم
+                    كردستان العراق، وعاش بعضها في مخيمات للنازحين.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌍</div>
+                <h3>المهجر والشتات</h3>
+                <p>
+                    استقرت عائلات إيزيدية في بلدان مختلفة،
+                    وأصبحت قضايا الاندماج ولمّ شمل العائلات
+                    والحفاظ على الهوية ذات أهمية كبيرة.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- الضحايا والناجون -->
+
+    <section class="section searchable">
+        <h2 class="section-title">🤍 الضحايا والناجون</h2>
+
+        <div class="card">
+            <h3>حفظ الذاكرة باحترام</h3>
+
+            <p>
+                وراء كل رقم عائلة وحياة وذكريات. فقدت عائلات
+                إيزيدية أفرادًا من أحبائها، وما زال مصير بعض
+                المفقودين غير معروف. كما يواصل الناجون بناء
+                حياتهم والمطالبة بحقوقهم.
+            </p>
+
+            <p style="margin-top:12px">
+                من المهم الاستماع إلى شهادات الناجين بموافقتهم،
+                واحترام خصوصيتهم، وعدم نشر صور أو معلومات شخصية
+                دون إذنهم، وعدم اختزال تجاربهم في معاناتهم فقط.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>ما الذي يحتاجه الناجون؟</h3>
+
+            <p>
+                يشمل الدعم المطلوب الرعاية الصحية والنفسية،
+                والتعليم، وفرص العمل، ولمّ شمل العائلات،
+                والبحث عن المفقودين، والمساعدة على العودة
+                الآمنة والطوعية إلى المناطق الأصلية متى أمكن.
+            </p>
+        </div>
+    </section>
+
+    <!-- الثقافة والهوية -->
+
+    <section class="section searchable">
+        <h2 class="section-title">🌿 الحفاظ على الهوية الإيزيدية</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="icon">📜</div>
+                <h3>التراث الشفهي</h3>
+                <p>
+                    حفظ الروايات والأقوال والنصوص المتوارثة
+                    يساعد الأجيال الجديدة على معرفة تاريخها.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🎶</div>
+                <h3>الموسيقى والتقاليد</h3>
+                <p>
+                    تشكل الموسيقى والمناسبات الدينية والاجتماعية
+                    جزءًا من الذاكرة الثقافية للمجتمع الإيزيدي.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🗣️</div>
+                <h3>اللغة</h3>
+                <p>
+                    يساعد تعليم اللغة والتقاليد داخل الأسرة
+                    والمجتمع على استمرار نقل المعرفة بين الأجيال.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📚</div>
+                <h3>التعليم والتوثيق</h3>
+                <p>
+                    تتيح الكتب والأبحاث والمشاريع التعليمية
+                    معرفة التاريخ بصورة موثوقة ومحترمة.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- الاعتراف الدولي -->
+
+    <section class="section searchable">
+        <h2 class="section-title">🌍 التوثيق والاعتراف الدولي</h2>
+
+        <div class="card">
+            <h3>لماذا يعد التوثيق مهمًا؟</h3>
+
+            <p>
+                يساعد التوثيق الدقيق في حفظ الأدلة وشهادات
+                الناجين، وفهم ما حدث، ودعم التحقيقات والإجراءات
+                القضائية، ومواجهة إنكار الجرائم.
+            </p>
+
+            <p style="margin-top:12px">
+                ويجب أن يعتمد التوثيق على مصادر موثوقة،
+                وأن يميز بين الوقائع المثبتة والادعاءات
+                التي ما زالت قيد التحقيق.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>المساءلة والعدالة</h3>
+
+            <p>
+                تتطلب العدالة التحقيق في الجرائم ومحاسبة
+                المسؤولين وفق القانون، وحماية الشهود،
+                وضمان حقوق الناجين، وتوفير سبل التعويض
+                وجبر الضرر.
+            </p>
+        </div>
+
+        <div class="notice">
+            <strong>معلومة:</strong>
+            اعترفت جهات دولية ووطنية بالإبادة الجماعية ضد
+            الإيزيديين، لكن أشكال الاعتراف والإجراءات القانونية
+            تختلف من جهة إلى أخرى.
+        </div>
+    </section>
+
+    <!-- المصادر -->
+
+    <section class="section searchable">
+        <h2 class="section-title">📚 المصادر والمراجع</h2>
+
+        <div class="card">
+            <p>
+                للاطلاع على المعلومات والتقارير الأصلية،
+                يمكن الرجوع إلى المؤسسات التالية:
+            </p>
+
+            <br>
+
+            <ul class="reference-list">
+
+                <li>
+                    <a href="https://www.un.org/en/genocide-prevention"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        الأمم المتحدة — منع الإبادة الجماعية
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.unitad.un.org/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        فريق التحقيق التابع للأمم المتحدة
+                        لتعزيز المساءلة عن الجرائم المرتكبة
+                        من داعش (يونيتاد)
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.ohchr.org/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        مفوضية الأمم المتحدة السامية لحقوق الإنسان
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.bundestag.de/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        البرلمان الألماني — البوندستاغ
+                    </a>
+                </li>
+
+            </ul>
+
+            <p style="margin-top:18px; font-size:13px">
+                ملاحظة: عند إضافة تواريخ أو أرقام تفصيلية،
+                ينبغي مراجعتها في التقارير الأصلية وتحديد
+                مصدر كل معلومة.
+            </p>
+        </div>
+    </section>
+
+    <!-- رسالة ختامية -->
+
+    <section class="section searchable">
+        <div class="card" style="text-align:center">
+            <div class="hero-symbol">🕊️</div>
+
+            <h2 style="color:var(--blue); margin-bottom:12px">
+                الذاكرة مسؤولية
+            </h2>
+
+            <p>
+                نتذكر الضحايا، ونحترم الناجين، ونحفظ التاريخ
+                بالمعلومات الموثوقة، ونعمل من أجل عالم
+                يحترم كرامة الإنسان وحقوق جميع الجماعات.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>✦ ذاكرة الإيزيديين — التاريخ، الثقافة، والتوثيق</p>
+    <p>صفحة تعليمية وتوثيقية مستقلة</p>
+</footer>
+
+<button
+    class="top-btn"
+    onclick="window.scrollTo({top:0,behavior:'smooth'})"
+    aria-label="العودة إلى أعلى الصفحة">
+    ↑
+</button>
+
+<script>
+const searchInput = document.getElementById("search");
+const sections = document.querySelectorAll(".searchable");
+
+searchInput.addEventListener("input", function () {
+    const query = this.value.trim().toLocaleLowerCase("ar");
+
+    sections.forEach(function (section) {
+        const text = section.textContent.toLocaleLowerCase("ar");
+
+        section.style.display =
+            text.includes(query) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,4564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<meta
+    name="description"
+    content="DTMD - منصة اجتماعية للتواصل والمشاركة"
+>
+
+<title>DTMD 🌿 - إنشاء حساب</title>
+
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+
+    --green:#00d968;
+    --green2:#00a844;
+    --blue:#00a8ff;
+    --red:#ff3157;
+
+    --dark:#020907;
+
+    --card:rgba(6,25,17,.86);
+
+    --line:rgba(255,255,255,.09);
+
+    --text:#ffffff;
+
+    --muted:#9cafa6;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    min-height:100vh;
+
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    color:var(--text);
+
+    background:
+
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(0,255,110,.15),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(0,160,255,.13),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(255,30,80,.09),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            145deg,
+            #010604,
+            #061811 45%,
+            #020806
+        );
+
+    overflow-x:hidden;
+}
+
+
+/* =========================================================
+   LIGHT EFFECTS
+========================================================= */
+
+body::before,
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:420px;
+    height:420px;
+
+    border-radius:50%;
+
+    filter:blur(90px);
+
+    pointer-events:none;
+
+    z-index:-1;
+}
+
+body::before{
+
+    background:rgba(0,255,100,.12);
+
+    top:-150px;
+    left:-150px;
+
+    animation:
+        lightOne 15s ease-in-out infinite alternate;
+}
+
+body::after{
+
+    background:rgba(0,150,255,.10);
+
+    right:-150px;
+    bottom:-150px;
+
+    animation:
+        lightTwo 18s ease-in-out infinite alternate;
+}
+
+
+@keyframes lightOne{
+
+    0%{
+        transform:translate(0,0);
+    }
+
+    50%{
+        transform:translate(180px,150px);
+    }
+
+    100%{
+        transform:translate(40px,300px);
+    }
+}
+
+
+@keyframes lightTwo{
+
+    0%{
+        transform:translate(0,0);
+    }
+
+    50%{
+        transform:translate(-170px,-120px);
+    }
+
+    100%{
+        transform:translate(-30px,-260px);
+    }
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header{
+
+    height:72px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+
+    background:
+        rgba(2,10,6,.88);
+
+    backdrop-filter:
+        blur(20px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,.07);
+}
+
+
+.logo{
+
+    font-size:28px;
+
+    font-weight:950;
+
+    letter-spacing:1px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #00d968,
+            #00a8ff,
+            #ff3157,
+            #ffffff,
+            #00d968
+        );
+
+    background-size:350% 100%;
+
+    -webkit-background-clip:text;
+
+    background-clip:text;
+
+    color:transparent;
+
+    animation:
+        logoFlow 8s linear infinite;
+}
+
+
+@keyframes logoFlow{
+
+    from{
+        background-position:0%;
+    }
+
+    to{
+        background-position:350%;
+    }
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.container{
+
+    width:min(760px,94%);
+
+    margin:
+        25px auto 70px;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.card{
+
+    position:relative;
+
+    padding:
+        25px 20px 28px;
+
+    border-radius:32px;
+
+    background:
+        var(--card);
+
+    backdrop-filter:
+        blur(20px);
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+
+        0 35px 100px
+        rgba(0,0,0,.48),
+
+        inset 0 1px 0
+        rgba(255,255,255,.04);
+
+    overflow:hidden;
+}
+
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-2px;
+
+    padding:2px;
+
+    border-radius:34px;
+
+    background:
+
+        linear-gradient(
+            120deg,
+            #00d968,
+            #00a8ff,
+            #ff3157,
+            #ffffff,
+            #00d968
+        );
+
+    background-size:
+        400% 400%;
+
+    animation:
+        borderFlow 11s linear infinite;
+
+    -webkit-mask:
+
+        linear-gradient(#fff 0 0)
+        content-box,
+
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite:xor;
+
+    mask-composite:exclude;
+
+    pointer-events:none;
+}
+
+
+@keyframes borderFlow{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.title{
+
+    text-align:center;
+
+    font-size:31px;
+
+    font-weight:950;
+
+    margin-bottom:8px;
+}
+
+
+.subtitle{
+
+    text-align:center;
+
+    color:#a8b8b0;
+
+    font-size:14px;
+
+    line-height:1.9;
+
+    margin-bottom:22px;
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.progress-box{
+
+    padding:15px;
+
+    margin-bottom:22px;
+
+    border-radius:20px;
+
+    background:
+        rgba(255,255,255,.045);
+
+    border:
+        1px solid rgba(255,255,255,.07);
+}
+
+
+.progress-top{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:10px;
+
+    font-size:13px;
+}
+
+
+.progress-title{
+
+    color:#b7c7bf;
+}
+
+
+.progress-number{
+
+    color:#00e676;
+
+    font-weight:950;
+}
+
+
+.progress-track{
+
+    height:8px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+
+.progress-bar{
+
+    width:0%;
+
+    height:100%;
+
+    border-radius:20px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #00a844,
+            #00e676,
+            #00a8ff
+        );
+
+    background-size:200% 100%;
+
+    animation:
+        progressFlow 4s linear infinite;
+
+    transition:.35s ease;
+}
+
+
+@keyframes progressFlow{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:200%;
+    }
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    margin:
+        22px 0 14px;
+
+    font-size:18px;
+
+    font-weight:950;
+}
+
+
+.section::before{
+
+    content:"";
+
+    width:5px;
+
+    height:23px;
+
+    border-radius:20px;
+
+    background:
+
+        linear-gradient(
+            #00e676,
+            #00a8ff,
+            #ff3157
+        );
+}
+
+
+/* =========================================================
+   PHOTO
+========================================================= */
+
+.photo-section{
+
+    text-align:center;
+
+    padding:
+        5px 0 12px;
+}
+
+
+.photo-title{
+
+    font-size:18px;
+
+    font-weight:900;
+
+    margin-bottom:5px;
+}
+
+
+.photo-required{
+
+    color:#9cafa6;
+
+    font-size:12px;
+
+    margin-bottom:17px;
+}
+
+
+.photo-frame{
+
+    position:relative;
+
+    width:145px;
+
+    height:145px;
+
+    margin:
+        0 auto 13px;
+}
+
+
+.profile-preview{
+
+    width:145px;
+
+    height:145px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    background:
+        linear-gradient(
+            145deg,
+            #10271c,
+            #07140e
+        );
+
+    border:
+        4px solid #00d968;
+
+    box-shadow:
+
+        0 0 0 5px
+        rgba(0,168,255,.18),
+
+        0 0 0 9px
+        rgba(255,49,87,.13),
+
+        0 0 35px
+        rgba(0,217,104,.28);
+}
+
+
+.photo-ring{
+
+    position:absolute;
+
+    inset:-8px;
+
+    border-radius:50%;
+
+    border:
+        2px solid transparent;
+
+    border-top-color:#00e676;
+
+    border-right-color:#00a8ff;
+
+    border-bottom-color:#ff3157;
+
+    animation:
+        photoSpin 7s linear infinite;
+
+    pointer-events:none;
+}
+
+
+@keyframes photoSpin{
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+
+.photo-button{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    height:47px;
+
+    padding:
+        0 20px;
+
+    border-radius:15px;
+
+    background:
+
+        linear-gradient(
+            100deg,
+            rgba(0,200,83,.18),
+            rgba(0,168,255,.12)
+        );
+
+    border:
+        1px solid
+        rgba(0,217,104,.28);
+
+    color:white;
+
+    font-size:14px;
+
+    font-weight:850;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+
+.photo-button:hover{
+
+    transform:
+        translateY(-2px);
+
+    border-color:#00e676;
+}
+
+
+.photo-error{
+
+    min-height:19px;
+
+    margin-top:8px;
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   FIELDS
+========================================================= */
+
+.field{
+
+    margin-bottom:15px;
+}
+
+
+.field label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    font-size:13px;
+
+    color:#bdcbc4;
+
+    margin-bottom:7px;
+
+    font-weight:800;
+}
+
+
+.required-star{
+
+    color:#ff5270;
+}
+
+
+.input-wrap{
+
+    position:relative;
+}
+
+
+input,
+select,
+textarea{
+
+    width:100%;
+
+    border-radius:17px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.10);
+
+    background:
+        rgba(255,255,255,.055);
+
+    color:white;
+
+    outline:none;
+
+    padding:
+        0 15px;
+
+    font-size:15px;
+
+    transition:.25s;
+}
+
+
+input,
+select{
+
+    height:53px;
+}
+
+
+textarea{
+
+    min-height:110px;
+
+    padding:
+        14px 15px;
+
+    resize:vertical;
+
+    line-height:1.7;
+}
+
+
+input::placeholder,
+textarea::placeholder{
+
+    color:#71827a;
+}
+
+
+select{
+
+    cursor:pointer;
+}
+
+
+select option{
+
+    background:#071810;
+
+    color:white;
+}
+
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    border-color:
+        rgba(0,217,104,.65);
+
+    background:
+        rgba(0,217,104,.045);
+
+    box-shadow:
+
+        0 0 0 3px
+        rgba(0,217,104,.08),
+
+        0 0 25px
+        rgba(0,217,104,.10);
+}
+
+
+.field.valid input,
+.field.valid select,
+.field.valid textarea{
+
+    border-color:
+        rgba(0,230,118,.60);
+}
+
+
+.field.invalid input,
+.field.invalid select,
+.field.invalid textarea{
+
+    border-color:
+        rgba(255,49,87,.70);
+
+    box-shadow:
+
+        0 0 0 3px
+        rgba(255,49,87,.06);
+}
+
+
+/* =========================================================
+   PASSWORD EYE
+========================================================= */
+
+.password-eye{
+
+    position:absolute;
+
+    left:9px;
+
+    top:50%;
+
+    transform:
+        translateY(-50%);
+
+    width:39px;
+
+    height:39px;
+
+    border:0;
+
+    border-radius:12px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    transition:.2s;
+}
+
+
+.password-eye:hover{
+
+    background:
+        rgba(0,217,104,.15);
+}
+
+
+/* =========================================================
+   VALIDATION
+========================================================= */
+
+.validation{
+
+    min-height:18px;
+
+    margin-top:6px;
+
+    font-size:12px;
+
+    line-height:1.5;
+}
+
+
+.good{
+
+    color:#00e676;
+}
+
+
+.bad{
+
+    color:#ff5270;
+}
+
+
+/* =========================================================
+   PASSWORD STRENGTH
+========================================================= */
+
+.password-strength{
+
+    display:flex;
+
+    gap:4px;
+
+    margin-top:8px;
+}
+
+
+.strength-line{
+
+    flex:1;
+
+    height:4px;
+
+    border-radius:10px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    transition:.3s;
+}
+
+
+.strength-text{
+
+    margin-top:5px;
+
+    min-height:17px;
+
+    font-size:11px;
+}
+
+
+/* =========================================================
+   ROW
+========================================================= */
+
+.row{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:12px;
+}
+
+
+/* =========================================================
+   USERNAME INFO
+========================================================= */
+
+.username-info{
+
+    margin-top:7px;
+
+    font-size:11px;
+
+    color:#71827a;
+
+    line-height:1.6;
+}
+
+
+/* =========================================================
+   FIXED LANGUAGE
+========================================================= */
+
+.fixed-language{
+
+    height:53px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:
+        0 15px;
+
+    border-radius:17px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(0,217,104,.11),
+            rgba(0,168,255,.07)
+        );
+
+    border:
+        1px solid
+        rgba(0,217,104,.23);
+}
+
+
+.fixed-language strong{
+
+    color:white;
+}
+
+
+.fixed-language span{
+
+    color:#00e676;
+
+    font-weight:950;
+}
+
+
+/* =========================================================
+   LANGUAGES
+========================================================= */
+
+.languages-box{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+}
+
+
+.language-row{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 145px 42px;
+
+    gap:8px;
+
+    align-items:center;
+}
+
+
+.language-row select{
+
+    height:49px;
+}
+
+
+.remove-language{
+
+    width:42px;
+
+    height:42px;
+
+    border:0;
+
+    border-radius:13px;
+
+    color:white;
+
+    background:
+        rgba(255,49,87,.12);
+
+    border:
+        1px solid
+        rgba(255,49,87,.20);
+
+    cursor:pointer;
+
+    font-size:16px;
+}
+
+
+.add-language{
+
+    width:100%;
+
+    height:47px;
+
+    margin-top:3px;
+
+    border-radius:15px;
+
+    border:
+        1px dashed
+        rgba(0,217,104,.30);
+
+    background:
+        rgba(0,217,104,.055);
+
+    color:#00e676;
+
+    font-weight:850;
+
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   REGISTER
+========================================================= */
+
+.register-btn{
+
+    width:100%;
+
+    height:59px;
+
+    margin-top:13px;
+
+    border:0;
+
+    border-radius:19px;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:950;
+
+    cursor:pointer;
+
+    background:
+
+        linear-gradient(
+            100deg,
+            #009b40,
+            #00d968,
+            #00e676,
+            #00a844
+        );
+
+    background-size:300% 100%;
+
+    animation:
+        buttonFlow 5s ease-in-out infinite;
+
+    box-shadow:
+        0 15px 38px
+        rgba(0,217,104,.23);
+
+    transition:.25s;
+}
+
+
+.register-btn:hover{
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 18px 45px
+        rgba(0,217,104,.30);
+}
+
+
+.register-btn:active{
+
+    transform:
+        scale(.985);
+}
+
+
+.register-btn:disabled{
+
+    opacity:.45;
+
+    cursor:not-allowed;
+
+    transform:none;
+
+    box-shadow:none;
+}
+
+
+@keyframes buttonFlow{
+
+    0%{
+        background-position:0%;
+    }
+
+    50%{
+        background-position:100%;
+    }
+
+    100%{
+        background-position:0%;
+    }
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+.login-area{
+
+    margin-top:25px;
+
+    padding-top:21px;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.07);
+
+    text-align:center;
+}
+
+
+.login-area p{
+
+    color:#9eada6;
+
+    font-size:14px;
+
+    margin-bottom:10px;
+}
+
+
+.login-btn{
+
+    width:100%;
+
+    height:51px;
+
+    border-radius:16px;
+
+    background:
+        rgba(255,255,255,.055);
+
+    color:white;
+
+    border:
+        1px solid
+        rgba(255,255,255,.10);
+
+    font-size:15px;
+
+    font-weight:850;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+
+.login-btn:hover{
+
+    background:
+        rgba(0,217,104,.08);
+
+    border-color:
+        rgba(0,217,104,.30);
+}
+
+
+.login-box{
+
+    display:none;
+
+    margin-top:16px;
+
+    padding:18px;
+
+    border-radius:21px;
+
+    background:
+        rgba(0,0,0,.18);
+
+    border:
+        1px solid
+        rgba(255,255,255,.07);
+}
+
+
+.login-box.active{
+
+    display:block;
+
+    animation:
+        loginAppear .3s ease;
+}
+
+
+@keyframes loginAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(-8px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+.login-message{
+
+    min-height:20px;
+
+    margin-top:8px;
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:600px){
+
+    .header{
+        height:65px;
+    }
+
+    .logo{
+        font-size:24px;
+    }
+
+    .container{
+
+        width:94%;
+
+        margin-top:14px;
+    }
+
+    .card{
+
+        padding:
+            21px 13px 24px;
+
+        border-radius:26px;
+    }
+
+    .title{
+        font-size:25px;
+    }
+
+    .subtitle{
+        font-size:13px;
+    }
+
+    .row{
+
+        grid-template-columns:1fr;
+
+        gap:0;
+    }
+
+    .language-row{
+
+        grid-template-columns:
+            1fr 115px 40px;
+    }
+
+    .profile-preview,
+    .photo-frame{
+
+        width:125px;
+        height:125px;
+    }
+
+    input,
+    select{
+
+        height:51px;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media(min-width:601px)
+and (max-width:900px){
+
+    .container{
+
+        width:min(720px,92%);
+    }
+}
+
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media(min-width:901px){
+
+    .container{
+
+        width:760px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+    <div class="logo">
+        DTMD 🌿
+    </div>
+
+</header>
+
+
+
+<main class="container">
+
+<section class="card">
+
+
+<h1 class="title">
+    مرحباً بك في DTMD 🌿
+</h1>
+
+
+<p class="subtitle">
+
+    مساحة اجتماعية للتواصل والمشاركة
+    <br>
+    وبناء العلاقات بين المستخدمين.
+
+</p>
+
+
+
+<!-- =====================================================
+     PROGRESS
+===================================================== -->
+
+<div class="progress-box">
+
+    <div class="progress-top">
+
+        <span class="progress-title">
+            اكتمال الحساب
+        </span>
+
+        <span
+            id="progressNumber"
+            class="progress-number"
+        >
+            0%
+        </span>
+
+    </div>
+
+
+    <div class="progress-track">
+
+        <div
+            id="progressBar"
+            class="progress-bar"
+        ></div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     ACCOUNT
+===================================================== -->
+
+<div class="section">
+    إنشاء حساب
+</div>
+
+
+
+<!-- =====================================================
+     PROFILE IMAGE
+===================================================== -->
+
+<div class="photo-section">
+
+    <div class="photo-title">
+        صورة البروفايل
+    </div>
+
+    <div class="photo-required">
+        الصورة مطلوبة لإنشاء الحساب
+    </div>
+
+
+    <div class="photo-frame">
+
+        <img
+            id="profilePreview"
+            class="profile-preview"
+            alt="صورة البروفايل"
+        >
+
+        <div class="photo-ring"></div>
+
+    </div>
+
+
+    <input
+        id="profileImage"
+        type="file"
+        accept="image/*"
+        hidden
+    >
+
+
+    <button
+        type="button"
+        class="photo-button"
+        onclick="
+            document
+            .getElementById('profileImage')
+            .click()
+        "
+    >
+        📷 اختيار صورة البروفايل
+    </button>
+
+
+    <div
+        id="photoError"
+        class="photo-error"
+    ></div>
+
+</div>
+
+
+
+<!-- =====================================================
+     FULL NAME
+===================================================== -->
+
+<div class="field">
+
+    <label>
+        الاسم الثلاثي
+
+        <span class="required-star">
+            *
+        </span>
+    </label>
+
+
+    <input
+        id="fullName"
+        type="text"
+        placeholder="مثال: أحمد علي حسن"
+        autocomplete="name"
+    >
+
+
+    <div
+        id="fullNameMessage"
+        class="validation"
+    ></div>
+
+</div>
+
+
+
+<!-- =====================================================
+     USERNAME
+===================================================== -->
+
+<div class="field">
+
+    <label>
+        اسم المستخدم
+
+        <span class="required-star">
+            *
+        </span>
+    </label>
+
+
+    <input
+        id="username"
+        type="text"
+        placeholder="مثال: ahmed123"
+        autocomplete="username"
+        maxlength="30"
+    >
+
+
+    <div class="username-info">
+        اسم المستخدم سيظهر في البروفايل ويمكن استخدامه للتعرف عليك داخل DTMD.
+    </div>
+
+
+    <div
+        id="usernameMessage"
+        class="validation"
+    ></div>
+
+</div>
+
+
+
+<!-- =====================================================
+     EMAIL
+===================================================== -->
+
+<div class="field">
+
+    <label>
+
+        البريد الإلكتروني
+
+        <span class="required-star">
+            *
+        </span>
+
+    </label>
+
+
+    <input
+        id="email"
+        type="email"
+        placeholder="example@email.com"
+        autocomplete="email"
+    >
+
+
+    <div
+        id="emailMessage"
+        class="validation"
+    ></div>
+
+</div>
+
+
+
+<!-- =====================================================
+     PASSWORD
+===================================================== -->
+
+<div class="field">
+
+    <label>
+
+        كلمة المرور
+
+        <span class="required-star">
+            *
+        </span>
+
+    </label>
+
+
+    <div class="input-wrap">
+
+        <input
+            id="password"
+            type="password"
+            placeholder="6 أحرف على الأقل"
+            autocomplete="new-password"
+        >
+
+
+        <button
+            type="button"
+            class="password-eye"
+            onclick="
+                togglePassword(
+                    'password',
+                    this
+                )
+            "
+        >
+            👁
+        </button>
+
+    </div>
+
+
+    <div class="password-strength">
+
+        <div
+            id="strength1"
+            class="strength-line"
+        ></div>
+
+        <div
+            id="strength2"
+            class="strength-line"
+        ></div>
+
+        <div
+            id="strength3"
+            class="strength-line"
+        ></div>
+
+        <div
+            id="strength4"
+            class="strength-line"
+        ></div>
+
+    </div>
+
+
+    <div
+        id="passwordStrengthText"
+        class="strength-text"
+    ></div>
+
+
+    <div
+        id="passwordMessage"
+        class="validation"
+    ></div>
+
+</div>
+
+
+
+<!-- =====================================================
+     CONFIRM PASSWORD
+===================================================== -->
+
+<div class="field">
+
+    <label>
+
+        تأكيد كلمة المرور
+
+        <span class="required-star">
+            *
+        </span>
+
+    </label>
+
+
+    <div class="input-wrap">
+
+        <input
+            id="confirmPassword"
+            type="password"
+            placeholder="أعد كتابة كلمة المرور"
+            autocomplete="new-password"
+        >
+
+
+        <button
+            type="button"
+            class="password-eye"
+            onclick="
+                togglePassword(
+                    'confirmPassword',
+                    this
+                )
+            "
+        >
+            👁
+        </button>
+
+    </div>
+
+
+    <div
+        id="confirmMessage"
+        class="validation"
+    ></div>
+
+</div>
+
+
+
+<!-- =====================================================
+     PERSONAL INFORMATION
+===================================================== -->
+
+<div class="section">
+    المعلومات الشخصية
+</div>
+
+
+
+<!-- =====================================================
+     BIRTHDAY / ZODIAC
+===================================================== -->
+
+<div class="row">
+
+    <div class="field">
+
+        <label>
+
+            تاريخ الميلاد
+
+            <span class="required-star">
+                *
+            </span>
+
+        </label>
+
+
+        <input
+            id="birthday"
+            type="date"
+        >
+
+
+        <div
+            id="birthdayMessage"
+            class="validation"
+        ></div>
+
+    </div>
+
+
+    <div class="field">
+
+        <label>
+            البرج
+        </label>
+
+
+        <input
+            id="zodiac"
+            type="text"
+            placeholder="يظهر تلقائياً"
+            readonly
+        >
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MARITAL / GENDER
+===================================================== -->
+
+<div class="row">
+
+    <div class="field">
+
+        <label>
+
+            الحالة الاجتماعية
+
+            <span class="required-star">
+                *
+            </span>
+
+        </label>
+
+
+        <select id="maritalStatus">
+
+            <option value="">
+                اختر الحالة
+            </option>
+
+            <option value="أعزب">
+                أعزب
+            </option>
+
+            <option value="متزوج">
+                متزوج
+            </option>
+
+            <option value="مطلق">
+                مطلق
+            </option>
+
+            <option value="أرمل">
+                أرمل
+            </option>
+
+        </select>
+
+
+        <div
+            id="maritalMessage"
+            class="validation"
+        ></div>
+
+    </div>
+
+
+    <div class="field">
+
+        <label>
+
+            الجنس
+
+            <span class="required-star">
+                *
+            </span>
+
+        </label>
+
+
+        <select id="gender">
+
+            <option value="">
+                اختر
+            </option>
+
+            <option value="ذكر">
+                ذكر
+            </option>
+
+            <option value="أنثى">
+                أنثى
+            </option>
+
+        </select>
+
+
+        <div
+            id="genderMessage"
+            class="validation"
+        ></div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     COUNTRY
+===================================================== -->
+
+<div class="field">
+
+    <label>
+
+        الدولة
+
+        <span class="required-star">
+            *
+        </span>
+
+    </label>
+
+
+    <select id="country">
+
+        <option value="">
+            اختر الدولة
+        </option>
+
+        <option>ألمانيا</option>
+        <option>العراق</option>
+        <option>تركيا</option>
+        <option>سوريا</option>
+        <option>الأردن</option>
+        <option>لبنان</option>
+        <option>فرنسا</option>
+        <option>هولندا</option>
+        <option>بلجيكا</option>
+        <option>سويسرا</option>
+        <option>النمسا</option>
+        <option>السويد</option>
+        <option>النرويج</option>
+        <option>الدنمارك</option>
+        <option>فنلندا</option>
+        <option>إسبانيا</option>
+        <option>إيطاليا</option>
+        <option>بريطانيا</option>
+        <option>الولايات المتحدة</option>
+        <option>كندا</option>
+        <option>أستراليا</option>
+        <option>نيوزيلندا</option>
+        <option>روسيا</option>
+        <option>أوكرانيا</option>
+        <option>بولندا</option>
+        <option>رومانيا</option>
+        <option>اليونان</option>
+        <option>بلغاريا</option>
+        <option>البرتغال</option>
+        <option>التشيك</option>
+        <option>المجر</option>
+        <option>كرواتيا</option>
+        <option>صربيا</option>
+        <option>سلوفاكيا</option>
+        <option>سلوفينيا</option>
+        <option>الهند</option>
+        <option>الصين</option>
+        <option>اليابان</option>
+        <option>كوريا الجنوبية</option>
+        <option>مصر</option>
+        <option>السعودية</option>
+        <option>الإمارات</option>
+        <option>قطر</option>
+        <option>الكويت</option>
+        <option>البحرين</option>
+        <option>عُمان</option>
+        <option>اليمن</option>
+        <option>إيران</option>
+        <option>فلسطين</option>
+        <option>المغرب</option>
+        <option>الجزائر</option>
+        <option>تونس</option>
+        <option>ليبيا</option>
+        <option>السودان</option>
+        <option>جنوب أفريقيا</option>
+        <option>إثيوبيا</option>
+        <option>الصومال</option>
+        <option>كينيا</option>
+        <option>نيجيريا</option>
+        <option>البرازيل</option>
+        <option>المكسيك</option>
+        <option>الأرجنتين</option>
+        <option>تشيلي</option>
+
+    </select>
+
+
+    <div
+        id="countryMessage"
+        class="validation"
+    ></div>
+
+</div>
+
+
+
+<!-- =====================================================
+     REGION / PROFESSION
+===================================================== -->
+
+<div class="row">
+
+    <div class="field">
+
+        <label>
+
+            المنطقة / المدينة
+
+            <span class="required-star">
+                *
+            </span>
+
+        </label>
+
+
+        <input
+            id="region"
+            type="text"
+            placeholder="مثال: شنكال / هامبورغ"
+        >
+
+
+        <div
+            id="regionMessage"
+            class="validation"
+        ></div>
+
+    </div>
+
+
+    <div class="field">
+
+        <label>
+
+            المهنة
+
+            <span class="required-star">
+                *
+            </span>
+
+        </label>
+
+
+        <input
+            id="profession"
+            type="text"
+            placeholder="مثال: مصور / مبرمج"
+        >
+
+
+        <div
+            id="professionMessage"
+            class="validation"
+        ></div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     BIO
+===================================================== -->
+
+<div class="field">
+
+    <label>
+        نبذة عني
+    </label>
+
+
+    <textarea
+        id="bio"
+        maxlength="500"
+        placeholder="اكتب نبذة قصيرة عن نفسك..."
+    ></textarea>
+
+
+    <div
+        id="bioMessage"
+        class="validation"
+    ></div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MOTHER TONGUE
+===================================================== -->
+
+<div class="section">
+    اللغة والهوية
+</div>
+
+
+<div class="field">
+
+    <label>
+        اللغة الأم
+    </label>
+
+
+    <div class="fixed-language">
+
+        <strong>
+            اللغة الأم
+        </strong>
+
+        <span>
+            Ezidisch
+        </span>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     LANGUAGES
+===================================================== -->
+
+<div class="field">
+
+    <label>
+        اللغات ومستوياتها
+    </label>
+
+
+    <div
+        id="languagesBox"
+        class="languages-box"
+    ></div>
+
+
+    <button
+        type="button"
+        class="add-language"
+        onclick="addLanguage()"
+    >
+        ＋ إضافة لغة
+    </button>
+
+
+    <div
+        id="languagesMessage"
+        class="validation"
+    ></div>
+
+</div>
+
+
+
+<!-- =====================================================
+     EZIDI CLASS
+===================================================== -->
+
+<div class="field">
+
+    <label>
+
+        الطبقة الاجتماعية الإيزيدية
+
+        <span class="required-star">
+            *
+        </span>
+
+    </label>
+
+
+    <select id="ezidiClass">
+
+        <option value="">
+            اختر الطبقة
+        </option>
+
+        <option value="شيخ">
+            شيخ
+        </option>
+
+        <option value="بير">
+            بير
+        </option>
+
+        <option value="مريد">
+            مريد
+        </option>
+
+    </select>
+
+
+    <div
+        id="classMessage"
+        class="validation"
+    ></div>
+
+</div>
+
+
+
+<!-- =====================================================
+     COMMUNITY
+===================================================== -->
+
+<div class="field">
+
+    <label>
+
+        الموافقة
+
+        <span class="required-star">
+            *
+        </span>
+
+    </label>
+
+
+    <select id="community">
+
+        <option value="">
+            اختر
+        </option>
+
+        <option value="نعم">
+            نعم
+        </option>
+
+        <option value="لا">
+            لا
+        </option>
+
+    </select>
+
+
+    <div
+        id="communityMessage"
+        class="validation"
+    ></div>
+
+</div>
+
+
+
+<!-- =====================================================
+     REGISTER
+===================================================== -->
+
+<button
+    id="registerButton"
+    type="button"
+    class="register-btn"
+    onclick="registerAccount()"
+>
+
+    🌿 إنشاء الحساب
+
+</button>
+
+
+
+<!-- =====================================================
+     LOGIN
+===================================================== -->
+
+<div class="login-area">
+
+    <p>
+        لديك حساب بالفعل؟
+    </p>
+
+
+    <button
+        type="button"
+        class="login-btn"
+        onclick="showLogin()"
+    >
+        🔐 تسجيل الدخول
+    </button>
+
+
+    <div
+        id="loginBox"
+        class="login-box"
+    >
+
+        <div class="field">
+
+            <label>
+                البريد الإلكتروني
+            </label>
+
+
+            <input
+                id="loginEmail"
+                type="email"
+                placeholder="البريد الإلكتروني"
+            >
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                كلمة المرور
+            </label>
+
+
+            <div class="input-wrap">
+
+                <input
+                    id="loginPassword"
+                    type="password"
+                    placeholder="كلمة المرور"
+                >
+
+
+                <button
+                    type="button"
+                    class="password-eye"
+                    onclick="
+                        togglePassword(
+                            'loginPassword',
+                            this
+                        )
+                    "
+                >
+                    👁
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="register-btn"
+            onclick="loginAccount()"
+        >
+            دخول
+        </button>
+
+
+        <div
+            id="loginMessage"
+            class="login-message"
+        ></div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+</main>
+
+
+
+<script>
+
+/* =========================================================
+   DTMD ACCOUNT SYSTEM
+========================================================= */
+
+
+/*
+    التخزين الحالي محلي للتجربة.
+
+    البنية مصممة بحيث يمكن ربطها لاحقاً
+    بقاعدة بيانات حقيقية وسيرفر.
+*/
+
+
+const STORAGE_KEY =
+    "dtmdProfile";
+
+
+let selectedProfileImage = "";
+
+let languageCounter = 0;
+
+
+/* =========================================================
+   DEFAULT AVATAR
+========================================================= */
+
+function createDefaultAvatar(){
+
+    return "data:image/svg+xml;charset=UTF-8," +
+
+        encodeURIComponent(`
+
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="400"
+            height="400"
+            viewBox="0 0 400 400"
+        >
+
+            <defs>
+
+                <linearGradient
+                    id="g"
+                    x1="0"
+                    y1="0"
+                    x2="1"
+                    y2="1"
+                >
+
+                    <stop
+                        offset="0"
+                        stop-color="#0a3924"
+                    />
+
+                    <stop
+                        offset="1"
+                        stop-color="#07141d"
+                    />
+
+                </linearGradient>
+
+            </defs>
+
+
+            <rect
+                width="400"
+                height="400"
+                fill="url(#g)"
+            />
+
+
+            <circle
+                cx="200"
+                cy="145"
+                r="72"
+                fill="#82958c"
+            />
+
+
+            <path
+                d="
+                M70 370
+                C82 270 135 230 200 230
+                C265 230 318 270 330 370
+                Z
+                "
+                fill="#82958c"
+            />
+
+
+            <text
+                x="200"
+                y="55"
+                text-anchor="middle"
+                fill="#00e676"
+                font-size="28"
+                font-family="Arial"
+                font-weight="bold"
+            >
+                DTMD
+            </text>
+
+        </svg>
+
+        `);
+}
+
+
+document.getElementById(
+    "profilePreview"
+).src =
+    createDefaultAvatar();
+
+
+
+/* =========================================================
+   PROFILE IMAGE
+========================================================= */
+
+document.getElementById(
+    "profileImage"
+).addEventListener(
+    "change",
+    function(){
+
+        const file =
+            this.files[0];
+
+
+        if(!file){
+            return;
+        }
+
+
+        if(
+            !file.type.startsWith("image/")
+        ){
+
+            showPhotoError(
+                "رجاءً اختر صورة صحيحة."
+            );
+
+            return;
+        }
+
+
+        if(
+            file.size >
+            5 * 1024 * 1024
+        ){
+
+            showPhotoError(
+                "حجم الصورة يجب أن يكون أقل من 5 MB."
+            );
+
+            this.value = "";
+
+            return;
+        }
+
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload =
+            function(event){
+
+                selectedProfileImage =
+                    event.target.result;
+
+
+                document.getElementById(
+                    "profilePreview"
+                ).src =
+                    selectedProfileImage;
+
+
+                const error =
+                    document.getElementById(
+                        "photoError"
+                    );
+
+
+                error.textContent =
+                    "✓ تم اختيار صورة البروفايل";
+
+
+                error.className =
+                    "photo-error good";
+
+
+                updateProgress();
+
+            };
+
+
+        reader.readAsDataURL(file);
+
+    }
+);
+
+
+
+function showPhotoError(text){
+
+    const error =
+        document.getElementById(
+            "photoError"
+        );
+
+
+    error.textContent =
+        text;
+
+
+    error.className =
+        "photo-error bad";
+}
+
+
+
+/* =========================================================
+   PASSWORD VISIBILITY
+========================================================= */
+
+function togglePassword(
+    id,
+    button
+){
+
+    const input =
+        document.getElementById(id);
+
+
+    if(
+        input.type === "password"
+    ){
+
+        input.type =
+            "text";
+
+        button.textContent =
+            "🙈";
+
+    }else{
+
+        input.type =
+            "password";
+
+        button.textContent =
+            "👁";
+    }
+}
+
+
+
+/* =========================================================
+   EMAIL
+========================================================= */
+
+function validateEmail(email){
+
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        .test(email);
+}
+
+
+document.getElementById(
+    "email"
+).addEventListener(
+    "input",
+    function(){
+
+        const value =
+            this.value.trim();
+
+
+        const message =
+            document.getElementById(
+                "emailMessage"
+            );
+
+
+        if(!value){
+
+            message.textContent =
+                "رجاءً أدخل البريد الإلكتروني.";
+
+            message.className =
+                "validation bad";
+
+            markField(this,false);
+
+        }else if(
+            validateEmail(value)
+        ){
+
+            message.textContent =
+                "✓ البريد الإلكتروني صحيح.";
+
+            message.className =
+                "validation good";
+
+            markField(this,true);
+
+        }else{
+
+            message.textContent =
+                "✕ البريد الإلكتروني غير صحيح.";
+
+            message.className =
+                "validation bad";
+
+            markField(this,false);
+        }
+
+
+        updateProgress();
+
+    }
+);
+
+
+
+/* =========================================================
+   FULL NAME
+========================================================= */
+
+document.getElementById(
+    "fullName"
+).addEventListener(
+    "input",
+    function(){
+
+        const value =
+            this.value.trim();
+
+
+        const message =
+            document.getElementById(
+                "fullNameMessage"
+            );
+
+
+        if(value.length < 3){
+
+            message.textContent =
+                "رجاءً أدخل اسمك الثلاثي.";
+
+            message.className =
+                "validation bad";
+
+            markField(this,false);
+
+        }else{
+
+            message.textContent =
+                "✓ الاسم مكتمل.";
+
+            message.className =
+                "validation good";
+
+            markField(this,true);
+        }
+
+
+        updateProgress();
+
+    }
+);
+
+
+
+/* =========================================================
+   USERNAME
+========================================================= */
+
+document.getElementById(
+    "username"
+).addEventListener(
+    "input",
+    function(){
+
+        let value =
+            this.value.trim();
+
+
+        value =
+            value.replace(
+                /\s+/g,
+                ""
+            );
+
+
+        this.value =
+            value;
+
+
+        const message =
+            document.getElementById(
+                "usernameMessage"
+            );
+
+
+        if(value.length < 3){
+
+            message.textContent =
+                "رجاءً اختر اسم مستخدم من 3 أحرف على الأقل.";
+
+            message.className =
+                "validation bad";
+
+            markField(this,false);
+
+        }else{
+
+            message.textContent =
+                "✓ اسم المستخدم مناسب.";
+
+            message.className =
+                "validation good";
+
+            markField(this,true);
+        }
+
+
+        updateProgress();
+
+    }
+);
+
+
+
+/* =========================================================
+   PASSWORD
+========================================================= */
+
+document.getElementById(
+    "password"
+).addEventListener(
+    "input",
+    function(){
+
+        checkPassword();
+
+        checkPasswordMatch();
+
+        updateProgress();
+
+    }
+);
+
+
+document.getElementById(
+    "confirmPassword"
+).addEventListener(
+    "input",
+    function(){
+
+        checkPasswordMatch();
+
+        updateProgress();
+
+    }
+);
+
+
+
+function checkPassword(){
+
+    const password =
+        document.getElementById(
+            "password"
+        ).value;
+
+
+    const message =
+        document.getElementById(
+            "passwordMessage"
+        );
+
+
+    const text =
+        document.getElementById(
+            "passwordStrengthText"
+        );
+
+
+    const lines = [
+
+        document.getElementById(
+            "strength1"
+        ),
+
+        document.getElementById(
+            "strength2"
+        ),
+
+        document.getElementById(
+            "strength3"
+        ),
+
+        document.getElementById(
+            "strength4"
+        )
+
+    ];
+
+
+    lines.forEach(
+        line => {
+
+            line.style.background =
+                "rgba(255,255,255,.08)";
+
+        }
+    );
+
+
+    if(!password){
+
+        message.textContent =
+            "رجاءً أدخل كلمة المرور.";
+
+        message.className =
+            "validation bad";
+
+        text.textContent =
+            "";
+
+        markField(
+            document.getElementById(
+                "password"
+            ),
+            false
+        );
+
+        return;
+    }
+
+
+    let score = 0;
+
+
+    if(password.length >= 6)
+        score++;
+
+
+    if(password.length >= 10)
+        score++;
+
+
+    if(
+        /[A-Z]/.test(password)
+        &&
+        /[a-z]/.test(password)
+    )
+        score++;
+
+
+    if(
+        /\d/.test(password)
+        &&
+        /[^A-Za-z0-9]/.test(password)
+    )
+        score++;
+
+
+    for(
+        let i=0;
+        i<score;
+        i++
+    ){
+
+        if(score === 1){
+
+            lines[i].style.background =
+                "#ff3157";
+
+        }else if(score === 2){
+
+            lines[i].style.background =
+                "#ffb300";
+
+        }else{
+
+            lines[i].style.background =
+                "#00e676";
+        }
+    }
+
+
+    if(score <= 1){
+
+        text.textContent =
+            "قوة كلمة المرور: ضعيفة";
+
+        text.style.color =
+            "#ff5270";
+
+    }else if(score === 2){
+
+        text.textContent =
+            "قوة كلمة المرور: جيدة";
+
+        text.style.color =
+            "#ffb300";
+
+    }else{
+
+        text.textContent =
+            "قوة كلمة المرور: قوية";
+
+        text.style.color =
+            "#00e676";
+    }
+
+
+    if(password.length < 6){
+
+        message.textContent =
+            "رجاءً استخدم 6 أحرف أو أكثر.";
+
+        message.className =
+            "validation bad";
+
+        markField(
+            document.getElementById(
+                "password"
+            ),
+            false
+        );
+
+    }else{
+
+        message.textContent =
+            "✓ كلمة المرور مقبولة.";
+
+        message.className =
+            "validation good";
+
+        markField(
+            document.getElementById(
+                "password"
+            ),
+            true
+        );
+    }
+}
+
+
+
+/* =========================================================
+   PASSWORD MATCH
+========================================================= */
+
+function checkPasswordMatch(){
+
+    const password =
+        document.getElementById(
+            "password"
+        ).value;
+
+
+    const confirm =
+        document.getElementById(
+            "confirmPassword"
+        ).value;
+
+
+    const message =
+        document.getElementById(
+            "confirmMessage"
+        );
+
+
+    if(!confirm){
+
+        message.textContent =
+            "رجاءً أكد كلمة المرور.";
+
+        message.className =
+            "validation bad";
+
+        markField(
+            document.getElementById(
+                "confirmPassword"
+            ),
+            false
+        );
+
+        return;
+    }
+
+
+    if(password === confirm){
+
+        message.textContent =
+            "✓ كلمتا المرور متطابقتان.";
+
+        message.className =
+            "validation good";
+
+        markField(
+            document.getElementById(
+                "confirmPassword"
+            ),
+            true
+        );
+
+    }else{
+
+        message.textContent =
+            "✕ كلمتا المرور غير متطابقتين.";
+
+        message.className =
+            "validation bad";
+
+        markField(
+            document.getElementById(
+                "confirmPassword"
+            ),
+            false
+        );
+    }
+}
+
+
+
+/* =========================================================
+   FIELD STATE
+========================================================= */
+
+function markField(
+    element,
+    valid
+){
+
+    if(!element)
+        return;
+
+
+    const field =
+        element.closest(".field");
+
+
+    if(!field)
+        return;
+
+
+    field.classList.remove(
+        "valid",
+        "invalid"
+    );
+
+
+    field.classList.add(
+        valid
+            ? "valid"
+            : "invalid"
+    );
+}
+
+
+
+/* =========================================================
+   ZODIAC
+========================================================= */
+
+function calculateZodiac(
+    dateString
+){
+
+    if(!dateString)
+        return "";
+
+
+    const date =
+        new Date(
+            dateString +
+            "T12:00:00"
+        );
+
+
+    if(
+        isNaN(date.getTime())
+    )
+        return "";
+
+
+    const day =
+        date.getDate();
+
+
+    const month =
+        date.getMonth()+1;
+
+
+    if(
+        (month===3 && day>=21)
+        ||
+        (month===4 && day<=19)
+    )
+        return "♈ الحمل";
+
+
+    if(
+        (month===4 && day>=20)
+        ||
+        (month===5 && day<=20)
+    )
+        return "♉ الثور";
+
+
+    if(
+        (month===5 && day>=21)
+        ||
+        (month===6 && day<=20)
+    )
+        return "♊ الجوزاء";
+
+
+    if(
+        (month===6 && day>=21)
+        ||
+        (month===7 && day<=22)
+    )
+        return "♋ السرطان";
+
+
+    if(
+        (month===7 && day>=23)
+        ||
+        (month===8 && day<=22)
+    )
+        return "♌ الأسد";
+
+
+    if(
+        (month===8 && day>=23)
+        ||
+        (month===9 && day<=22)
+    )
+        return "♍ العذراء";
+
+
+    if(
+        (month===9 && day>=23)
+        ||
+        (month===10 && day<=22)
+    )
+        return "♎ الميزان";
+
+
+    if(
+        (month===10 && day>=23)
+        ||
+        (month===11 && day<=21)
+    )
+        return "♏ العقرب";
+
+
+    if(
+        (month===11 && day>=22)
+        ||
+        (month===12 && day<=21)
+    )
+        return "♐ القوس";
+
+
+    if(
+        (month===12 && day>=22)
+        ||
+        (month===1 && day<=19)
+    )
+        return "♑ الجدي";
+
+
+    if(
+        (month===1 && day>=20)
+        ||
+        (month===2 && day<=18)
+    )
+        return "♒ الدلو";
+
+
+    if(
+        (month===2 && day>=19)
+        ||
+        (month===3 && day<=20)
+    )
+        return "♓ الحوت";
+
+
+    return "";
+}
+
+
+
+/* =========================================================
+   BIRTHDAY
+========================================================= */
+
+document.getElementById(
+    "birthday"
+).addEventListener(
+    "change",
+    function(){
+
+        const zodiac =
+            calculateZodiac(
+                this.value
+            );
+
+
+        document.getElementById(
+            "zodiac"
+        ).value =
+            zodiac;
+
+
+        const message =
+            document.getElementById(
+                "birthdayMessage"
+            );
+
+
+        if(this.value){
+
+            message.textContent =
+                "✓ تاريخ الميلاد مكتمل.";
+
+            message.className =
+                "validation good";
+
+            markField(
+                this,
+                true
+            );
+
+        }else{
+
+            message.textContent =
+                "رجاءً أدخل تاريخ الميلاد.";
+
+            message.className =
+                "validation bad";
+
+            markField(
+                this,
+                false
+            );
+        }
+
+
+        updateProgress();
+
+    }
+);
+
+
+
+/* =========================================================
+   BIO
+========================================================= */
+
+document.getElementById(
+    "bio"
+).addEventListener(
+    "input",
+    updateProgress
+);
+
+
+
+/* =========================================================
+   ADD LANGUAGE
+========================================================= */
+
+function addLanguage(
+    name="",
+    level=""
+){
+
+    languageCounter++;
+
+
+    const box =
+        document.getElementById(
+            "languagesBox"
+        );
+
+
+    const row =
+        document.createElement(
+            "div"
+        );
+
+
+    row.className =
+        "language-row";
+
+
+    row.dataset.id =
+        languageCounter;
+
+
+    row.innerHTML = `
+
+        <select
+            class="language-name"
+        >
+
+            <option value="">
+                اختر اللغة
+            </option>
+
+            <option>العربية</option>
+            <option>English</option>
+            <option>Deutsch</option>
+            <option>Français</option>
+            <option>Türkçe</option>
+            <option>Русский</option>
+            <option>Español</option>
+            <option>Italiano</option>
+            <option>Nederlands</option>
+            <option>Português</option>
+            <option>فارسی</option>
+            <option>Українська</option>
+            <option>Polski</option>
+            <option>中文</option>
+            <option>日本語</option>
+            <option>한국어</option>
+            <option>Hindi</option>
+
+        </select>
+
+
+        <select
+            class="language-level"
+        >
+
+            <option value="">
+                المستوى
+            </option>
+
+            <option>مبتدئ A1</option>
+            <option>أساسي A2</option>
+            <option>متوسط B1</option>
+            <option>جيد B2</option>
+            <option>متقدم C1</option>
+            <option>متقن C2</option>
+            <option>ممتاز</option>
+
+        </select>
+
+
+        <button
+            type="button"
+            class="remove-language"
+            onclick="removeLanguage(this)"
+        >
+            ✕
+        </button>
+
+    `;
+
+
+    box.appendChild(row);
+
+
+    const nameSelect =
+        row.querySelector(
+            ".language-name"
+        );
+
+
+    const levelSelect =
+        row.querySelector(
+            ".language-level"
+        );
+
+
+    nameSelect.value =
+        name;
+
+
+    levelSelect.value =
+        level;
+
+
+    nameSelect.addEventListener(
+        "change",
+        updateProgress
+    );
+
+
+    levelSelect.addEventListener(
+        "change",
+        updateProgress
+    );
+
+
+    updateProgress();
+}
+
+
+
+/* =========================================================
+   REMOVE LANGUAGE
+========================================================= */
+
+function removeLanguage(button){
+
+    const row =
+        button.closest(
+            ".language-row"
+        );
+
+
+    if(row){
+
+        row.remove();
+    }
+
+
+    updateProgress();
+}
+
+
+
+/* =========================================================
+   INITIAL LANGUAGE
+========================================================= */
+
+addLanguage();
+
+
+
+/* =========================================================
+   COLLECT LANGUAGES
+========================================================= */
+
+function collectLanguages(){
+
+    const rows =
+        document.querySelectorAll(
+            ".language-row"
+        );
+
+
+    const languages = [];
+
+
+    rows.forEach(
+        row => {
+
+            const name =
+                row.querySelector(
+                    ".language-name"
+                ).value;
+
+
+            const level =
+                row.querySelector(
+                    ".language-level"
+                ).value;
+
+
+            if(name && level){
+
+                languages.push({
+
+                    name:name,
+
+                    level:level
+
+                });
+            }
+
+        }
+    );
+
+
+    return languages;
+}
+
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+function updateProgress(){
+
+    const fields = [
+
+        selectedProfileImage,
+
+        document.getElementById(
+            "fullName"
+        ).value.trim().length >= 3,
+
+        document.getElementById(
+            "username"
+        ).value.trim().length >= 3,
+
+        validateEmail(
+            document.getElementById(
+                "email"
+            ).value.trim()
+        ),
+
+        document.getElementById(
+            "password"
+        ).value.length >= 6,
+
+        document.getElementById(
+            "confirmPassword"
+        ).value ===
+        document.getElementById(
+            "password"
+        ).value
+        &&
+        document.getElementById(
+            "confirmPassword"
+        ).value !== "",
+
+        document.getElementById(
+            "birthday"
+        ).value,
+
+        document.getElementById(
+            "maritalStatus"
+        ).value,
+
+        document.getElementById(
+            "gender"
+        ).value,
+
+        document.getElementById(
+            "country"
+        ).value,
+
+        document.getElementById(
+            "region"
+        ).value.trim(),
+
+        document.getElementById(
+            "profession"
+        ).value.trim(),
+
+        document.getElementById(
+            "bio"
+        ).value.trim(),
+
+        document.getElementById(
+            "ezidiClass"
+        ).value,
+
+        document.getElementById(
+            "community"
+        ).value,
+
+        collectLanguages().length > 0
+
+    ];
+
+
+    const completed =
+        fields.filter(
+            Boolean
+        ).length;
+
+
+    const percentage =
+        Math.round(
+            completed /
+            fields.length *
+            100
+        );
+
+
+    document.getElementById(
+        "progressNumber"
+    ).textContent =
+        percentage + "%";
+
+
+    document.getElementById(
+        "progressBar"
+    ).style.width =
+        percentage + "%";
+}
+
+
+
+/* =========================================================
+   WATCH FIELDS
+========================================================= */
+
+[
+    "maritalStatus",
+    "gender",
+    "country",
+    "region",
+    "profession",
+    "ezidiClass",
+    "community"
+].forEach(
+    id => {
+
+        const element =
+            document.getElementById(id);
+
+
+        element.addEventListener(
+            "change",
+            function(){
+
+                updateProgress();
+
+
+                if(this.value){
+
+                    markField(
+                        this,
+                        true
+                    );
+                }
+
+            }
+        );
+
+
+        element.addEventListener(
+            "input",
+            updateProgress
+        );
+
+    }
+);
+
+
+
+/* =========================================================
+   CREATE USER ID
+========================================================= */
+
+function createUserId(){
+
+    return (
+        "dtmd_" +
+        Date.now().toString(36) +
+        "_" +
+        Math.random()
+            .toString(36)
+            .substring(2,8)
+    );
+}
+
+
+
+/* =========================================================
+   USERNAME FALLBACK
+========================================================= */
+
+function createUsernameFromName(name){
+
+    const clean =
+        name
+        .toLowerCase()
+        .replace(
+            /\s+/g,
+            ""
+        )
+        .replace(
+            /[^a-zA-Z0-9\u0600-\u06ff]/g,
+            ""
+        );
+
+
+    return clean ||
+        "dtmduser";
+}
+
+
+
+/* =========================================================
+   VALIDATION MESSAGE
+========================================================= */
+
+function showValidation(
+    id,
+    text
+){
+
+    const element =
+        document.getElementById(id);
+
+
+    if(!element)
+        return;
+
+
+    element.textContent =
+        "✕ " + text;
+
+
+    element.className =
+        "validation bad";
+}
+
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+function focusElement(id){
+
+    const element =
+        document.getElementById(id);
+
+
+    if(!element)
+        return;
+
+
+    element.focus();
+
+
+    element.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+
+
+
+/* =========================================================
+   REGISTER ACCOUNT
+========================================================= */
+
+function registerAccount(){
+
+    const fullName =
+        document.getElementById(
+            "fullName"
+        ).value.trim();
+
+
+    let username =
+        document.getElementById(
+            "username"
+        ).value.trim();
+
+
+    const email =
+        document.getElementById(
+            "email"
+        ).value.trim();
+
+
+    const password =
+        document.getElementById(
+            "password"
+        ).value;
+
+
+    const confirmPassword =
+        document.getElementById(
+            "confirmPassword"
+        ).value;
+
+
+    const birthday =
+        document.getElementById(
+            "birthday"
+        ).value;
+
+
+    const maritalStatus =
+        document.getElementById(
+            "maritalStatus"
+        ).value;
+
+
+    const gender =
+        document.getElementById(
+            "gender"
+        ).value;
+
+
+    const country =
+        document.getElementById(
+            "country"
+        ).value;
+
+
+    const region =
+        document.getElementById(
+            "region"
+        ).value.trim();
+
+
+    const profession =
+        document.getElementById(
+            "profession"
+        ).value.trim();
+
+
+    const bio =
+        document.getElementById(
+            "bio"
+        ).value.trim();
+
+
+    const ezidiClass =
+        document.getElementById(
+            "ezidiClass"
+        ).value;
+
+
+    const community =
+        document.getElementById(
+            "community"
+        ).value;
+
+
+    const languages =
+        collectLanguages();
+
+
+
+    /* =====================================================
+       VALIDATION
+    ===================================================== */
+
+    if(!selectedProfileImage){
+
+        showPhotoError(
+            "رجاءً أضف صورة البروفايل قبل إنشاء الحساب."
+        );
+
+        document
+            .querySelector(
+                ".photo-section"
+            )
+            .scrollIntoView({
+                behavior:"smooth",
+                block:"center"
+            });
+
+        return;
+    }
+
+
+
+    if(fullName.length < 3){
+
+        showValidation(
+            "fullNameMessage",
+            "رجاءً أدخل اسمك الثلاثي."
+        );
+
+        focusElement("fullName");
+
+        return;
+    }
+
+
+
+    if(username.length < 3){
+
+        showValidation(
+            "usernameMessage",
+            "رجاءً أدخل اسم مستخدم صحيح."
+        );
+
+        focusElement("username");
+
+        return;
+    }
+
+
+
+    if(!validateEmail(email)){
+
+        showValidation(
+            "emailMessage",
+            "رجاءً أدخل بريداً إلكترونياً صحيحاً."
+        );
+
+        focusElement("email");
+
+        return;
+    }
+
+
+
+    if(password.length < 6){
+
+        showValidation(
+            "passwordMessage",
+            "رجاءً أدخل كلمة مرور من 6 أحرف على الأقل."
+        );
+
+        focusElement("password");
+
+        return;
+    }
+
+
+
+    if(password !== confirmPassword){
+
+        showValidation(
+            "confirmMessage",
+            "رجاءً تأكد من تطابق كلمتي المرور."
+        );
+
+        focusElement("confirmPassword");
+
+        return;
+    }
+
+
+
+    if(!birthday){
+
+        showValidation(
+            "birthdayMessage",
+            "رجاءً أدخل تاريخ الميلاد."
+        );
+
+        focusElement("birthday");
+
+        return;
+    }
+
+
+
+    if(!maritalStatus){
+
+        showValidation(
+            "maritalMessage",
+            "رجاءً اختر الحالة الاجتماعية."
+        );
+
+        focusElement("maritalStatus");
+
+        return;
+    }
+
+
+
+    if(!gender){
+
+        showValidation(
+            "genderMessage",
+            "رجاءً اختر الجنس."
+        );
+
+        focusElement("gender");
+
+        return;
+    }
+
+
+
+    if(!country){
+
+        showValidation(
+            "countryMessage",
+            "رجاءً اختر الدولة."
+        );
+
+        focusElement("country");
+
+        return;
+    }
+
+
+
+    if(!region){
+
+        showValidation(
+            "regionMessage",
+            "رجاءً أدخل المنطقة أو المدينة."
+        );
+
+        focusElement("region");
+
+        return;
+    }
+
+
+
+    if(!profession){
+
+        showValidation(
+            "professionMessage",
+            "رجاءً أدخل المهنة."
+        );
+
+        focusElement("profession");
+
+        return;
+    }
+
+
+
+    if(languages.length === 0){
+
+        showValidation(
+            "languagesMessage",
+            "رجاءً اختر لغة واحدة على الأقل وحدد مستواها."
+        );
+
+        document
+            .getElementById(
+                "languagesBox"
+            )
+            .scrollIntoView({
+                behavior:"smooth",
+                block:"center"
+            });
+
+        return;
+    }
+
+
+
+    const languageRows =
+        document.querySelectorAll(
+            ".language-row"
+        );
+
+
+    for(
+        const row of languageRows
+    ){
+
+        const name =
+            row.querySelector(
+                ".language-name"
+            ).value;
+
+
+        const level =
+            row.querySelector(
+                ".language-level"
+            ).value;
+
+
+        if(!name || !level){
+
+            showValidation(
+                "languagesMessage",
+                "رجاءً اختر اللغة والمستوى لكل خانة."
+            );
+
+            row.scrollIntoView({
+                behavior:"smooth",
+                block:"center"
+            });
+
+            return;
+        }
+    }
+
+
+
+    if(!ezidiClass){
+
+        showValidation(
+            "classMessage",
+            "رجاءً اختر الطبقة الاجتماعية الإيزيدية."
+        );
+
+        focusElement("ezidiClass");
+
+        return;
+    }
+
+
+
+    if(!community){
+
+        showValidation(
+            "communityMessage",
+            "رجاءً اختر الموافقة."
+        );
+
+        focusElement("community");
+
+        return;
+    }
+
+
+
+    /* =====================================================
+       USER ID
+    ===================================================== */
+
+    const userId =
+        createUserId();
+
+
+
+    /* =====================================================
+       PROFILE DATA
+    ===================================================== */
+
+    const profile = {
+
+        id:
+            userId,
+
+
+        username:
+            username ||
+            createUsernameFromName(
+                fullName
+            ),
+
+
+        fullName:
+            fullName,
+
+
+        email:
+            email,
+
+
+        profileImage:
+            selectedProfileImage,
+
+
+        birthday:
+            birthday,
+
+
+        zodiac:
+            calculateZodiac(
+                birthday
+            ),
+
+
+        gender:
+            gender,
+
+
+        maritalStatus:
+            maritalStatus,
+
+
+        country:
+            country,
+
+
+        region:
+            region,
+
+
+        profession:
+            profession,
+
+
+        motherTongue:
+            "Ezidisch",
+
+
+        languages:
+            languages,
+
+
+        ezidiClass:
+            ezidiClass,
+
+
+        community:
+            community,
+
+
+        bio:
+            bio,
+
+
+        createdAt:
+            new Date()
+            .toISOString(),
+
+
+        updatedAt:
+            new Date()
+            .toISOString()
+
+    };
+
+
+
+    /* =====================================================
+       AUTH DATA
+       مؤقت للتجربة المحلية فقط
+    ===================================================== */
+
+    const auth = {
+
+        email:
+            email,
+
+        password:
+            password
+
+    };
+
+
+
+    /* =====================================================
+       SAVE PROFILE
+    ===================================================== */
+
+    try{
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(profile)
+        );
+
+
+        localStorage.setItem(
+            "dtmdAuth",
+            JSON.stringify(auth)
+        );
+
+
+        localStorage.setItem(
+            "dtmdLoggedIn",
+            "true"
+        );
+
+
+    }catch(error){
+
+        alert(
+            "تعذر حفظ الحساب. حاول استخدام صورة أصغر."
+        );
+
+        return;
+    }
+
+
+
+    /* =====================================================
+       SUCCESS
+    ===================================================== */
+
+    const button =
+        document.getElementById(
+            "registerButton"
+        );
+
+
+    button.disabled =
+        true;
+
+
+    button.textContent =
+        "✓ تم إنشاء الحساب";
+
+
+    setTimeout(
+        function(){
+
+            window.location.href =
+                "main.html";
+
+        },
+        700
+    );
+}
+
+
+
+/* =========================================================
+   LOGIN BOX
+========================================================= */
+
+function showLogin(){
+
+    document
+        .getElementById(
+            "loginBox"
+        )
+        .classList.toggle(
+            "active"
+        );
+}
+
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+function loginAccount(){
+
+    const email =
+        document.getElementById(
+            "loginEmail"
+        ).value.trim();
+
+
+    const password =
+        document.getElementById(
+            "loginPassword"
+        ).value;
+
+
+    const message =
+        document.getElementById(
+            "loginMessage"
+        );
+
+
+    let auth =
+        null;
+
+
+    try{
+
+        const saved =
+            localStorage.getItem(
+                "dtmdAuth"
+            );
+
+
+        if(saved){
+
+            auth =
+                JSON.parse(
+                    saved
+                );
+        }
+
+    }catch(error){
+
+        auth =
+            null;
+    }
+
+
+
+    if(!auth){
+
+        message.textContent =
+            "✕ لا يوجد حساب محفوظ. أنشئ حساباً أولاً.";
+
+        message.className =
+            "login-message bad";
+
+        return;
+    }
+
+
+
+    if(
+        email === auth.email
+        &&
+        password === auth.password
+    ){
+
+        localStorage.setItem(
+            "dtmdLoggedIn",
+            "true"
+        );
+
+
+        message.textContent =
+            "✓ تم تسجيل الدخول بنجاح.";
+
+        message.className =
+            "login-message good";
+
+
+        setTimeout(
+            function(){
+
+                window.location.href =
+                    "main.html";
+
+            },
+            600
+        );
+
+    }else{
+
+        message.textContent =
+            "✕ البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+
+        message.className =
+            "login-message bad";
+    }
+}
+
+
+
+/* =========================================================
+   START
+========================================================= */
+
+window.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        updateProgress();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

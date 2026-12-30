@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#062d22">
+<title>الرئيسية</title>
+<style>
+  :root {
+    --bg: #061b16;
+    --panel: rgba(4, 45, 33, .76);
+    --line: rgba(122, 255, 190, .24);
+    --mint: #64ffb2;
+    --text: #f4fff9;
+    --muted: #b7d8c8;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    color: var(--text);
+    background:
+      radial-gradient(ellipse at 12% 10%, rgba(0,255,140,.12), transparent 36%),
+      radial-gradient(ellipse at 90% 45%, rgba(0,210,135,.10), transparent 40%),
+      #03130f;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  .app {
+    width: min(100%, 620px);
+    min-height: 100dvh;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #d5ffea 0, #b7ffe0 105px, #082b21 310px, #031b14 100%);
+    color: #f4fff9;
+    padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+  .topbar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 15px 16px 12px;
+    color: #063b2b;
+  }
+  .brand {
+    font-size: clamp(25px, 7vw, 34px); font-weight: 950; letter-spacing: -1px;
+    background: linear-gradient(100deg, #ff344f, #247bff, #00c879, #ff344f);
+    background-size: 300% 300%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    white-space: nowrap;
+    animation: brand-color-flow 7s ease-in-out infinite;
+    filter: drop-shadow(0 1px 3px rgba(0, 180, 110, .16));
+  }
+  @keyframes brand-color-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .language-pill {
+    display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+    border:1px solid rgba(0,130,83,.25);
+    border-radius:24px; padding:9px 12px; color:#f2fff8;
+    background:linear-gradient(120deg,#08784e,#0bbf79,#075e42);
+    box-shadow:0 0 14px rgba(0,220,130,.23);
+    font-size:11px; line-height:1.2; font-weight:800; white-space:nowrap;
+  }
+  .brand-leaf { color: #0b9d69; font-size: 24px; margin-inline-start: -8px; }
+  .search {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px;
+    border: 1px solid rgba(100,255,178,.42);
+    background: linear-gradient(115deg, rgba(0,255,130,.20), rgba(255,25,80,.13), rgba(35,125,255,.18), rgba(0,255,130,.16));
+    background-size: 220% 220%; animation: neon-glass 9s ease-in-out infinite;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-radius: 30px; padding: 10px 12px; color: #eafff5;
+    box-shadow: inset 0 1px 8px rgba(255,255,255,.10), 0 0 13px rgba(0,255,145,.12), 0 0 10px rgba(55,130,255,.08);
+  }
+  .search input { color:#f4fff9; }
+  .search input::placeholder { color:#c7f7df; }
+  .search input { border: 0; outline: 0; background: transparent; width: 100%; min-width: 0; color: #174b39; }
+  .icon-btn {
+    position: relative; border: 0; background: rgba(255,255,255,.4); color: #07583d;
+    width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  }
+  .badge { position: absolute; top: 0; inset-inline-start: 0; background: #ff4772; color: white; border-radius: 50%; min-width: 15px; height: 15px; font-size: 10px; display: grid; place-items: center; }
+  .section-title { display:flex; justify-content:space-between; align-items:center; padding: 4px 16px 10px; color:#06472f; font-weight:800; }
+  .section-title small { color:#27785a; font-weight:500; }
+  .story-tools-row { display:flex; align-items:center; gap:12px; padding:0 12px 12px; }
+  .story-tools-row .story-profile { flex:0 0 76px; width:76px; }
+  .story-tools-row .story-discover { flex:1; width:auto; min-height:76px; padding:3px; }
+  .story-tools-row .story-discover-box { width:100%; height:76px; border-radius:15px; }
+  /* صف الحالات: صورة حسابي وزر كشف الحالات جنبًا إلى جنب أسفل العنوان */
+  .story-discover-row { display:flex; align-items:center; gap:12px; padding:0 12px 12px; }
+  .story-discover-row .story-profile { flex:0 0 78px; width:78px; min-height:86px; }
+  .story-discover-row .story-discover { flex:1; width:auto; min-height:76px; padding:3px; }
+  .story-discover-row .story-discover-box {
+    width:100%; height:76px; border-radius:16px;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    flex-direction:row; font-size:13px;
+  }
+  .story-discover-row .story-discover-box span { margin:0; font-size:24px; }
+  .story-discover-row .story-discover-box br { display:none; }
+  .stories-wrap { padding: 0 12px 13px; }
+  .stories {
+    display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 8px;
+    scrollbar-width: none;
+  }
+  .stories::-webkit-scrollbar { display:none; }
+  .story-profile, .story-discover { flex:0 0 82px; width:82px; min-height:94px; border:0; padding:5px; color:#f4fff9; background:transparent; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:6px; font-size:11px; font-weight:800; }
+  .story-profile-ring { width:62px; height:62px; padding:3px; border-radius:50%; background:conic-gradient(#39ff88,#ff3158,#348cff,#39ff88); box-shadow:0 0 12px rgba(57,255,136,.35),0 0 14px rgba(52,140,255,.22); }
+  .story-profile-ring img, .story-profile-ring .story-profile-fallback { display:grid; place-items:center; width:100%; height:100%; object-fit:cover; border-radius:50%; border:2px solid #09291f; background:linear-gradient(135deg,#0b6248,#08271f); color:#b7ffdc; font-size:23px; }
+  .story-discover-box { width:70px; height:70px; display:grid; place-items:center; text-align:center; padding:6px; border-radius:13px; border:2px solid transparent; background:linear-gradient(145deg,rgba(30,255,130,.18),rgba(255,35,75,.16),rgba(45,125,255,.2)) padding-box, linear-gradient(135deg,#39ff88,#ff3158,#348cff,#39ff88) border-box; box-shadow:0 0 13px rgba(57,255,136,.2),0 0 12px rgba(52,140,255,.18); line-height:1.35; }
+  .story-discover-box span { display:block; font-size:21px; margin-bottom:2px; }
+  .story { flex: 0 0 62px; width:62px; text-align:center; color:#063e2c; font-size:10px; }
+  .story-ring {
+    width: 58px; height:58px; border-radius:50%; padding:3px; margin:0 auto 5px;
+    background: conic-gradient(#43ffc0, #2cc8ff, #83ff8a, #43ffc0);
+    box-shadow: 0 0 12px rgba(31,255,170,.38);
+  }
+  .story-ring img, .story-ring .story-empty {
+    width:100%; height:100%; border-radius:50%; display:grid; place-items:center; object-fit:cover;
+    border:2px solid #d4ffe8; background: linear-gradient(135deg,#0b6248,#08271f);
+  }
+  .story-empty { color:#b7ffdc; font-size:22px; }
+  .composer, .post, .empty-card {
+    margin: 0 12px 12px; border: 1px solid var(--line); border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(255,48,82,.20), rgba(90,145,255,.09) 48%, rgba(255,45,90,.12)), rgba(18,18,34,.72);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    position:relative; overflow:hidden;
+    box-shadow: 0 7px 22px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.18), 0 0 16px rgba(70,130,255,.07);
+    isolation: isolate;
+  }
+  /* حركة ضوء أخضر بطيئة داخل البطاقات */
+  .composer::before, .post::before, .empty-card::before {
+    content:""; position:absolute; inset:-55%;
+    background: conic-gradient(from 0deg, transparent 0 25%, rgba(49,255,164,.15) 34%, rgba(90,255,194,.04) 45%, transparent 58% 100%);
+    animation: green-drift 18s linear infinite;
+    z-index:-1; pointer-events:none;
+  }
+  .composer::after, .post::after, .empty-card::after {
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background: radial-gradient(ellipse at 12% 10%, rgba(30,255,154,.13), transparent 58%);
+    animation: glow-breathe 8s ease-in-out infinite alternate;
+  }
+  @keyframes green-drift { to { transform: rotate(360deg); } }
+  @keyframes glow-breathe { from { opacity:.35; } to { opacity:1; } }
+  .composer { padding: 10px; }
+  .composer-row { display:flex; gap:9px; align-items:center; }
+  .avatar {
+    flex:0 0 36px; width:36px; height:36px; border-radius:50%; object-fit:cover;
+    border:2px solid rgba(98,255,184,.8); background:linear-gradient(135deg,#0f8a61,#102c24);
+  }
+  .composer input {
+    flex:1; min-width:0; border:1px solid rgba(146,255,207,.35); outline:0;
+    border-radius:30px; padding:12px 15px; color:white;
+    background:linear-gradient(110deg,rgba(255,55,85,.22),rgba(95,145,255,.17),rgba(255,255,255,.07));
+    box-shadow:inset 0 1px 8px rgba(255,255,255,.08), 0 0 12px rgba(75,135,255,.10);
+  }
+  .composer input::placeholder { color:#c0e7d6; }
+  .primary-btn {
+    border:1px solid rgba(120,255,190,.7); border-radius:24px; padding:9px 13px;
+    background:linear-gradient(115deg,rgba(0,255,130,.88),rgba(255,35,85,.82),rgba(35,125,255,.82));
+    background-size:220% 220%; animation:neon-glass 8s ease-in-out infinite;
+    color:white; font-weight:800; text-shadow:0 1px 4px rgba(0,0,0,.35);
+    box-shadow:inset 0 1px 8px rgba(255,255,255,.24),0 0 13px rgba(0,255,130,.22),0 0 12px rgba(45,125,255,.14);
+  }
+  .post { padding:12px 12px 8px; }
+  .post-head { display:flex; align-items:center; gap:9px; }
+  .post-user { flex:1; min-width:0; }
+  .post-name { font-weight:800; font-size:13px; overflow-wrap:anywhere; }
+  .post-meta { font-size:10px; color:#b4d8c7; margin-top:2px; }
+  .more { border:0; background:transparent; color:#d9f9e9; font-size:20px; padding:0 4px; }
+  .post-text { font-size:13px; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; margin:10px 1px; }
+  .post-media { width:100%; max-height:440px; object-fit:cover; border-radius:12px; display:block; margin-top:8px; border:1px solid rgba(134,255,204,.16); }
+  .post-actions { display:flex; align-items:center; gap:15px; padding:10px 1px 1px; color:#c8eadb; font-size:12px; }
+  .action { border:0; padding:3px 0; display:flex; align-items:center; gap:5px; color:inherit; background:transparent; }
+  .action.liked { color:#ff6494; }
+  .bookmark { margin-inline-start:auto; font-size:17px; }
+  .empty-card { padding:24px 18px; text-align:center; color:#c3ead8; line-height:1.7; }
+  .empty-card strong { display:block; color:#e9fff4; margin-bottom:4px; }
+  .empty-icon { font-size:26px; margin-bottom:8px; }
+  .bottom-nav {
+    position:fixed; z-index:20; bottom:0; left:50%; transform:translateX(-50%);
+    width:min(100%,620px); display:flex; justify-content:space-around; gap:4px;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+    margin:0 auto 8px; border:1px solid rgba(255,255,255,.22); border-radius:22px;
+    background:linear-gradient(110deg,rgba(40,120,255,.30),rgba(255,55,85,.28),rgba(0,220,125,.27),rgba(255,210,55,.24),rgba(40,120,255,.28)),rgba(2,25,22,.92);
+    background-size:240% 240%; animation:neon-glass 11s ease-in-out infinite;
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    box-shadow:0 -5px 24px rgba(0,0,0,.24),0 0 18px rgba(45,125,255,.12),0 0 16px rgba(255,55,85,.10);
+  }
+  .nav-item { flex:1; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:linear-gradient(135deg,rgba(40,120,255,.16),rgba(255,55,85,.14),rgba(0,220,125,.14),rgba(255,210,55,.12)); color:#f0fff8; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10px; padding:7px 0; transition:background .25s, box-shadow .25s; }
+  .nav-item .nav-icon { font-size:20px; line-height:1.1; }
+  .nav-item.active { color:#ffffff; border-color:rgba(255,255,255,.42); background:linear-gradient(120deg,rgba(40,120,255,.36),rgba(255,55,85,.31),rgba(0,220,125,.30),rgba(255,210,55,.25)); text-shadow:0 0 10px rgba(255,255,255,.38); box-shadow:inset 0 1px 9px rgba(255,255,255,.15),0 0 12px rgba(40,120,255,.16); }
+  .toast { position:fixed; z-index:50; bottom:90px; left:50%; transform:translate(-50%,10px); opacity:0; pointer-events:none; padding:10px 15px; border-radius:24px; color:white; background:#07583e; border:1px solid #4cffae; transition:.25s; max-width:90%; text-align:center; }
+  .toast.show { opacity:1; transform:translate(-50%,0); }
+  @media (max-width:390px) {
+    .topbar { gap:6px; padding-inline:10px; }
+    .brand { font-size:23px; }
+    .brand-leaf { display:none; }
+    .search { padding:9px 8px; }
+    .language-pill { padding:7px 8px; font-size:9px; }
+    .icon-btn { width:32px; height:34px; flex:0 0 32px; }
+  }
+  @media (min-width:621px) {
+    body { padding:20px 0; }
+    .app { min-height:calc(100dvh - 40px); border-radius:26px; }
+    .bottom-nav { bottom:20px; border-radius:0 0 26px 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+  }
+
+  .story-viewer { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(0,0,0,.88); backdrop-filter:blur(12px); }
+  .story-viewer.open { display:flex; }
+  .story-viewer-card { position:relative; width:min(100%,430px); min-height:60vh; max-height:88vh; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; border-radius:24px; border:1px solid rgba(100,255,178,.45); background:linear-gradient(145deg,rgba(0,255,130,.18),rgba(255,35,75,.16),rgba(45,125,255,.18)),#071b16; box-shadow:0 0 28px rgba(0,255,145,.15),0 0 22px rgba(50,120,255,.13); }
+  .story-viewer-close { position:absolute; top:12px; inset-inline-end:12px; z-index:2; width:38px; height:38px; border:1px solid rgba(255,255,255,.3); border-radius:50%; color:white; background:rgba(0,0,0,.45); font-size:24px; }
+  .story-viewer-title { position:absolute; top:18px; inset-inline-start:16px; color:white; font-weight:800; text-shadow:0 1px 5px #000; }
+  .story-viewer-media { display:block; max-width:100%; max-height:78vh; object-fit:contain; }
+  .story-viewer-text { padding:60px 24px 24px; text-align:center; font-size:22px; line-height:1.8; overflow-wrap:anywhere; }
+</style>
+<link rel="stylesheet" href="comments.css">
+
+
+<link rel="stylesheet" href="screen-control.css">
+
+
+
+</head>
+<body>
+<main class="app">
+  
+<style>
+.topbar {
+    position: relative;
+    padding-left: 72px !important;
+}
+
+.dtmd-flag-button {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 48px;
+    height: 48px;
+    padding: 3px;
+
+    border: 1.5px solid rgba(0, 0, 0, .25);
+    border-radius: 50%;
+    background: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,.12);
+    transition: transform .18s ease;
+}
+
+.dtmd-flag-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    clip-path: circle(47% at 50% 50%);
+transform: scale(1);
+    pointer-events: none;
+}
+
+.dtmd-flag-button:active {
+    transform: translateY(-50%) scale(.92);
+}
+
+@property --dtmd-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.dtmd-flag-button {
+    border: 2.5px solid transparent;
+
+    background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        conic-gradient(
+            from var(--dtmd-angle),
+            #ff0000,
+            #0066ff,
+            #00cc44,
+            #ff0000
+        ) border-box;
+
+    animation: dtmdFlagColors 6s linear infinite;
+}
+
+@keyframes dtmdFlagColors {
+    from {
+        --dtmd-angle: 0deg;
+    }
+    to {
+        --dtmd-angle: 360deg;
+    }
+}
+
+.topbar {
+    padding-left: 128px !important;
+}
+
+#messagesBtn.dtmd-messenger-button {
+    position: absolute;
+    left: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        145deg,
+        #20c997,
+        #07966d,
+        #056447
+    );
+
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 16px;
+
+    box-shadow:
+        0 3px 10px rgba(0,120,85,.22),
+        inset 0 1px 2px rgba(255,255,255,.30);
+
+    text-decoration: none;
+    overflow: visible;
+
+    transition: transform .2s ease;
+}
+
+#messagesBtn.dtmd-messenger-button:active {
+    transform: translateY(-50%) scale(.90);
+}
+
+#messagesBtn svg {
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+}
+
+#messagesBtn .badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff304f;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
+    z-index: 2;
+}
+
+/* DTMD Header Design */
+
+.topbar {
+    padding-left: 174px !important;
+}
+
+/* موقع زر الماسنجر */
+#messagesBtn.dtmd-messenger-button {
+    left: 76px;
+}
+
+/* تصميم زر الإشعارات */
+#notificationsBtn.dtmd-notification-button {
+    position: absolute;
+    left: 132px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #e2f8ee
+    );
+
+    color: #087d5b;
+
+    border: 1px solid rgba(8,125,91,.25);
+    border-radius: 16px;
+
+    box-shadow:
+        0 3px 10px rgba(0,120,85,.15),
+        inset 0 1px 3px rgba(255,255,255,.80);
+
+    overflow: visible;
+    cursor: pointer;
+    transition: transform .2s ease;
+}
+
+#notificationsBtn:active {
+    transform: translateY(-50%) scale(.90);
+}
+
+#notificationsBtn svg {
+    width: 27px;
+    height: 27px;
+}
+
+#notificationsBtn .badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #ff304f;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+#notificationsBtn .badge[hidden] {
+    display: none !important;
+}
+
+
+</style>
+
+  <header class="topbar">
+    <div class="brand" id="appBrand">DTMD</div><span class="brand-leaf" aria-hidden="true">🌿</span>
+  
+              
+              
+          <style>
+/* الزر الاحترافي */
+.yazidi-edu-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 16px 26px;
+    border: 2px solid transparent;
+    border-radius: 18px;
+
+    background:
+        linear-gradient(#101522, #101522) padding-box,
+        conic-gradient(
+            from var(--angle, 0deg),
+            #00ff88,
+            #ff7777,
+            #00cfff,
+            #ffe45c,
+            #00ff88
+        ) border-box;
+
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+
+    box-shadow:
+        0 0 12px rgba(0, 255, 136, 0.18),
+        0 0 24px rgba(0, 207, 255, 0.12);
+
+    animation: yazidi-border 4s linear infinite;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* لمعان الألوان داخل الزر */
+.yazidi-edu-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        115deg,
+        #00ff8822,
+        #ff777733,
+        #00cfff33,
+        #ffe45c33,
+        #00ff8822
+    );
+
+    background-size: 300% 300%;
+    animation: yazidi-light 5s ease infinite;
+}
+
+/* تأثير الضوء المتحرك */
+.yazidi-edu-button::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 55%;
+    height: 200%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff55,
+        transparent
+    );
+
+    transform: rotate(20deg);
+    animation: yazidi-shine 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* رمز التعليم */
+.yazidi-edu-icon {
+    font-size: 25px;
+    color: #ffe45c;
+    text-shadow: 0 0 12px #ffe45c99;
+}
+
+/* السهم */
+.yazidi-edu-arrow {
+    font-size: 22px;
+    color: #00ffbb;
+}
+
+/* تحريك ألوان الإطار */
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes yazidi-border {
+    to {
+        --angle: 360deg;
+    }
+}
+
+/* دمج الألوان داخل الزر */
+@keyframes yazidi-light {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* اللمعة */
+@keyframes yazidi-shine {
+    0%, 20% {
+        left: -100%;
+    }
+
+    65%, 100% {
+        left: 160%;
+    }
+}
+
+/* عند مرور المؤشر */
+.yazidi-edu-button:hover {
+    transform: translateY(-3px) scale(1.02);
+
+    box-shadow:
+        0 0 18px #00ff8844,
+        0 0 30px #00cfff44,
+        0 0 40px #ff777722;
+}
+
+/* عند الضغط */
+.yazidi-edu-button:active {
+    transform: scale(0.97);
+}
+
+/* دعم الشاشات الصغيرة */
+@media (max-width: 480px) {
+    .yazidi-edu-button {
+        font-size: 16px;
+        padding: 14px 18px;
+        gap: 9px;
+    }
+}
+</style>
+
+<button
+    type="button"
+    class="dtmd-flag-button"
+    onclick="window.location.href='ezidi.html'"
+    aria-label="تعليم اللغة الإيزيدية">
+
+ <img src="./5008.webp.webp" alt="Ezidi">
+</button>
+
+    
+
+<a href="messenger.html"
+   class="icon-btn dtmd-messenger-button"
+   id="messagesBtn"
+   title="ماسنجر"
+   aria-label="ماسنجر">
+
+    <svg width="29" height="29"
+         viewBox="0 0 32 32"
+         fill="none">
+
+        <path
+            d="M4 14C4 7 9 3 16 3C23 3 28 7 28 14C28 21 23 25 16 25C14 25 12 24.7 11 24L5 28L6 21C4.5 19 4 17 4 14Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"/>
+
+        <path
+            d="M9 17L15 11L19 16L24 11"
+            stroke="currentColor"
+            stroke-width="2.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+
+    </svg>
+
+    <span class="badge"
+          id="messageBadge"
+          style="display:none;">0</span>
+
+</a>
+
+
+</button>
+
+     
+
+<button
+    type="button"
+    class="icon-btn dtmd-notification-button"
+    id="notificationsBtn"
+    aria-label="الإشعارات"
+    onclick="window.location.href='notifications.html'">
+
+    <svg width="28" height="28"
+         viewBox="0 0 32 32"
+         fill="none">
+
+        <path
+            d="M8 13C8 8 11 5 16 5C21 5 24 8 24 13V19L27 23H5L8 19V13Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+
+        <path
+            d="M12 26C13 30 19 30 20 26"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"/>
+
+        <path
+            d="M5 6L2 10M27 6L30 10"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"/>
+
+    </svg>
+
+    <span class="badge"
+          id="notificationBadge"
+          hidden></span>
+
+</button>
+
+
+              
+</span></button>
+  </header>
+
+
+
+
+
+
+<style>
+/* الزر الاحترافي */
+.yazidi-edu-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 16px 26px;
+    border: 2px solid transparent;
+    border-radius: 18px;
+
+    background:
+        linear-gradient(#101522, #101522) padding-box,
+        conic-gradient(
+            from var(--angle, 0deg),
+            #00ff88,
+            #ff7777,
+            #00cfff,
+            #ffe45c,
+            #00ff88
+        ) border-box;
+
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+
+    box-shadow:
+        0 0 12px rgba(0, 255, 136, 0.18),
+        0 0 24px rgba(0, 207, 255, 0.12);
+
+    animation: yazidi-border 4s linear infinite;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* لمعان الألوان داخل الزر */
+.yazidi-edu-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        115deg,
+        #00ff8822,
+        #ff777733,
+        #00cfff33,
+        #ffe45c33,
+        #00ff8822
+    );
+
+    background-size: 300% 300%;
+    animation: yazidi-light 5s ease infinite;
+}
+
+/* تأثير الضوء المتحرك */
+.yazidi-edu-button::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 55%;
+    height: 200%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff55,
+        transparent
+    );
+
+    transform: rotate(20deg);
+    animation: yazidi-shine 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* رمز التعليم */
+.yazidi-edu-icon {
+    font-size: 25px;
+    color: #ffe45c;
+    text-shadow: 0 0 12px #ffe45c99;
+}
+
+/* السهم */
+.yazidi-edu-arrow {
+    font-size: 22px;
+    color: #00ffbb;
+}
+
+/* تحريك ألوان الإطار */
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes yazidi-border {
+    to {
+        --angle: 360deg;
+    }
+}
+
+/* دمج الألوان داخل الزر */
+@keyframes yazidi-light {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* اللمعة */
+@keyframes yazidi-shine {
+    0%, 20% {
+        left: -100%;
+    }
+
+    65%, 100% {
+        left: 160%;
+    }
+}
+
+/* عند مرور المؤشر */
+.yazidi-edu-button:hover {
+    transform: translateY(-3px) scale(1.02);
+
+    box-shadow:
+        0 0 18px #00ff8844,
+        0 0 30px #00cfff44,
+        0 0 40px #ff777722;
+}
+
+/* عند الضغط */
+.yazidi-edu-button:active {
+    transform: scale(0.97);
+}
+
+/* دعم الشاشات الصغيرة */
+@media (max-width: 480px) {
+    .yazidi-edu-button {
+        font-size: 16px;
+        padding: 14px 18px;
+        gap: 9px;
+    }
+}
+</style>
+
+
+ 
+ <!-- ===== قسم الحالات الجديد ===== -->
+
+<style>
+.dtmd-stories {
+  direction: rtl;
+  margin: 15px 0;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--stories-bg, #fff);
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--stories-bg, #fff), var(--stories-bg, #fff)) padding-box,
+    linear-gradient(120deg, #00e676, #38bdf8, #ff4d8d, #00e676) border-box;
+  box-shadow: 0 5px 18px #00000010;
+}
+
+.dtmd-stories-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-color, #166534);
+}
+
+.dtmd-stories-list {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 5px;
+}
+
+.dtmd-stories-list::-webkit-scrollbar {
+  display: none;
+}
+
+.dtmd-story-add,
+.dtmd-story-card {
+  flex: 0 0 92px;
+  width: 92px;
+  min-height: 125px;
+  box-sizing: border-box;
+  padding: 9px 6px;
+  border-radius: 17px;
+  border: 1px solid #d1fae5;
+  background: linear-gradient(145deg, #ecfdf5, #eff6ff);
+  cursor: pointer;
+  color: #166534;
+  font: inherit;
+}
+
+.dtmd-story-add:active,
+.dtmd-story-card:active {
+  transform: scale(.96);
+}
+
+
+
+.dtmd-story-avatar {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 9px;
+  padding: 3px;
+  border-radius: 50%;
+  background: transparent;
+  animation: none;
+}
+
+.dtmd-story-avatar::before {
+  content: none;
+}
+
+#dtmdStoryProfileImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.dtmd-story-plus {
+  z-index: 2;
+}
+
+
+
+
+.dtmd-story-avatar-inner {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 3px solid white;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #166534;
+  color: white;
+  font-size: 27px;
+}
+
+.dtmd-story-avatar-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dtmd-story-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.dtmd-story-add .dtmd-story-avatar-inner {
+  background: linear-gradient(135deg, #059669, #2563eb);
+}
+
+@media (prefers-color-scheme: dark) {
+  .dtmd-stories {
+    --stories-bg: #111827;
+    --text-color: #f9fafb;
+  }
+
+  .dtmd-story-add,
+  .dtmd-story-card {
+    background: linear-gradient(145deg, #172a32, #20243b);
+    color: #d1fae5;
+    border-color: #334155;
+  }
+}
+
+
+
+
+
+
+
+.dtmd-story-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 0;
+  height: auto;
+  gap: 0;
+}
+
+.dtmd-story-avatar {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.dtmd-story-name {
+  display: block;
+  position: static;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+
+
+
+
+
+
+
+
+</style>
+
+
+<section class="dtmd-stories" aria-label="الحالات">
+  <h3 class="dtmd-stories-title">الحالات</h3>
+
+  <div class="dtmd-stories-list" id="dtmdStoriesList">
+    <button
+      type="button"
+      class="dtmd-story-add"
+      onclick="window.location.href='stories.html'"
+      aria-label="إضافة حالة جديدة"
+    >
+      <div class="dtmd-story-avatar">
+        <img
+          id="dtmdStoryProfileImage"
+          src=""
+          alt="صورة البروفايل"
+          style="display:none;"
+        >
+        <span class="dtmd-story-plus">＋</span>
+      </div>
+
+      <span class="dtmd-story-name" id="dtmdStoryProfileName">
+        إضافة حالة
+      </span>
+    </button>
+  </div>
+</section>
+
+  <style>
+#dtmdMyStory .dtmd-story-avatar {
+    border: 3px solid #35cfa2;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+#dtmdMyStory img,
+#dtmdMyStory video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+</style>
+
+<script>
+(function () {
+
+    const list = document.getElementById('dtmdStoriesList');
+
+    if (!list) return;
+
+    let profile = {};
+
+    try {
+        profile = JSON.parse(
+            localStorage.getItem('dtmdProfile') || '{}'
+        ) || {};
+    } catch {}
+
+    const owner = String(
+        profile.userId ||
+        profile.id ||
+        profile.email ||
+        profile.username ||
+        'local-device'
+    );
+
+    const request = indexedDB.open('DTMD_Stories_Media', 1);
+
+    request.onupgradeneeded = function () {
+
+        if (!request.result.objectStoreNames.contains('stories')) {
+            request.result.createObjectStore(
+                'stories', { keyPath: 'id' }
+            );
+        }
+
+    };
+
+    request.onsuccess = function () {
+
+        const db = request.result;
+
+        const transaction = db.transaction(
+            'stories', 'readwrite'
+        );
+
+        const store = transaction.objectStore('stories');
+
+        const read = store.getAll();
+
+        let active = [];
+
+        read.onsuccess = function () {
+
+            const now = Date.now();
+
+            for (const story of read.result) {
+
+                if (story.owner !== owner) continue;
+
+                if (story.state === 'queued') {
+
+                    story.state = 'active';
+                    story.createdAt = story.queuedAt || now;
+                    story.expiresAt = story.createdAt + 86400000;
+
+                    store.put(story);
+                }
+
+                if (story.state === 'active' &&
+                    story.expiresAt > now &&
+                    story.media instanceof Blob) {
+
+                    active.push(story);
+
+                }
+            }
+
+        };
+
+        transaction.oncomplete = function () {
+
+            db.close();
+
+            active.sort((a, b) => b.createdAt - a.createdAt);
+
+            if (!active.length) return;
+
+            document.getElementById('dtmdMyStory')?.remove();
+
+            const story = active[0];
+
+            const button = document.createElement('button');
+
+            button.type = 'button';
+            button.id = 'dtmdMyStory';
+            button.className = 'dtmd-story-add';
+
+            const avatar = document.createElement('div');
+
+            avatar.className = 'dtmd-story-avatar';
+
+            const media = document.createElement(
+                story.type === 'video' ? 'video' : 'img'
+            );
+
+            media.src = URL.createObjectURL(story.media);
+            media.style.filter = story.filter || 'none';
+
+            if (story.type === 'video') {
+                media.muted = true;
+                media.playsInline = true;
+                media.preload = 'metadata';
+            }
+
+            avatar.appendChild(media);
+
+            const name = document.createElement('span');
+
+            name.className = 'dtmd-story-name';
+            name.textContent = 'حالتي';
+
+            button.append(avatar, name);
+
+            list.appendChild(button);
+button.onclick = function () {
+
+    let index = 0;
+    let mediaUrl = null;
+
+    const viewer = document.createElement('dialog');
+
+    viewer.style.cssText = `
+        position:fixed;
+        inset:0;
+        margin:0;
+        padding:0;
+        width:100%;
+        height:100%;
+        max-width:none;
+        max-height:none;
+        border:none;
+        background:#000;
+        color:white;
+        z-index:99999;
+        display:flex;
+        flex-direction:column;
+    `;
+
+    const top = document.createElement('div');
+
+    top.style.cssText = `
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:15px;
+        color:white;
+    `;
+
+    const close = document.createElement('button');
+    close.textContent = '×';
+    close.style.cssText = `
+        background:#ffffff22;
+        color:white;
+        border:none;
+        border-radius:50%;
+        width:42px;
+        height:42px;
+        font-size:28px;
+    `;
+
+    const counter = document.createElement('span');
+
+    const next = document.createElement('button');
+    next.textContent = 'التالي ❯';
+    next.style.cssText = `
+        background:#ffffff22;
+        color:white;
+        border:none;
+        border-radius:25px;
+        padding:12px;
+    `;
+
+    const screen = document.createElement('div');
+
+    screen.style.cssText = `
+        flex:1;
+        min-height:0;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        overflow:hidden;
+    `;
+
+    const caption = document.createElement('div');
+
+    caption.style.cssText = `
+        text-align:center;
+        color:white;
+        padding:15px;
+    `;
+
+    function clearMedia() {
+
+        screen.querySelector('video')?.pause();
+        screen.replaceChildren();
+
+        if (mediaUrl) {
+            URL.revokeObjectURL(mediaUrl);
+            mediaUrl = null;
+        }
+    }
+
+    function showStory() {
+
+        clearMedia();
+
+        const current = active[index];
+
+        counter.textContent =
+            (index + 1) + ' / ' + active.length;
+
+        const element = document.createElement(
+            current.type === 'video' ? 'video' : 'img'
+        );
+
+        mediaUrl = URL.createObjectURL(current.media);
+
+        element.src = mediaUrl;
+
+        element.style.cssText = `
+            width:100%;
+            height:100%;
+            object-fit:contain;
+        `;
+
+        element.style.filter = current.filter || 'none';
+
+        if (current.type === 'video') {
+            element.controls = true;
+            element.autoplay = true;
+            element.playsInline = true;
+        }
+
+        caption.textContent = current.caption || '';
+
+        screen.appendChild(element);
+
+    }
+
+    close.onclick = () => viewer.close();
+
+    next.onclick = function () {
+
+        index++;
+
+        if (index >= active.length) {
+            viewer.close();
+            return;
+        }
+
+        showStory();
+    };
+
+    viewer.onclose = function () {
+        clearMedia();
+        viewer.remove();
+    };
+
+    top.append(close, counter, next);
+
+    viewer.append(top, screen, caption);
+
+    document.body.appendChild(viewer);
+
+    viewer.showModal();
+
+    showStory();
+
+};
+        };
+
+        transaction.onabort = function () {
+            console.error(transaction.error);
+            db.close();
+        };
+
+    };
+
+    request.onerror = function () {
+        console.error(request.error);
+    };
+
+})();
+</script>
+  
+  
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const profileImage = document.getElementById("dtmdStoryProfileImage");
+  const profileName = document.getElementById("dtmdStoryProfileName");
+
+  const savedProfile = JSON.parse(
+    localStorage.getItem("dtmdProfile") || "{}"
+  );
+
+  if (profileImage && savedProfile.profileImage) {
+    profileImage.src = savedProfile.profileImage;
+  }
+
+  if (profileName && savedProfile.fullName) {
+    profileName.textContent = savedProfile.fullName;
+  }
+});
+</script>
+
+  
+  
+  
+  
+  
+</span>
+    </button>
+
+
+
+
+
+
+  </div>
+</section>
+
+ 
+
+ 
+
+
+
+
+
+
+
+
+  
+  <section id="feed" aria-label="المنشورات"></section>
+  <script>
+document.addEventListener("DOMContentLoaded", async function () {
+  const feed = document.getElementById("feed");
+
+  if (typeof DTMDPosts === "undefined") {
+    console.error("DTMDPosts لم يتم تحميله");
+    return;
+  }
+
+  const posts = DTMDPosts.getPosts();
+await DTMDPosts.render(feed, posts, { showExpired: true });
+});
+</script>
+  <div class="empty-card" id="feedEmpty">
+    <div class="empty-icon">✧</div>
+    <strong>لا توجد منشورات للعرض بعد</strong>
+    ستظهر هنا المنشورات التي تصل من تطبيقك.
+  </div>
+
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-item active" data-page="home"><span class="nav-icon">🏠</span><span>الرئيسية</span></button>
+    <button class="nav-item" data-page="search"><span class="nav-icon">⌕</span><span>بحث</span></button>
+    <button class="nav-item" type="button"
+  onclick="window.location.href='create.html'">
+  <span class="nav-icon">✚</span>
+  <span>منشور</span>
+</button>
+    <button class="nav-item" data-page="live"><span class="nav-icon"><div></div>🎞</span><span>مباشر</span></button>
+    <button class="nav-item" type="button" onclick="window.location.href='profile.html'">
+  <span class="nav-icon">⚖️</span>
+  <span>حسابي</span>
+</button>
+  </nav>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+<div class="story-viewer" id="storyViewer" role="dialog" aria-modal="true" aria-label="عرض الحالة" tabindex="-1">
+  <div class="story-viewer-card"><button class="story-viewer-close" id="storyViewerClose" type="button" aria-label="إغلاق">×</button><div class="story-viewer-title" id="storyViewerTitle"></div><div id="storyViewerContent"></div></div>
+</div>
+
+<script>
+/*
+  ربط البيانات:
+  - مرّر بيانات تطبيقك إلى setSocialData({ currentUser, stories, posts, unreadMessages, unreadNotifications })
+  - أو أرسل حدثًا: window.dispatchEvent(new CustomEvent('social:data', { detail: data }))
+  - لا توجد أسماء أو منشورات أو حالات شخصية ثابتة داخل هذه الصفحة.
+*/
+(() => {
+  const storiesList = $('dtmdStoriesList');
+  function postCard(post) {
+    const article = document.createElement('article');
+    article.className = 'post';
+    article.dataset.search = `${post.author?.name || ''} ${post.text || ''}`.toLocaleLowerCase();
+    const author = post.author || {};
+    const liked = Boolean(post.likedByMe);
+    article.innerHTML = `
+      <div class="post-head">
+        ${avatarMarkup(author)}
+        <div class="post-user"><div class="post-name">${safe(author.name || '')}</div>
+          <div class="post-meta">${safe(post.timeLabel || '')}${post.visibility ? ' · ' + safe(post.visibility) : ''}</div>
+        </div>
+        <button class="more" type="button" aria-label="خيارات المنشور">···</button>
+      </div>
+      ${post.text ? `<div class="post-text">${safe(post.text)}</div>` : ''}
+      ${post.image ? `<img class="post-media" src="${safe(post.image)}" alt="" loading="lazy">` : ''}
+      <div class="post-actions">
+        <button class="action like-btn ${liked ? 'liked' : ''}" type="button" aria-pressed="${liked}"><span>${liked ? '💚' : '♡'}</span><span class="like-count">${Number(post.likes) || 0}</span></button>
+        <button class="action comment-btn" type="button"><span>▢</span><span>${Number(post.comments) || 0}</span></button>
+        <button class="action share-btn" type="button"><span>↗</span><span>${Number(post.shares) || 0}</span></button>
+        <button class="action bookmark" type="button" aria-label="حفظ المنشور">♧</button>
+      </div>`;
+    article.querySelector('.like-btn').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      const nextLiked = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(nextLiked));
+      btn.classList.toggle('liked', nextLiked);
+      btn.querySelector('span').textContent = nextLiked ? '♥' : '♡';
+      const count = btn.querySelector('.like-count');
+      count.textContent = Math.max(0, (Number(count.textContent) || 0) + (nextLiked ? 1 : -1));
+      window.dispatchEvent(new CustomEvent('social:like', { detail: { postId: post.id, liked: nextLiked } }));
+    });
+    article.querySelector('.comment-btn').addEventListener('click', () => {
+  if (window.DTMDComments) {
+    window.DTMDComments.open(post);
+  } else {
+    console.error("ملف التعليقات غير محمّل");
+  }
+});
+    article.querySelector('.share-btn').addEventListener('click', async () => {
+      try {
+        if (navigator.share) await navigator.share({ text: post.text || '', url: post.url || location.href });
+        else { await navigator.clipboard.writeText(post.url || location.href); showToast('تم نسخ الرابط'); }
+      } catch (_) {}
+      window.dispatchEvent(new CustomEvent('social:share', { detail: post }));
+    });
+    article.querySelector('.bookmark').addEventListener('click', () => {
+      const btn = article.querySelector('.bookmark'); btn.textContent = btn.textContent === '♧' ? '♥' : '♧';
+      window.dispatchEvent(new CustomEvent('social:bookmark', { detail: post }));
+    });
+    article.querySelector('.more').addEventListener('click', () =>
+      window.dispatchEvent(new CustomEvent('social:post-menu', { detail: post })));
+    return article;
+  }
+
+  function renderFeed() {
+    // عرض المنشورات مسؤول عنه DTMDPosts
+    const posts = (Array.isArray(data.posts) ? data.posts : []).filter(post =>
+      !searchTerm || `${post.author?.name || ''} ${post.text || ''}`.toLocaleLowerCase().includes(searchTerm));
+    $('feedEmpty').hidden = posts.length > 0;
+    if (!posts.length && searchTerm) {
+      $('feedEmpty').hidden = false;
+      $('feedEmpty').querySelector('strong').textContent = 'لا توجد نتائج';
+      $('feedEmpty').lastChild.textContent = 'جرّب كلمة بحث أخرى.';
+    } else {
+      $('feedEmpty').querySelector('strong').textContent = 'لا توجد منشورات للعرض بعد';
+      $('feedEmpty').lastChild.textContent = 'ستظهر هنا المنشورات التي تصل من تطبيقك.';
+    }
+    posts.forEach(post => feed.appendChild(postCard(post)));
+  }
+
+  function setSocialData(next = {}) {
+    data = {
+      ...data, ...next,
+      stories: Array.isArray(next.stories) ? next.stories : data.stories,
+      posts: Array.isArray(next.posts) ? next.posts : data.posts
+    };
+    if (data.currentUser?.avatar) {
+      $('currentUserAvatar').src = data.currentUser.avatar;
+      $('currentUserAvatar').hidden = false; $('currentUserFallback').hidden = true;
+    }
+    if (data.appName) $('appBrand').textContent = data.appName;
+    setBadge('messageBadge', data.unreadMessages);
+    setBadge('notificationBadge', data.unreadNotifications);
+    renderStories(); renderFeed();
+  }
+  window.setSocialData = setSocialData;
+  window.addEventListener('social:data', e => setSocialData(e.detail || {}));
+
+  $('searchInput').addEventListener('input', e => {
+    searchTerm = e.target.value.trim().toLocaleLowerCase();
+    renderFeed();
+  });
+  $('composerForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = $('postInput').value.trim();
+    if (!text) { showToast('اكتب شيئًا أولًا.'); return; }
+    const draft = { text, author: data.currentUser || {}, timeLabel: 'الآن', likes: 0, comments: 0, shares: 0 };
+    window.dispatchEvent(new CustomEvent('social:create-post', { detail: draft }));
+    showToast('تم تجهيز المنشور — اربط الحدث بخادم تطبيقك للحفظ.');
+    $('postInput').value = '';
+  });
+  
+  
+  
+  const languageBtn = $('languageBtn');
+
+if (languageBtn) {
+  languageBtn.addEventListener('click', () => {
+  
+  
+  
+  
+  
+  
+   window.dispatchEvent(new Event('social:open-english-language'));
+  $('messagesBtn').addEventListener('click', () => window.dispatchEvent(new Event('social:open-messages')));
+  $('notificationsBtn').addEventListener('click', () => window.dispatchEvent(new Event('social:open-notifications')));
+  document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b === btn));
+    const page = btn.dataset.page;
+    if (page === 'create') $('postInput').focus();
+    else if (page === 'search') $('searchInput').focus();
+    else window.dispatchEvent(new CustomEvent('social:navigate', { detail: { page } }));
+  }));
+
+  }));
+
+</script>
+
+
+
+<script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const profileImage =
+    document.getElementById("dtmdStoryProfileImage");
+
+  const profileName =
+    document.getElementById("dtmdStoryProfileName");
+
+  let profile = {};
+
+  try {
+    profile = JSON.parse(
+      localStorage.getItem("dtmdProfile") || "{}"
+    );
+  } catch (error) {
+    console.error("تعذر قراءة بيانات البروفايل", error);
+  }
+
+  if (profileImage && profile.profileImage) {
+    profileImage.src = profile.profileImage;
+    profileImage.style.display = "block";
+  }
+
+  if (profileName && profile.fullName) {
+    profileName.textContent = profile.fullName;
+  }
+});
+</script>
+
+<style>
+/* DTMD Full Screen Design */
+
+html, body {
+    width: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+}
+
+.app {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100dvh !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+}
+
+.topbar {
+    border-radius: 0 !important;
+    background: #d5ffea !important;
+}
+
+.bottom-nav {
+    width: 100% !important;
+    max-width: none !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    transform: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+}
+</style>
+
+<style>
+/* DTMD Modern Stories */
+
+.dtmd-stories {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 12px 0 !important;
+
+    background: #ffffff !important;
+    border: none !important;
+    border-bottom: 6px solid #e5ece8 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.dtmd-stories-title {
+    color: #087d5b !important;
+    font-size: 16px !important;
+    font-weight: 700;
+    padding: 0 16px;
+    margin: 0 0 14px !important;
+}
+
+.dtmd-stories-list {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px !important;
+    padding: 0 14px !important;
+    overflow-x: auto;
+}
+
+.dtmd-story-add,
+.dtmd-story-card {
+    width: 76px !important;
+    flex: 0 0 76px !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.dtmd-story-avatar {
+    width: 68px !important;
+    height: 68px !important;
+    border-radius: 50% !important;
+    background: #e1f1e9 !important;
+    border: 2px solid #add3c0 !important;
+    box-shadow: none !important;
+}
+
+.dtmd-story-avatar::before {
+    display: none !important;
+}
+
+.dtmd-story-avatar-inner {
+    border-radius: 50% !important;
+    overflow: hidden;
+}
+
+.dtmd-story-avatar-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.dtmd-story-name {
+    color: #263b32 !important;
+    font-size: 12px !important;
+    margin-top: 6px !important;
+}
+
+.dtmd-story-plus {
+    background: #087d5b !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 50% !important;
+}
+</style>
+
+</body>
+</html>
+
+
+<style>
+/* إطار احترافي متحرك لزر كشف الحالات */
+.story-discover {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden;
+    border: 2px solid transparent !important;
+    border-radius: 18px !important;
+    padding: 3px !important;
+
+    background:
+        linear-gradient(#082b21, #082b21) padding-box,
+        linear-gradient(
+            120deg,
+            #00ff88,
+            #ff3158,
+            #348cff,
+            #00ff88
+        ) border-box !important;
+
+    background-size: 100% 100%, 300% 300% !important;
+    animation: discoverFrameGlow 10s ease-in-out infinite !important;
+
+    box-shadow:
+        0 0 10px rgba(0, 255, 136, 0.12),
+        0 0 14px rgba(52, 140, 255, 0.10);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* حركة الألوان حول الإطار */
+@keyframes discoverFrameGlow {
+    0% {
+        background-position: 0 0, 0% 50%;
+        box-shadow:
+            0 0 8px rgba(0, 255, 136, 0.15),
+            0 0 12px rgba(52, 140, 255, 0.08);
+    }
+
+    50% {
+        background-position: 0 0, 100% 50%;
+        box-shadow:
+            0 0 13px rgba(255, 49, 88, 0.18),
+            0 0 17px rgba(52, 140, 255, 0.14);
+    }
+
+    100% {
+        background-position: 0 0, 0% 50%;
+        box-shadow:
+            0 0 8px rgba(0, 255, 136, 0.15),
+            0 0 12px rgba(52, 140, 255, 0.08);
+    }
+}
+
+/* المربع الداخلي */
+.story-discover .story-discover-box {
+    width: 100%;
+    min-height: 76px;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 13px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(0, 255, 136, 0.12),
+            rgba(255, 49, 88, 0.10),
+            rgba(52, 140, 255, 0.13)
+        ),
+        #082b21;
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* رمز كشف الحالات */
+.story-discover .story-discover-box span {
+    font-size: 25px;
+    color: #64ffb2;
+    margin: 0;
+    text-shadow: 0 0 12px rgba(100, 255, 178, 0.5);
+}
+
+/* تأثير الضغط */
+.story-discover:active {
+    transform: scale(0.97);
+}
+
+/* تأثير عند مرور المؤشر */
+@media (hover: hover) {
+    .story-discover:hover {
+        transform: translateY(-2px);
+        box-shadow:
+            0 0 16px rgba(0, 255, 136, 0.22),
+            0 0 20px rgba(255, 49, 88, 0.15),
+            0 0 20px rgba(52, 140, 255, 0.15);
+    }
+}
+
+/* احترام إعداد تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+    .story-discover {
+        animation: none !important;
+    }
+}
+</style>
+<script src="comments.js"></script>
+<script src="posts.js"></script>
+<script src="video-feed.js"></script>
+</body>
+</html>
+
+
+
+

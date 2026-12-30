@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061633">
+
+<title>مجلة الثقافة | بلاد الرافدين</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #030a1b;
+    --panel: #0b1d3a;
+    --cyan: #00eaff;
+    --blue: #168bff;
+    --text: #f2f6ff;
+    --muted: #a8c9ff;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 10% 0%, #123d78, transparent 35%),
+        radial-gradient(ellipse at 90% 65%, #102b58, transparent 40%),
+        linear-gradient(145deg, #02091b, #071b3e, #030a1b);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 12px 10px 35px;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+}
+
+/* رأس المجلة */
+
+.header {
+    padding: 15px 5px 20px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.logo {
+    color: var(--cyan);
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(120deg, #123c79, #075ed0);
+    border: 1px solid var(--blue);
+    border-radius: 25px;
+    padding: 7px 13px;
+    font-size: 13px;
+}
+
+.tag {
+    color: var(--cyan);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: clamp(27px, 6vw, 38px);
+    line-height: 1.5;
+    margin: 5px 0;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* البحث */
+
+.search {
+    margin: 10px 0 25px;
+}
+
+.search input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #285b91;
+    outline: none;
+    background: #091831;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.search input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px #00eaff30;
+}
+
+/* المقال الرئيسي */
+
+.feature {
+    overflow: hidden;
+    border: 1px solid #2363a1;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    background: linear-gradient(145deg, #12325a, #07132b);
+    box-shadow: 0 8px 25px #0005;
+}
+
+.feature-image {
+    min-height: 145px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 65px;
+    background:
+        radial-gradient(circle at 50% 50%, #2467a8, transparent 65%),
+        linear-gradient(135deg, #112e53, #061126);
+    border-bottom: 1px solid #2363a1;
+}
+
+.feature-content {
+    padding: 18px;
+}
+
+.label {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.feature h2 {
+    font-size: 22px;
+    margin: 7px 0;
+}
+
+.feature p {
+    color: #c6d7f4;
+    font-size: 14px;
+}
+
+/* العناوين */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 25px 0 15px;
+}
+
+.section-title h2 {
+    font-size: 21px;
+}
+
+.section-title span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* بطاقات الثقافات */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.culture {
+    --h: 190;
+
+    position: relative;
+    overflow: hidden;
+    border: 1px solid hsl(var(--h), 80%, 55%, .7);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #10294b, #07132f);
+    box-shadow: 0 5px 15px #0004;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.culture:active {
+    transform: scale(.97);
+}
+
+.culture-top {
+    height: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 43px;
+    background:
+        radial-gradient(circle, hsl(var(--h), 80%, 38%, .65), transparent 70%),
+        #0a1b36;
+    border-bottom: 1px solid hsl(var(--h), 80%, 55%, .4);
+}
+
+.culture-body {
+    padding: 12px;
+}
+
+.culture h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.culture p {
+    color: #a9bfdf;
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 43px;
+}
+
+.read {
+    display: inline-block;
+    margin-top: 10px;
+    color: hsl(var(--h), 100%, 75%);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ألوان الأقسام */
+
+.yazidi { --h: 320; }
+.mandaean { --h: 190; }
+.kurdish { --h: 110; }
+.arabic { --h: 35; }
+.sumerian { --h: 48; }
+.assyrian { --h: 210; }
+.chaldean { --h: 270; }
+.turkmen { --h: 5; }
+.iraqi { --h: 160; }
+.world { --h: 290; }
+
+/* المقالات الداخلية */
+
+.article-page {
+    display: none;
+    border: 1px solid #2363a1;
+    border-radius: 16px;
+    padding: 20px;
+    background: linear-gradient(145deg, #10294b, #07132f);
+    margin-bottom: 25px;
+}
+
+.article-page h2 {
+    color: var(--cyan);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.article-page h3 {
+    color: #9ddcff;
+    font-size: 17px;
+    margin: 20px 0 7px;
+}
+
+.article-page p {
+    color: #e0eaff;
+    font-size: 14px;
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+.article-page .article-icon {
+    font-size: 45px;
+    text-align: center;
+    padding: 10px;
+}
+
+.article-back {
+    border: 1px solid var(--blue);
+    background: #0b3470;
+    color: white;
+    border-radius: 9px;
+    padding: 9px 15px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* التذييل */
+
+.footer {
+    text-align: center;
+    padding: 25px 5px 10px;
+    color: #819bc3;
+    font-size: 12px;
+    border-top: 1px solid #19375b;
+    margin-top: 30px;
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 8px 7px 25px;
+    }
+
+    .grid {
+        gap: 8px;
+    }
+
+    .culture-top {
+        height: 75px;
+        font-size: 35px;
+    }
+
+    .culture-body {
+        padding: 9px;
+    }
+
+    .culture h3 {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+
+    <div class="topbar">
+        <span class="logo">✦ مجلة الثقافة</span>
+        <a class="back" href="library.html">⌂ المكتبة</a>
+    </div>
+
+    <div id="magazineHeader">
+        <div class="tag">مجلة ثقافية إلكترونية</div>
+        <h1>ثقافات بلاد الرافدين</h1>
+        <p class="description">
+            حكايات الشعوب، وتاريخ الحضارات، وذاكرة التراث.
+        </p>
+    </div>
+
+</header>
+
+<!-- البحث -->
+
+<div class="search" id="searchBox">
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="🔎 ابحث عن ثقافة أو شعب..."
+        oninput="searchCultures()">
+</div>
+
+<!-- الصفحة الرئيسية للمجلة -->
+
+<main id="magazine">
+
+    <section class="feature">
+
+        <div class="feature-image">🏺 🌍 🏛️</div>
+
+        <div class="feature-content">
+            <div class="label">موضوع العدد</div>
+
+            <h2>بلاد الرافدين: ملتقى الحضارات</h2>
+
+            <p>
+                بين نهري دجلة والفرات نشأت حضارات قديمة،
+                وعاشت شعوب متعددة بلغاتها وتقاليدها وموروثها.
+                وتعرّف في هذه المجلة على بعض ثقافات العراق
+                وبلاد الرافدين، وعلى تنوعها التاريخي والإنساني.
+            </p>
+        </div>
+
+    </section>
+
+    <div class="section-title">
+        <h2>📚 اكتشف الثقافات</h2>
+        <span id="count">10 أقسام</span>
+    </div>
+
+    <section class="grid" id="cultureGrid">
+
+        <article class="culture yazidi"
+            data-title="الثقافة الإيزيدية"
+            onclick="openArticle('yazidi')">
+
+            <div class="culture-top">🌹</div>
+
+            <div class="culture-body">
+                <h3>الثقافة الإيزيدية</h3>
+                <p>التراث، واللغة، والأعياد، والموروث الشعبي.</p>
+                <span class="read">اقرأ المقال ←</span>
+            </div>
+        </article>
+
+        <article class="culture mandean"
+            data-title="الثقافة المندائية"
+            onclick="openArticle('mandaean')">
+
+            <div class="culture-top">💧</div>
+
+            <div class="culture-body">
+                <h3>الثقافة المندائية</h3>
+                <p>تاريخ المندائيين ولغتهم وتراثهم في بلاد الرافدين.</p>
+                <span class="read">اقرأ المقال ←</span>
+            </div>
+        </article>
+
+        <article class="culture arabic"
+            data-title="الثقافة العربية"
+            onclick="openArticle('arabic')">
+
+            <div class="culture-top">📜</div>
+
+            <div class="culture-body">
+                <h3>الثقافة العربية</h3>
+                <p>اللغة، والشعر، والأدب، والعادات الاجتماعية.</p>
+                <span class="read">اقرأ المقال ←</span>
+            </div>
+        </article>
+
+        <article class="culture kurdish"
+            data-title="الثقافة الكردية"
+            onclick="openArticle('kurdish')">
+
+            <div class="culture-top">🎶</div>
+
+            <div class="culture-body">
+                <h3>الثقافة الكردية</h3>
+                <p>اللغة، والموسيقى، والأزياء، والتقاليد.</p>
+                <span class="read">اقرأ المقال ←</span>
+            </div>
+        </article>
+
+        <article class="culture sumerian"
+            data-title="السومريون والبابليون"
+            onclick="openArticle('sumerian')">
+
+            <div class="culture-top">🏛️</div>
+
+            <div class="culture-body">
+                <h3>السومريون والبابليون</h3>
+                <p>الكتابة المسمارية والمدن والقوانين القديمة.</p>
+                <span class="read">اقرأ المقال ←</span>
+            </div>
+        </article>
+
+        <article class="culture assyrian"
+            data-title="الثقافة الآشورية"
+            onclick="openArticle('assyrian')">
+
+            <div class="culture-top">🦁</div>
+
+            <div class="culture-body">
+                <h3>الثقافة الآشورية</h3>
+                <p>التاريخ واللغة والتراث والآثار الآشورية.</p>
+                <span class="read">اقرأ المقال ←</span>
+            </div>
+        </article>
+
+        <article class="culture chaldean"
+            data-title="الثقافة الكلدانية والسريانية"
+            onclick="openArticle('chaldean')">
+
+            <div class="culture-top">📖</div>
+
+            <div class="culture-body">
+                <h3>الكلدان والسريان</h3>
+                <p>اللغة السريانية والتراث الديني والأدبي.</p>
+                <span class="read">اقرأ المقال ←</span>
+            </div>
+        </article>
+
+        <article class="culture turkmen"
+            data-title="الثقافة التركمانية"
+            onclick="openArticle('turkmen')">
+
+            <div class="culture-top">🧵</div>
+
+            <div class="culture-body">
+                <h3>الثقافة التركمانية</h3>
+                <p>اللغة والأغاني الشعبية والأدب والتقاليد.</p>
+                <span class="read">اقرأ المقال ←</span>
+            </div>
+        </article>
+
+        <article class="culture iraqi"
+            data-title="ثقافات العراق المتنوعة"
+            onclick="openArticle('iraqi')">
+
+            <div class="culture-top">🤝</div>
+
+            <div class="culture-body">
+                <h3>التنوع الثقافي في العراق</h3>
+                <p>التعايش والتبادل الثقافي بين مكونات المجتمع.</p>
+                <span class="read">اقرأ المقال ←</span>
+            </div>
+        </article>
+
+        <article class="culture world"
+            data-title="ثقافات العالم"
+            onclick="openArticle('world')">
+
+            <div class="culture-top">🌎</div>
+
+            <div class="culture-body">
+                <h3>ثقافات العالم</h3>
+                <p>نافذة للتعرف على الشعوب والعادات حول العالم.</p>
+                <span class="read">اقرأ المقال ←</span>
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+<!-- صفحات المقالات -->
+
+<section class="article-page" id="articlePage">
+
+    <button class="article-back" onclick="showMagazine()">
+        → العودة إلى أقسام المجلة
+    </button>
+
+    <div class="article-icon" id="articleIcon">📚</div>
+
+    <h2 id="articleTitle"></h2>
+
+    <div id="articleContent"></div>
+
+</section>
+
+<footer class="footer">
+    مجلة الثقافة | نافذة على تراث الشعوب وحضاراتها
+</footer>
+
+</div>
+
+<script>
+
+/* محتوى المقالات */
+
+const articles = {
+
+    yazidi: {
+        icon: "🌹",
+        title: "الثقافة الإيزيدية",
+        sections: [
+            {
+                title: "التاريخ والهوية",
+                text: "الإيزيديون جماعة دينية وثقافية لها تاريخ وتراث مميز، ارتبط وجودها التاريخي بمناطق من شمال العراق، ولا سيما سنجار ولالش ومناطق من إقليم كردستان. وتشكّل الذاكرة الجماعية والتقاليد الشفهية جزءًا مهمًا من هويتهم."
+            },
+            {
+                title: "لالش والتراث الديني",
+                text: "لالش وادٍ مقدس لدى الإيزيديين في شمال العراق، ويضم مواقع دينية ذات أهمية كبيرة. ويشكّل مكانًا مركزيًا في الذاكرة الروحية والثقافية للمجتمع الإيزيدي."
+            },
+            {
+                title: "اللغة والعادات",
+                text: "تُحفظ جوانب كثيرة من التراث الإيزيدي من خلال الأقوال والحكايات والأناشيد والمناسبات الاجتماعية. وتساعد الأسرة والمجتمع على نقل هذه المعارف والعادات إلى الأجيال الجديدة."
+            }
+        ]
+    },
+
+    mandean: {
+        icon: "💧",
+        title: "الثقافة المندائية",
+        sections: [
+            {
+                title: "من هم المندائيون؟",
+                text: "المندائيون جماعة دينية عريقة ارتبط تاريخها بجنوب العراق ومناطق مجاورة في إيران. ولهم تراث ديني ولغوي خاص، ويُعدّ الحفاظ على هذا التراث جانبًا أساسيًا من هويتهم."
+            },
+            {
+                title: "اللغة والتراث",
+                text: "ترتبط المندائية بتراث لغوي آرامي، وتُعرف المندائية الكلاسيكية بوصفها لغة دينية مهمة في تقاليد الجماعة. وقد حافظ المندائيون على نصوصهم وموروثهم عبر أجيال طويلة."
+            },
+            {
+                title: "الماء في المعتقدات",
+                text: "للماء الجاري أهمية خاصة في الطقوس المندائية، ويحتل التطهر بالماء مكانة مركزية في الممارسة الدينية. وهذا الارتباط بالماء من السمات المعروفة في التراث المندائي."
+            }
+        ]
+    },
+
+    arabic: {
+        icon: "📜",
+        title: "الثقافة العربية",
+        sections: [
+            {
+                title: "اللغة والأدب",
+                text: "تُعد اللغة العربية من أهم عناصر الثقافة العربية، وقد ازدهر بها الشعر والنثر والفلسفة والعلوم. وفي العراق، ترك الأدب العربي إرثًا غنيًا من الشعر والحكايات والأمثال."
+            },
+            {
+                title: "العادات الاجتماعية",
+                text: "تختلف العادات العربية بين البلدان والمناطق، ومن القيم المعروفة في كثير من المجتمعات الاهتمام بالضيافة وصلة الرحم ومساعدة الجيران واحترام كبار السن."
+            },
+            {
+                title: "الشعر والموسيقى",
+                text: "للشعر مكانة بارزة في الثقافة العربية، سواء في القصائد الفصيحة أو الشعر الشعبي. كما تعكس الأغاني والمقامات الموسيقية تنوع البيئات والتجارب الاجتماعية."
+            }
+        ]
+    },
+
+    kurdish: {
+        icon: "🎶",
+        title: "الثقافة الكردية",
+        sections: [
+            {
+                title: "اللغة والأدب",
+                text: "للكرد لغات ولهجات أدبية متعددة، وتُعد اللغة من أبرز وسائل التعبير عن الذاكرة الثقافية. ويشمل الأدب الكردي الشعر والحكايات والأغاني والكتابات الحديثة."
+            },
+            {
+                title: "الموسيقى والرقص",
+                text: "تشكّل الموسيقى والرقصات الجماعية جزءًا مهمًا من المناسبات الاجتماعية لدى كثير من المجتمعات الكردية. وتختلف الأنماط الموسيقية والأزياء والتقاليد بين المناطق."
+            },
+            {
+                title: "الاحتفالات والتراث",
+                text: "يرتبط عيد نوروز لدى كثير من الأكراد ببداية الربيع والتجدد والهوية الثقافية. وتُقام في مناطق عديدة احتفالات تتضمن الموسيقى والملابس التقليدية والتجمعات العامة."
+            }
+        ]
+    },
+
+    sumerian: {
+        icon: "🏛️",
+        title: "السومريون والبابليون",
+        sections: [
+            {
+                title: "حضارة سومر",
+                text: "نشأت المدن السومرية في جنوب بلاد الرافدين خلال العصور القديمة، وأسهم سكانها في تطور الكتابة المسمارية والإدارة والمدن المنظمة. وتُعد ألواحهم المكتوبة من أهم مصادر دراسة تاريخ المنطقة."
+            },
+            {
+                title: "بابل والقانون",
+                text: "كانت بابل مركزًا سياسيًا وثقافيًا بارزًا في تاريخ بلاد الرافدين. ويرتبط اسم الملك حمورابي بمجموعة قانونية شهيرة تُظهر جوانب من تنظيم المجتمع في عصره."
+            },
+            {
+                title: "الإرث الحضاري",
+                text: "ترك سكان بلاد الرافدين آثارًا مهمة في الرياضيات والفلك والأدب والعمارة والكتابة. وما تزال آثار المدن القديمة والنصوص المسمارية مصدرًا مهمًا للبحث التاريخي."
+            }
+        ]
+    },
+
+    assyrian: {
+        icon: "🦁",
+        title: "الثقافة الآشورية",
+        sections: [
+            {
+                title: "التاريخ والآثار",
+                text: "كانت آشور إحدى الحضارات الكبرى في بلاد الرافدين، وازدهرت فيها مدن مثل آشور ونينوى ونمرود. وتكشف القصور والنقوش واللقى الأثرية عن جوانب من الحياة السياسية والفنية في تلك العصور."
+            },
+            {
+                title: "اللغة والهوية",
+                text: "تحمل الثقافة الآشورية الحديثة ذاكرة تاريخية ولغوية غنية. وتُستخدم أشكال حديثة من الآرامية الشرقية في بعض المجتمعات الآشورية، إلى جانب لغات البلدان التي يعيشون فيها."
+            },
+            {
+                title: "التراث المعاصر",
+                text: "يعمل آشوريون في العراق والمهجر على صون اللغة والموسيقى والذاكرة العائلية والموروث الثقافي، وعلى نقل هذا التراث إلى الأجيال الجديدة."
+            }
+        ]
+    },
+
+    chaldean: {
+        icon: "📖",
+        title: "الثقافة الكلدانية والسريانية",
+        sections: [
+            {
+                title: "اللغة السريانية",
+                text: "السريانية شكل أدبي وتاريخي من الآرامية، وكان لها دور بارز في الكتابة والترجمة واللاهوت والفلسفة في الشرق الأوسط. ولا تزال ذات أهمية دينية وثقافية لدى مجتمعات مختلفة."
+            },
+            {
+                title: "التراث الأدبي",
+                text: "حفظت المخطوطات السريانية نصوصًا دينية وأدبية وعلمية، وأسهمت مراكز علمية في المنطقة في نسخ الكتب وترجمتها وصونها عبر القرون."
+            },
+            {
+                title: "المجتمعات اليوم",
+                text: "تعيش مجتمعات كلدانية وسريانية وآشورية في العراق وبلدان أخرى. وتختلف التسميات والهويات والتقاليد بحسب المجتمع والسياق التاريخي، مع وجود جوانب مشتركة في اللغة والتراث لدى كثيرين."
+            }
+        ]
+    },
+
+    turkmen: {
+        icon: "🧵",
+        title: "الثقافة التركمانية",
+        sections: [
+            {
+                title: "اللغة والأدب",
+                text: "للتركمان في العراق لغة وتراث أدبي وموسيقي مميزان. وتُستخدم اللغة التركمانية في الشعر والأغاني والحكايات، إلى جانب العربية والكردية ولغات أخرى بحسب المنطقة."
+            },
+            {
+                title: "الموسيقى والتقاليد",
+                text: "تحتفظ المجتمعات التركمانية بألوان من الموسيقى الشعبية والأغاني والأزياء والعادات الاجتماعية، وتختلف تفاصيلها من مدينة إلى أخرى."
+            },
+            {
+                title: "التنوع الثقافي",
+                text: "تُعد مدن مثل كركوك وتلعفر من الأماكن المرتبطة بتاريخ الوجود التركماني في العراق، حيث تفاعلت المجتمعات المختلفة في الحياة اليومية والتجارة والثقافة."
+            }
+        ]
+    },
+
+    iraqi: {
+        icon: "🤝",
+        title: "التنوع الثقافي في العراق",
+        sections: [
+            {
+                title: "مجتمع متعدد الثقافات",
+                text: "يضم العراق جماعات متعددة ذات لغات وتقاليد دينية وثقافية متنوعة. وأسهمت المدن والقرى وشبكات التجارة والجوار في تشكيل حياة اجتماعية غنية ومتداخلة."
+            },
+            {
+                title: "الطعام والموسيقى والحرف",
+                text: "تُظهر الأطعمة الشعبية والأغاني والحرف اليدوية تنوع البيئات العراقية. وقد تنتقل الوصفات والأنغام وأساليب الصناعة بين المجتمعات عبر التفاعل اليومي."
+            },
+            {
+                title: "حماية التراث",
+                text: "يساعد توثيق القصص واللغات والصور والمخطوطات والحرف على حفظ الذاكرة الثقافية. كما أن احترام اختلاف الجماعات يساهم في صون التراث المشترك والمتنوع."
+            }
+        ]
+    },
+
+    world: {
+        icon: "🌎",
+        title: "ثقافات العالم",
+        sections: [
+            {
+                title: "التنوع الإنساني",
+                text: "تختلف المجتمعات في لغاتها وأطعمتها وفنونها واحتفالاتها، وتتشكل ثقافاتها عبر التاريخ والبيئة والتواصل بين الشعوب. ولا توجد ثقافة واحدة تمثل جميع أفراد أي مجتمع."
+            },
+            {
+                title: "التعلم من الثقافات",
+                text: "يساعد التعرف على ثقافات الشعوب الأخرى على فهم تجاربهم وتقاليدهم، ويشجع الحوار والاحترام المتبادل بعيدًا عن الصور النمطية."
+            },
+            {
+                title: "مساحة للمقالات الجديدة",
+                text: "يمكنك إضافة مقالات لاحقًا عن ثقافات ومجتمعات أخرى، مثل الثقافات الفارسية والأرمنية والبوذية وغيرها، مع توثيق المعلومات ومراعاة تنوع الآراء والتقاليد."
+            }
+        ]
+    }
+
+};
+
+/* فتح المقال */
+
+function openArticle(key) {
+
+    const article = articles[key];
+
+    if (!article) return;
+
+    document.getElementById("magazine").classList.add("hidden");
+    document.getElementById("searchBox").classList.add("hidden");
+    document.getElementById("magazineHeader").classList.add("hidden");
+
+    const page = document.getElementById("articlePage");
+    const content = document.getElementById("articleContent");
+
+    document.getElementById("articleIcon").textContent = article.icon;
+    document.getElementById("articleTitle").textContent = article.title;
+
+    content.replaceChildren();
+
+    article.sections.forEach(section => {
+
+        const heading = document.createElement("h3");
+        heading.textContent = section.title;
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = section.text;
+
+        content.appendChild(heading);
+        content.appendChild(paragraph);
+
+    });
+
+    page.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+/* العودة إلى المجلة */
+
+function showMagazine() {
+
+    document.getElementById("articlePage").style.display = "none";
+    document.getElementById("magazine").classList.remove("hidden");
+    document.getElementById("searchBox").classList.remove("hidden");
+    document.getElementById("magazineHeader").classList.remove("hidden");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+/* البحث في أقسام المجلة */
+
+function searchCultures() {
+
+    const query = document.getElementById("searchInput").value.trim();
+    const cards = document.querySelectorAll(".culture");
+
+    let visible = 0;
+
+    cards.forEach(card => {
+
+        const title = card.dataset.title;
+        const text = card.innerText;
+
+        const match = (title + " " + text).includes(query);
+
+        card.style.display = match ? "" : "none";
+
+        if (match) visible++;
+
+    });
+
+    document.getElementById("count").textContent =
+        visible + " أقسام";
+}
+
+</script>
+
+</body>
+</html>

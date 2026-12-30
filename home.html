@@ -1,0 +1,1804 @@
+<!DOCTYPE html>  <html lang="ar" dir="rtl">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>DTMD - معلوماتك الإضافية</title>  <style>  
+*{  
+    box-sizing:border-box;  
+    margin:0;  
+    padding:0;  
+}  
+  
+:root{  
+    --green:#00c853;  
+    --green2:#00a844;  
+    --green3:#00e676;  
+    --blue:#00a8ff;  
+    --red:#ff1744;  
+    --dark:#020a06;  
+    --card:rgba(7,28,19,.84);  
+    --text:#fff;  
+    --muted:#9fb0a7;  
+    --border:rgba(255,255,255,.09);  
+}  
+  
+html{  
+    scroll-behavior:smooth;  
+}  
+  
+body{  
+    min-height:100vh;  
+    color:var(--text);  
+  
+    font-family:  
+        system-ui,  
+        -apple-system,  
+        "Segoe UI",  
+        Arial,  
+        sans-serif;  
+  
+    background:  
+        radial-gradient(  
+            circle at 10% 10%,  
+            rgba(0,255,110,.15),  
+            transparent 30%  
+        ),  
+        radial-gradient(  
+            circle at 90% 18%,  
+            rgba(0,168,255,.13),  
+            transparent 30%  
+        ),  
+        radial-gradient(  
+            circle at 50% 100%,  
+            rgba(255,23,68,.08),  
+            transparent 35%  
+        ),  
+        linear-gradient(  
+            145deg,  
+            #020906,  
+            #061810 45%,  
+            #010705  
+        );  
+  
+    overflow-x:hidden;  
+}  
+  
+/* الإضاءة المتحركة */  
+  
+body::before,  
+body::after{  
+    content:"";  
+    position:fixed;  
+    width:360px;  
+    height:360px;  
+    border-radius:50%;  
+    filter:blur(90px);  
+    pointer-events:none;  
+    z-index:-1;  
+}  
+  
+body::before{  
+    background:rgba(0,255,110,.11);  
+    top:-100px;  
+    right:-100px;  
+    animation:lightOne 12s ease-in-out infinite alternate;  
+}  
+  
+body::after{  
+    background:rgba(0,168,255,.09);  
+    bottom:-120px;  
+    left:-100px;  
+    animation:lightTwo 15s ease-in-out infinite alternate;  
+}  
+  
+@keyframes lightOne{  
+    0%{  
+        transform:translate(0,0) scale(1);  
+    }  
+  
+    50%{  
+        transform:translate(-120px,120px) scale(1.2);  
+    }  
+  
+    100%{  
+        transform:translate(-40px,250px) scale(.9);  
+    }  
+}  
+  
+@keyframes lightTwo{  
+    0%{  
+        transform:translate(0,0) scale(1);  
+    }  
+  
+    50%{  
+        transform:translate(150px,-100px) scale(1.2);  
+    }  
+  
+    100%{  
+        transform:translate(80px,-220px) scale(.9);  
+    }  
+}  
+  
+  
+/* الرأس */  
+  
+.header{  
+    position:sticky;  
+    top:0;  
+    z-index:100;  
+  
+    height:72px;  
+  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+  
+    background:rgba(2,10,6,.84);  
+    backdrop-filter:blur(20px);  
+  
+    border-bottom:1px solid rgba(255,255,255,.07);  
+}  
+  
+.logo{  
+    font-size:27px;  
+    font-weight:950;  
+    letter-spacing:1px;  
+  
+    background:  
+        linear-gradient(  
+            90deg,  
+            #00c853,  
+            #00e676,  
+            #00a8ff,  
+            #ff1744,  
+            #00c853  
+        );  
+  
+    background-size:300% 100%;  
+  
+    -webkit-background-clip:text;  
+    background-clip:text;  
+    color:transparent;  
+  
+    animation:logoFlow 7s linear infinite;  
+}  
+  
+@keyframes logoFlow{  
+    0%{  
+        background-position:0%;  
+    }  
+  
+    100%{  
+        background-position:300%;  
+    }  
+}  
+  
+  
+/* الحاوية */  
+  
+.container{  
+    width:min(760px,94%);  
+    margin:28px auto 90px;  
+}  
+  
+  
+/* البطاقة الرئيسية */  
+  
+.card{  
+    position:relative;  
+    overflow:hidden;  
+  
+    padding:30px 24px 28px;  
+  
+    border-radius:32px;  
+  
+    background:  
+        linear-gradient(  
+            145deg,  
+            rgba(0,200,83,.08),  
+            rgba(5,28,18,.88)  
+        );  
+  
+    border:1px solid var(--border);  
+  
+    box-shadow:  
+        0 30px 100px rgba(0,0,0,.48),  
+        inset 0 1px 0 rgba(255,255,255,.05);  
+}  
+  
+  
+/* إطار ضوئي متحرك */  
+  
+.card::before{  
+    content:"";  
+  
+    position:absolute;  
+    inset:-2px;  
+  
+    border-radius:34px;  
+    padding:2px;  
+  
+    background:  
+        linear-gradient(  
+            110deg,  
+            #00c853,  
+            #00a8ff,  
+            #ff1744,  
+            #fff,  
+            #00c853  
+        );  
+  
+    background-size:400% 400%;  
+  
+    animation:borderFlow 10s linear infinite;  
+  
+    -webkit-mask:  
+        linear-gradient(#fff 0 0) content-box,  
+        linear-gradient(#fff 0 0);  
+  
+    -webkit-mask-composite:xor;  
+    mask-composite:exclude;  
+  
+    pointer-events:none;  
+}  
+  
+@keyframes borderFlow{  
+    0%{  
+        background-position:0% 50%;  
+    }  
+  
+    50%{  
+        background-position:100% 50%;  
+    }  
+  
+    100%{  
+        background-position:0% 50%;  
+    }  
+}  
+  
+  
+/* المقدمة */  
+  
+.hero{  
+    text-align:center;  
+    margin-bottom:28px;  
+}  
+  
+.hero-icon{  
+    width:72px;  
+    height:72px;  
+  
+    margin:0 auto 15px;  
+  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+  
+    border-radius:24px;  
+  
+    font-size:35px;  
+  
+    background:  
+        linear-gradient(  
+            145deg,  
+            rgba(0,200,83,.22),  
+            rgba(0,168,255,.12)  
+        );  
+  
+    border:1px solid rgba(0,200,83,.22);  
+  
+    box-shadow:  
+        0 12px 35px rgba(0,200,83,.12);  
+  
+    animation:floatIcon 4s ease-in-out infinite;  
+}  
+  
+@keyframes floatIcon{  
+    0%,100%{  
+        transform:translateY(0);  
+    }  
+  
+    50%{  
+        transform:translateY(-6px);  
+    }  
+}  
+  
+.title{  
+    font-size:30px;  
+    font-weight:950;  
+    line-height:1.4;  
+}  
+  
+.subtitle{  
+    margin-top:10px;  
+  
+    color:var(--muted);  
+  
+    font-size:14px;  
+    line-height:1.9;  
+}  
+  
+  
+/* اسم المستخدم */  
+  
+.user-preview{  
+    display:flex;  
+    align-items:center;  
+    gap:13px;  
+  
+    padding:13px 15px;  
+  
+    margin-bottom:25px;  
+  
+    border-radius:20px;  
+  
+    background:rgba(255,255,255,.045);  
+  
+    border:1px solid rgba(255,255,255,.07);  
+}  
+  
+.user-avatar{  
+    width:52px;  
+    height:52px;  
+  
+    border-radius:50%;  
+  
+    object-fit:cover;  
+  
+    border:2px solid var(--green);  
+  
+    background:#12251b;  
+}  
+  
+.user-info{  
+    min-width:0;  
+}  
+  
+.user-name{  
+    font-size:16px;  
+    font-weight:900;  
+  
+    overflow:hidden;  
+    text-overflow:ellipsis;  
+    white-space:nowrap;  
+}  
+  
+.user-email{  
+    margin-top:3px;  
+  
+    color:#84978e;  
+  
+    font-size:12px;  
+  
+    overflow:hidden;  
+    text-overflow:ellipsis;  
+    white-space:nowrap;  
+}  
+  
+  
+/* عنوان القسم */  
+  
+.section-title{  
+    display:flex;  
+    align-items:center;  
+    gap:9px;  
+  
+    margin:25px 0 14px;  
+  
+    font-size:18px;  
+    font-weight:900;  
+}  
+  
+.section-title::before{  
+    content:"";  
+  
+    width:5px;  
+    height:22px;  
+  
+    border-radius:10px;  
+  
+    background:  
+        linear-gradient(  
+            #00c853,  
+            #00a8ff,  
+            #ff1744  
+        );  
+}  
+  
+  
+/* الحقول */  
+  
+.field{  
+    margin-bottom:15px;  
+}  
+  
+.field label{  
+    display:block;  
+  
+    margin-bottom:7px;  
+  
+    color:#b8c6bf;  
+  
+    font-size:13px;  
+    font-weight:750;  
+}  
+  
+.input-wrap{  
+    position:relative;  
+}  
+  
+input,  
+select,  
+textarea{  
+    width:100%;  
+  
+    border:1px solid rgba(255,255,255,.09);  
+  
+    outline:none;  
+  
+    color:white;  
+  
+    background:rgba(255,255,255,.055);  
+  
+    border-radius:17px;  
+  
+    font-family:inherit;  
+  
+    font-size:15px;  
+  
+    transition:  
+        border-color .25s,  
+        box-shadow .25s,  
+        background .25s,  
+        transform .2s;  
+}  
+  
+input,  
+select{  
+    height:53px;  
+    padding:0 15px;  
+}  
+  
+textarea{  
+    min-height:110px;  
+    resize:vertical;  
+    padding:14px 15px;  
+    line-height:1.7;  
+}  
+  
+input::placeholder,  
+textarea::placeholder{  
+    color:#6f8279;  
+}  
+  
+select{  
+    cursor:pointer;  
+}  
+  
+select option{  
+    background:#071810;  
+    color:white;  
+}  
+  
+input:focus,  
+select:focus,  
+textarea:focus{  
+    border-color:rgba(0,200,83,.65);  
+  
+    background:rgba(0,200,83,.045);  
+  
+    box-shadow:  
+        0 0 0 3px rgba(0,200,83,.08),  
+        0 0 28px rgba(0,200,83,.10);  
+}  
+  
+  
+/* صفوف */  
+  
+.row{  
+    display:grid;  
+    grid-template-columns:1fr 1fr;  
+    gap:12px;  
+}  
+  
+  
+/* الحقول الرقمية */  
+  
+.number-field{  
+    position:relative;  
+}  
+  
+.unit{  
+    position:absolute;  
+  
+    left:13px;  
+    top:50%;  
+  
+    transform:translateY(-50%);  
+  
+    color:#7f958b;  
+  
+    font-size:12px;  
+    font-weight:800;  
+  
+    pointer-events:none;  
+}  
+  
+  
+/* الاختيارات الكبيرة */  
+  
+.choice-grid{  
+    display:grid;  
+  
+    grid-template-columns:  
+        repeat(2,1fr);  
+  
+    gap:10px;  
+}  
+  
+.choice{  
+    position:relative;  
+}  
+  
+.choice input{  
+    position:absolute;  
+    opacity:0;  
+    pointer-events:none;  
+}  
+  
+.choice label{  
+    min-height:53px;  
+  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+  
+    text-align:center;  
+  
+    padding:12px;  
+  
+    border-radius:16px;  
+  
+    background:rgba(255,255,255,.045);  
+  
+    border:1px solid rgba(255,255,255,.08);  
+  
+    color:#b9c6c0;  
+  
+    cursor:pointer;  
+  
+    transition:.25s;  
+}  
+  
+.choice input:checked + label{  
+    color:white;  
+  
+    background:  
+        linear-gradient(  
+            100deg,  
+            rgba(0,200,83,.20),  
+            rgba(0,168,255,.12)  
+        );  
+  
+    border-color:rgba(0,200,83,.45);  
+  
+    box-shadow:  
+        0 8px 25px rgba(0,200,83,.10);  
+  
+    transform:translateY(-2px);  
+}  
+  
+  
+/* أزرار */  
+  
+.actions{  
+    display:grid;  
+  
+    grid-template-columns:1fr 1fr;  
+  
+    gap:12px;  
+  
+    margin-top:26px;  
+}  
+  
+.btn{  
+    height:55px;  
+  
+    border:0;  
+    border-radius:18px;  
+  
+    color:white;  
+  
+    font-family:inherit;  
+  
+    font-size:15px;  
+    font-weight:900;  
+  
+    cursor:pointer;  
+  
+    transition:.25s;  
+}  
+  
+.btn:hover{  
+    transform:translateY(-2px);  
+}  
+  
+.btn:active{  
+    transform:scale(.98);  
+}  
+  
+.save{  
+    background:  
+        linear-gradient(  
+            100deg,  
+            #009f42,  
+            #00c853,  
+            #00e676  
+        );  
+  
+    box-shadow:  
+        0 14px 35px rgba(0,200,83,.20);  
+}  
+  
+.skip{  
+    background:rgba(255,255,255,.06);  
+  
+    border:1px solid rgba(255,255,255,.10);  
+}  
+  
+  
+/* رسالة */  
+  
+.message{  
+    min-height:22px;  
+  
+    margin-top:12px;  
+  
+    text-align:center;  
+  
+    font-size:13px;  
+    font-weight:700;  
+}  
+  
+.good{  
+    color:#00e676;  
+}  
+  
+.bad{  
+    color:#ff5270;  
+}  
+  
+  
+/* ملاحظة */  
+  
+.note{  
+    margin-top:18px;  
+  
+    padding:14px 15px;  
+  
+    border-radius:18px;  
+  
+    color:#94a69d;  
+  
+    font-size:12px;  
+  
+    line-height:1.8;  
+  
+    background:  
+        rgba(0,168,255,.045);  
+  
+    border:1px solid rgba(0,168,255,.10);  
+}  
+  
+  
+/* الهاتف */  
+  
+@media(max-width:600px){  
+  
+    .container{  
+        width:94%;  
+        margin-top:15px;  
+    }  
+  
+    .card{  
+        padding:23px 14px 22px;  
+        border-radius:26px;  
+    }  
+  
+    .title{  
+        font-size:25px;  
+    }  
+  
+    .hero-icon{  
+        width:64px;  
+        height:64px;  
+        font-size:31px;  
+    }  
+  
+    .row{  
+        grid-template-columns:1fr;  
+        gap:0;  
+    }  
+  
+    .choice-grid{  
+        grid-template-columns:1fr;  
+    }  
+  
+    .actions{  
+        grid-template-columns:1fr;  
+    }  
+  
+    input,  
+    select{  
+        height:51px;  
+    }  
+}  
+  
+  
+/* التابلت */  
+  
+@media(min-width:601px) and (max-width:900px){  
+  
+    .container{  
+        width:min(720px,92%);  
+    }  
+}  
+  
+  
+/* شاشات كبيرة */  
+  
+@media(min-width:901px){  
+  
+    .container{  
+        width:760px;  
+    }  
+}  
+</style>  </head>  <body>  <header class="header">  <div class="logo">  
+    DTMD 🌿  
+</div>
+
+</header>  <main class="container">  <section class="card">  <!-- المقدمة -->  <div class="hero">  <div class="hero-icon">  
+    🌿  
+</div>  
+
+<h1 class="title">  
+    مرحباً بكم في تطبيق DTMD  
+</h1>  
+
+<p class="subtitle">  
+    يمكنك إضافة بعض المعلومات عن اهتماماتك وشخصيتك  
+    حتى يظهر ملفك الشخصي بصورة أجمل وأكثر تعبيراً عنك.  
+    <br>  
+    هذه المعلومات اختيارية وليست إلزامية.  
+</p>
+
+</div>  <!-- المستخدم -->  <div class="user-preview">  <img  
+    id="userAvatar"  
+    class="user-avatar"  
+    src=""  
+    alt="صورة المستخدم"  
+>  
+
+<div class="user-info">  
+
+    <div  
+        id="userName"  
+        class="user-name">  
+        المستخدم  
+    </div>  
+
+    <div  
+        id="userEmail"  
+        class="user-email">  
+        —  
+    </div>  
+
+</div>
+
+</div>  <!-- =========================  
+     معلومات الجسم  
+========================= -->  <div class="section-title">  
+    معلومات إضافية  
+</div>  <div class="row">  <div class="field">  
+
+    <label>  
+        الطول  
+    </label>  
+
+    <div class="number-field">  
+
+        <input  
+            id="height"  
+            type="number"  
+            min="50"  
+            max="250"  
+            placeholder="مثلاً 175"  
+        >  
+
+        <span class="unit">  
+            سم  
+        </span>  
+
+    </div>  
+
+</div>  
+
+
+<div class="field">  
+
+    <label>  
+        الوزن  
+    </label>  
+
+    <div class="number-field">  
+
+        <input  
+            id="weight"  
+            type="number"  
+            min="20"  
+            max="300"  
+            placeholder="مثلاً 70"  
+        >  
+
+        <span class="unit">  
+            كغ  
+        </span>  
+
+    </div>  
+
+</div>
+
+</div>  <!-- =========================  
+     الطعام  
+========================= -->  <div class="section-title">  
+    الأطعمة المفضلة  
+</div>  <div class="choice-grid">  <div class="choice">  
+
+    <input  
+        type="checkbox"  
+        id="foodPizza"  
+        value="بيتزا"  
+    >  
+
+    <label for="foodPizza">  
+        🍕 بيتزا  
+    </label>  
+
+</div>  
+
+
+<div class="choice">  
+
+    <input  
+        type="checkbox"  
+        id="foodRice"  
+        value="أرز"  
+    >  
+
+    <label for="foodRice">  
+        🍚 أرز  
+    </label>  
+
+</div>  
+
+
+<div class="choice">  
+
+    <input  
+        type="checkbox"  
+        id="foodMeat"  
+        value="اللحوم"  
+    >  
+
+    <label for="foodMeat">  
+        🥩 اللحوم  
+    </label>  
+
+</div>  
+
+
+<div class="choice">  
+
+    <input  
+        type="checkbox"  
+        id="foodChicken"  
+        value="الدجاج"  
+    >  
+
+    <label for="foodChicken">  
+        🍗 الدجاج  
+    </label>  
+
+</div>  
+
+
+<div class="choice">  
+
+    <input  
+        type="checkbox"  
+        id="foodVegetables"  
+        value="الخضروات"  
+    >  
+
+    <label for="foodVegetables">  
+        🥗 الخضروات  
+    </label>  
+
+</div>  
+
+
+<div class="choice">  
+
+    <input  
+        type="checkbox"  
+        id="foodSweets"  
+        value="الحلويات"  
+    >  
+
+    <label for="foodSweets">  
+        🍰 الحلويات  
+    </label>  
+
+</div>
+
+</div>  <!-- =========================  
+     الألعاب  
+========================= -->  <div class="section-title">  
+    الألعاب المفضلة  
+</div>  <div class="field">  <select id="games">  
+
+    <option value="">  
+        اختر أو اتركها بدون اختيار  
+    </option>  
+
+    <option value="ألعاب الحرب">  
+        🎯 ألعاب الحرب  
+    </option>  
+
+    <option value="كرة القدم">  
+        ⚽ كرة القدم  
+    </option>  
+
+    <option value="ألعاب السباق">  
+        🏎️ ألعاب السباق  
+    </option>  
+
+    <option value="ألعاب المغامرات">  
+        🗺️ ألعاب المغامرات  
+    </option>  
+
+    <option value="ألعاب الاستراتيجية">  
+        ♟️ ألعاب الاستراتيجية  
+    </option>  
+
+    <option value="ألعاب العالم المفتوح">  
+        🌍 ألعاب العالم المفتوح  
+    </option>  
+
+</select>
+
+</div>  <!-- =========================  
+     الأفلام  
+========================= -->  <div class="section-title">  
+    الأفلام والسينما  
+</div>  <div class="row">  <div class="field">  
+
+    <label>  
+        نوع الأفلام المفضل  
+    </label>  
+
+    <select id="movies">  
+
+        <option value="">  
+            اختر  
+        </option>  
+
+        <option value="أكشن">  
+            🎬 أكشن  
+        </option>  
+
+        <option value="كوميديا">  
+            😂 كوميديا  
+        </option>  
+
+        <option value="رعب">  
+            👻 رعب  
+        </option>  
+
+        <option value="دراما">  
+            🎭 دراما  
+        </option>  
+
+        <option value="خيال علمي">  
+            🚀 خيال علمي  
+        </option>  
+
+        <option value="تاريخي">  
+            🏛️ تاريخي  
+        </option>  
+
+        <option value="وثائقي">  
+            🎥 وثائقي  
+        </option>  
+
+    </select>  
+
+</div>  
+
+
+<div class="field">  
+
+    <label>  
+        الذهاب إلى السينما  
+    </label>  
+
+    <select id="cinema">  
+
+        <option value="">  
+            اختر  
+        </option>  
+
+        <option value="أحب السينما">  
+            🎞️ أحب السينما  
+        </option>  
+
+        <option value="أحياناً">  
+            🍿 أحياناً  
+        </option>  
+
+        <option value="نادراً">  
+            🌙 نادراً  
+        </option>  
+
+        <option value="لا">  
+            —  
+        </option>  
+
+    </select>  
+
+</div>
+
+</div>  <!-- =========================  
+     اللون  
+========================= -->  <div class="section-title">  
+    اللون المفضل  
+</div>  <div class="field">  <select id="favoriteColor">  
+
+    <option value="">  
+        اختر لونك المفضل  
+    </option>  
+
+    <option value="الأخضر">  
+        🟢 الأخضر  
+    </option>  
+
+    <option value="الأزرق">  
+        🔵 الأزرق  
+    </option>  
+
+    <option value="الأحمر">  
+        🔴 الأحمر  
+    </option>  
+
+    <option value="الأسود">  
+        ⚫ الأسود  
+    </option>  
+
+    <option value="الأبيض">  
+        ⚪ الأبيض  
+    </option>  
+
+    <option value="البنفسجي">  
+        🟣 البنفسجي  
+    </option>  
+
+    <option value="البرتقالي">  
+        🟠 البرتقالي  
+    </option>  
+
+    <option value="الوردي">  
+        🌸 الوردي  
+    </option>  
+
+</select>
+
+</div>  <!-- =========================  
+     الموسيقى  
+========================= -->  <div class="section-title">  
+    الموسيقى  
+</div>  <div class="field">  <select id="music">  
+
+    <option value="">  
+        اختر نوع الموسيقى  
+    </option>  
+
+    <option value="موسيقى هادئة">  
+        🎵 موسيقى هادئة  
+    </option>  
+
+    <option value="موسيقى شعبية">  
+        🪕 موسيقى شعبية  
+    </option>  
+
+    <option value="موسيقى عربية">  
+        🎶 موسيقى عربية  
+    </option>  
+
+    <option value="موسيقى غربية">  
+        🎧 موسيقى غربية  
+    </option>  
+
+    <option value="كلاسيكية">  
+        🎻 كلاسيكية  
+    </option>  
+
+    <option value="لا أهتم">  
+        —  
+    </option>  
+
+</select>
+
+</div>  <!-- =========================  
+     الرياضة  
+========================= -->  <div class="section-title">  
+    الرياضة المفضلة  
+</div>  <div class="field">  <select id="sport">  
+
+    <option value="">  
+        اختر الرياضة  
+    </option>  
+
+    <option value="كرة القدم">  
+        ⚽ كرة القدم  
+    </option>  
+
+    <option value="كرة السلة">  
+        🏀 كرة السلة  
+    </option>  
+
+    <option value="السباحة">  
+        🏊 السباحة  
+    </option>  
+
+    <option value="الجري">  
+        🏃 الجري  
+    </option>  
+
+    <option value="ركوب الدراجات">  
+        🚴 ركوب الدراجات  
+    </option>  
+
+    <option value="كمال الأجسام">  
+        💪 كمال الأجسام  
+    </option>  
+
+    <option value="لا أمارس الرياضة">  
+        —  
+    </option>  
+
+</select>
+
+</div>  <!-- =========================  
+     الهوايات  
+========================= -->  <div class="section-title">  
+    الهوايات  
+</div>  <div class="field">  <textarea  
+    id="hobbies"  
+    placeholder="مثلاً: التصوير، الرسم، القراءة، السفر..."  
+></textarea>
+
+</div>  <!-- =========================  
+     نبذة  
+========================= -->  <div class="section-title">  
+    نبذة عنك  
+</div>  <div class="field">  <textarea  
+    id="bio"  
+    maxlength="300"  
+    placeholder="اكتب شيئاً بسيطاً عن نفسك إذا أحببت..."  
+></textarea>
+
+</div>  <div class="note">  💡 <strong>ملاحظة:</strong>  
+جميع هذه المعلومات اختيارية.  
+يمكنك ترك أي خانة فارغة، ويمكنك تعديلها لاحقاً من ملفك الشخصي.  
+المعلومات التي تختار إضافتها ستظهر في ملفك الشخصي فقط.
+
+</div>  <!-- الرسالة -->  <div  
+    id="message"  
+    class="message">  
+</div>  <!-- الأزرار -->  <div class="actions">  <button  
+    type="button"  
+    class="btn save"  
+    onclick="saveAndContinue()"  
+>  
+    🌿 حفظ والمتابعة  
+</button>  
+
+
+<button  
+    type="button"  
+    class="btn skip"  
+    onclick="skipHomeInfo()"  
+>  
+    تخطي الآن  
+</button>
+
+</div>  </section>  </main>  <script>  
+  
+/* ==================================================  
+   DTMD HOME PROFILE SETUP  
+  
+   نفس مفتاح index.html و profile.html:  
+   dtmdProfile  
+  
+   كل المعلومات تندمج داخل نفس الحساب.  
+================================================== */  
+  
+const STORAGE_KEY = "dtmdProfile";  
+  
+  
+/* =========================  
+   قراءة الحساب  
+========================= */  
+  
+function getProfile(){  
+  
+    try{  
+  
+        const saved =  
+            localStorage.getItem(STORAGE_KEY);  
+  
+        if(!saved){  
+            return null;  
+        }  
+  
+        return JSON.parse(saved);  
+  
+    }catch(error){  
+  
+        console.error(error);  
+  
+        return null;  
+    }  
+}  
+  
+  
+/* =========================  
+   حفظ الحساب  
+========================= */  
+  
+function saveProfile(profile){  
+  
+    localStorage.setItem(  
+        STORAGE_KEY,  
+        JSON.stringify(profile)  
+    );  
+}  
+  
+  
+/* =========================  
+   صورة افتراضية  
+========================= */  
+  
+function defaultAvatar(){  
+  
+    return "data:image/svg+xml;charset=UTF-8," +  
+        encodeURIComponent(`  
+            <svg  
+                xmlns="http://www.w3.org/2000/svg"  
+                width="300"  
+                height="300"  
+                viewBox="0 0 300 300"  
+            >  
+  
+                <rect  
+                    width="300"  
+                    height="300"  
+                    fill="#10251b"  
+                />  
+  
+                <circle  
+                    cx="150"  
+                    cy="110"  
+                    r="55"  
+                    fill="#718078"  
+                />  
+  
+                <path  
+                    d="M55 275  
+                       C65 195  
+                       105 170  
+                       150 170  
+                       C195 170  
+                       235 195  
+                       245 275Z"  
+                    fill="#718078"  
+                />  
+  
+            </svg>  
+        `);  
+}  
+  
+  
+/* =========================  
+   تحميل بيانات المستخدم  
+========================= */  
+  
+function loadUser(){  
+  
+    const profile =  
+        getProfile();  
+  
+  
+    /*  
+      إذا لم يوجد حساب،  
+      نرجع إلى index.  
+    */  
+  
+    if(!profile){  
+  
+        window.location.href =  
+            "index.html";  
+  
+        return null;  
+    }  
+  
+  
+    document.getElementById("userName").textContent =  
+        profile.fullName ||  
+        profile.name ||  
+        "المستخدم";  
+  
+  
+    document.getElementById("userEmail").textContent =  
+        profile.email ||  
+        "—";  
+  
+  
+    const avatar =  
+        document.getElementById("userAvatar");  
+  
+  
+    avatar.src =  
+        profile.profileImage ||  
+        profile.profilePhoto ||  
+        profile.photo ||  
+        profile.avatar ||  
+        defaultAvatar();  
+  
+  
+    return profile;  
+}  
+  
+  
+/* =========================  
+   قراءة Checkbox الطعام  
+========================= */  
+  
+function getFoodValues(){  
+  
+    const ids = [  
+  
+        "foodPizza",  
+        "foodRice",  
+        "foodMeat",  
+        "foodChicken",  
+        "foodVegetables",  
+        "foodSweets"  
+  
+    ];  
+  
+  
+    return ids  
+  
+        .map(function(id){  
+  
+            const element =  
+                document.getElementById(id);  
+  
+            if(  
+                element &&  
+                element.checked  
+            ){  
+  
+                return element.value;  
+  
+            }  
+  
+            return null;  
+  
+        })  
+  
+        .filter(Boolean);  
+}  
+  
+  
+/* =========================  
+   وضع الطعام المحفوظ  
+========================= */  
+  
+function setFoodValues(values){  
+  
+    if(!Array.isArray(values)){  
+        return;  
+    }  
+  
+  
+    const map = {  
+  
+        "بيتزا":"foodPizza",  
+        "أرز":"foodRice",  
+        "اللحوم":"foodMeat",  
+        "الدجاج":"foodChicken",  
+        "الخضروات":"foodVegetables",  
+        "الحلويات":"foodSweets"  
+  
+    };  
+  
+  
+    values.forEach(function(value){  
+  
+        const id =  
+            map[value];  
+  
+        if(id){  
+  
+            const element =  
+                document.getElementById(id);  
+  
+            if(element){  
+                element.checked = true;  
+            }  
+        }  
+  
+    });  
+}  
+  
+  
+/* =========================  
+   تحميل المعلومات السابقة  
+========================= */  
+  
+function loadExistingExtraInfo(profile){  
+  
+    if(!profile){  
+        return;  
+    }  
+  
+  
+    const extra =  
+        profile.extraInfo || {};  
+  
+  
+    /*  
+      الطول  
+    */  
+  
+    if(extra.height !== undefined){  
+  
+        document.getElementById("height").value =  
+            extra.height;  
+    }  
+  
+  
+    /*  
+      الوزن  
+    */  
+  
+    if(extra.weight !== undefined){  
+  
+        document.getElementById("weight").value =  
+            extra.weight;  
+    }  
+  
+  
+    /*  
+      الطعام  
+    */  
+  
+    setFoodValues(  
+        extra.favoriteFoods ||  
+        profile.favoriteFoods ||  
+        []  
+    );  
+  
+  
+    /*  
+      الألعاب  
+    */  
+  
+    document.getElementById("games").value =  
+        extra.games ||  
+        profile.games ||  
+        "";  
+  
+  
+    /*  
+      الأفلام  
+    */  
+  
+    document.getElementById("movies").value =  
+        extra.movies ||  
+        profile.movies ||  
+        "";  
+  
+  
+    /*  
+      السينما  
+    */  
+  
+    document.getElementById("cinema").value =  
+        extra.cinema ||  
+        profile.cinema ||  
+        "";  
+  
+  
+    /*  
+      اللون  
+    */  
+  
+    document.getElementById("favoriteColor").value =  
+        extra.favoriteColor ||  
+        profile.favoriteColor ||  
+        "";  
+  
+  
+    /*  
+      الموسيقى  
+    */  
+  
+    document.getElementById("music").value =  
+        extra.music ||  
+        profile.music ||  
+        "";  
+  
+  
+    /*  
+      الرياضة  
+    */  
+  
+    document.getElementById("sport").value =  
+        extra.sport ||  
+        profile.sport ||  
+        "";  
+  
+  
+    /*  
+      الهوايات  
+    */  
+  
+    document.getElementById("hobbies").value =  
+        extra.hobbies ||  
+        profile.hobbies ||  
+        "";  
+  
+  
+    /*  
+      النبذة  
+    */  
+  
+    document.getElementById("bio").value =  
+        extra.bio ||  
+        profile.bio ||  
+        "";  
+}  
+  
+  
+/* =========================  
+   جمع المعلومات  
+========================= */  
+  
+function collectExtraInfo(){  
+  
+    return {  
+  
+        height:  
+            document.getElementById("height").value.trim(),  
+  
+        weight:  
+            document.getElementById("weight").value.trim(),  
+  
+        favoriteFoods:  
+            getFoodValues(),  
+  
+        games:  
+            document.getElementById("games").value,  
+  
+        movies:  
+            document.getElementById("movies").value,  
+  
+        cinema:  
+            document.getElementById("cinema").value,  
+  
+        favoriteColor:  
+            document.getElementById("favoriteColor").value,  
+  
+        music:  
+            document.getElementById("music").value,  
+  
+        sport:  
+            document.getElementById("sport").value,  
+  
+        hobbies:  
+            document.getElementById("hobbies").value.trim(),  
+  
+        bio:  
+            document.getElementById("bio").value.trim(),  
+  
+        updatedAt:  
+            new Date().toISOString()  
+    };  
+}  
+  
+  
+/* =========================  
+   رسالة  
+========================= */  
+  
+function showMessage(text,type){  
+  
+    const message =  
+        document.getElementById("message");  
+  
+  
+    message.textContent =  
+        text;  
+  
+  
+    message.className =  
+        "message " +  
+        (  
+            type === "good"  
+                ? "good"  
+                : "bad"  
+        );  
+}  
+  
+  
+/* =========================  
+   حفظ والمتابعة  
+========================= */  
+  
+function saveAndContinue(){  
+  
+    const profile =  
+        getProfile();  
+  
+  
+    if(!profile){  
+  
+        window.location.href =  
+            "index.html";  
+  
+        return;  
+    }  
+  
+  
+    /*  
+      نجمع المعلومات  
+      ونضعها داخل الحساب نفسه.  
+    */  
+  
+    const extraInfo =  
+        collectExtraInfo();  
+  
+  
+    profile.extraInfo =  
+        extraInfo;  
+  
+  
+    /*  
+      نسخ بعض المعلومات أيضاً  
+      حتى تستطيع profile.html  
+      قراءتها بسهولة.  
+    */  
+  
+    profile.height =  
+        extraInfo.height;  
+  
+    profile.weight =  
+        extraInfo.weight;  
+  
+    profile.favoriteFoods =  
+        extraInfo.favoriteFoods;  
+  
+    profile.games =  
+        extraInfo.games;  
+  
+    profile.movies =  
+        extraInfo.movies;  
+  
+    profile.cinema =  
+        extraInfo.cinema;  
+  
+    profile.favoriteColor =  
+        extraInfo.favoriteColor;  
+  
+    profile.music =  
+        extraInfo.music;  
+  
+    profile.sport =  
+        extraInfo.sport;  
+  
+    profile.hobbies =  
+        extraInfo.hobbies;  
+  
+    profile.bio =  
+        extraInfo.bio;  
+  
+  
+    try{  
+  
+        saveProfile(profile);  
+  
+        showMessage(  
+            "✓ تم حفظ معلوماتك بنجاح",  
+            "good"  
+        );  
+  
+  
+        /*  
+          ننتقل إلى الصفحة الرئيسية  
+        */  
+  
+        setTimeout(function(){  
+  
+            window.location.href =  
+                "main.html";  
+  
+        },600);  
+  
+  
+    }catch(error){  
+  
+        console.error(error);  
+  
+        showMessage(  
+            "حدث خطأ أثناء حفظ المعلومات.",  
+            "bad"  
+        );  
+    }  
+}  
+  
+  
+/* =========================  
+   تخطي  
+========================= */  
+  
+function skipHomeInfo(){  
+  
+    /*  
+      لا نحذف أي معلومات سابقة.  
+  
+      إذا كان المستخدم قد عبأ معلومات  
+      في زيارة سابقة، تبقى محفوظة.  
+    */  
+  
+    window.location.href =  
+        "main.html";  
+}  
+  
+  
+/* =========================  
+   تشغيل الصفحة  
+========================= */  
+  
+document.addEventListener(  
+    "DOMContentLoaded",  
+    function(){  
+  
+        const profile =  
+            loadUser();  
+  
+  
+        if(profile){  
+  
+            loadExistingExtraInfo(  
+                profile  
+            );  
+  
+        }  
+  
+    }  
+);  
+  
+</script>  </body>  
+</html> 

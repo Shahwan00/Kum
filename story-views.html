@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تفاعلات الحالة - DTMD</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: white;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at top right, #123c30, transparent 45%),
+    radial-gradient(circle at bottom left, #30152f, transparent 45%),
+    #080d12;
+  overflow-x: hidden;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  background: #080d12eF;
+  border-bottom: 1px solid #ffffff18;
+  backdrop-filter: blur(15px);
+}
+
+.back {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    #ff1749,
+    #693cff,
+    #087cff,
+    #ff1749
+  );
+  background-size: 300% 300%;
+  font-size: 30px;
+  cursor: pointer;
+  animation: backGlow 4s ease infinite;
+  box-shadow: 0 0 15px #ff174955;
+}
+
+@keyframes backGlow {
+  0% {
+    background-position: 0% 50%;
+    box-shadow: 0 0 12px #ff174955;
+  }
+  50% {
+    background-position: 100% 50%;
+    box-shadow: 0 0 22px #087cff99;
+  }
+  100% {
+    background-position: 0% 50%;
+    box-shadow: 0 0 12px #ff174955;
+  }
+}
+
+.header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.header-info h1 {
+  margin: 0 0 7px;
+  font-size: 17px;
+}
+
+.header-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  color: #d7e5e0;
+  font-size: 11px;
+}
+
+.header-stats b {
+  color: #79ffb0;
+}
+
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 18px 14px 40px;
+}
+
+.section-title {
+  margin: 4px 0 16px;
+  color: #9afcc3;
+  font-size: 14px;
+}
+
+#peopleList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 12px;
+  border: 1px solid #ffffff16;
+  border-radius: 17px;
+  background: linear-gradient(
+    120deg,
+    #ffffff0d,
+    #ffffff04
+  );
+  box-shadow: 0 5px 20px #00000022;
+  animation: appear .35s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid #65f6a5;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #087f5b, #4c288d);
+  font-size: 20px;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.person-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.person-status {
+  margin-top: 5px;
+  color: #9eafa8;
+  font-size: 11px;
+  font-weight: normal;
+}
+
+.person-heart {
+  min-width: 28px;
+  text-align: center;
+  font-size: 23px;
+  filter: drop-shadow(0 0 7px #ff326c66);
+}
+
+.empty {
+  padding: 32px 15px;
+  color: #aab8b3;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.9;
+  border: 1px dashed #ffffff25;
+  border-radius: 18px;
+}
+
+.flying-heart {
+  position: fixed;
+  bottom: -40px;
+  z-index: 99;
+  pointer-events: none;
+  animation: flyUp 2.5s ease-out forwards;
+  filter: drop-shadow(0 0 8px #ff4eae);
+}
+
+@keyframes flyUp {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(.5) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-105vh) scale(1.5) rotate(35deg);
+  }
+}
+
+.footer {
+  padding: 25px 10px;
+  color: #6f837b;
+  text-align: center;
+  font-size: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <button class="back" id="backBtn" aria-label="رجوع">‹</button>
+
+  <div class="header-info">
+    <h1>✨ تفاعلات الحالة</h1>
+
+    <div class="header-stats">
+      <span>👁 <b id="headerViewsCount">0</b> مشاهدة</span>
+      <span>❤️ <b id="headerLikesCount">0</b> إعجاب</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="section-title">الأشخاص الذين شاهدوا الحالة أو تفاعلوا معها</div>
+
+  <div id="peopleList">
+    <div class="empty">⏳ جارٍ تحميل التفاعلات...</div>
+  </div>
+
+  <div class="footer">DTMD • تفاعلات الحالة</div>
+</main>
+
+<script>
+"use strict";
+
+const peopleList = document.getElementById("peopleList");
+const viewsCount = document.getElementById("headerViewsCount");
+const likesCount = document.getElementById("headerLikesCount");
+
+const params = new URLSearchParams(window.location.search);
+const storyId = params.get("storyId");
+
+/* زر الرجوع */
+document.getElementById("backBtn").addEventListener("click", function () {
+  if (history.length > 1) {
+    history.back();
+  } else {
+    window.location.href = "main.html";
+  }
+});
+
+/* القلوب الملونة المتحركة */
+function flyHearts(amount = 12) {
+  const colors = ["❤️", "💚", "💙", "💛", "💜", "🩷"];
+
+  for (let i = 0; i < amount; i++) {
+    const heart = document.createElement("span");
+    heart.className = "flying-heart";
+    heart.textContent = colors[Math.floor(Math.random() * colors.length)];
+    heart.style.left = Math.random() * 95 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 23) + "px";
+    heart.style.animationDuration = (1.8 + Math.random() * 1.8) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }
+}
+
+/* عرض الأشخاص وتحديث الأعداد */
+function renderPeople(people) {
+  const safePeople = Array.isArray(people) ? people : [];
+
+  peopleList.replaceChildren();
+
+  viewsCount.textContent = safePeople.length;
+  likesCount.textContent = safePeople.filter(
+    person => person && person.liked === true
+  ).length;
+
+  if (safePeople.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent =
+      "لا توجد مشاهدات لعرضها الآن. ستظهر البيانات هنا عندما يتم ربط الصفحة بقاعدة البيانات.";
+    peopleList.appendChild(empty);
+    return;
+  }
+
+  safePeople.forEach(person => {
+    const card = document.createElement("div");
+    card.className = "person";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+
+    if (person.avatar_url) {
+      const img = document.createElement("img");
+      img.src = person.avatar_url;
+      img.alt = "";
+      img.onerror = () => {
+        avatar.replaceChildren();
+        avatar.textContent = "👤";
+      };
+      avatar.appendChild(img);
+    } else {
+      avatar.textContent = "👤";
+    }
+
+    const details = document.createElement("div");
+    details.className = "person-name";
+
+    const name = document.createElement("div");
+    name.textContent = person.username || "مستخدم";
+
+    const status = document.createElement("div");
+    status.className = "person-status";
+    status.textContent = person.liked === true
+      ? "شاهد الحالة وأعجب بها"
+      : "شاهد الحالة";
+
+    details.append(name, status);
+
+    const heart = document.createElement("div");
+    heart.className = "person-heart";
+    heart.textContent = person.liked === true ? "❤️" : "";
+
+    card.append(avatar, details, heart);
+    peopleList.appendChild(card);
+  });
+}
+
+/* يمكن استدعاؤها بعد حفظ إعجاب بنجاح */
+function onStoryLikeSaved() {
+  flyHearts(18);
+}
+
+/* واجهة الربط مع قاعدة البيانات لاحقًا */
+window.DTMDStoryViews = {
+  renderPeople,
+  onStoryLikeSaved,
+  getStoryId: () => storyId
+};
+
+/* هذه الصفحة تحتاج ربط قاعدة البيانات لجلب المشاهدات الحقيقية */
+if (!storyId) {
+  peopleList.replaceChildren();
+
+  const empty = document.createElement("div");
+  empty.className = "empty";
+  empty.textContent = "لم يتم تحديد الحالة. ارجع وافتح قائمة مشاهدات الحالة من جديد.";
+  peopleList.appendChild(empty);
+} else {
+  renderPeople([]);
+}
+</script>
+
+</body>
+</html>

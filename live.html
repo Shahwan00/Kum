@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070b">
+<title>DTMD LIVE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --green: #00ff91;
+    --blue: #00baff;
+    --red: #ff2858;
+    --bg: #05070b;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    color: white;
+    cursor: pointer;
+}
+
+.live-screen {
+    width: 100%;
+    max-width: 520px;
+    height: 100dvh;
+    min-height: 500px;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 10% 40%,
+            rgba(0,255,100,.16), transparent 45%),
+        radial-gradient(ellipse at 90% 45%,
+            rgba(255,0,55,.16), transparent 45%),
+        radial-gradient(ellipse at 50% 60%,
+            rgba(0,150,255,.15), transparent 50%),
+        #05070b;
+}
+
+/* دخان ملون متحرك */
+
+.smoke {
+    position: absolute;
+    width: 75%;
+    height: 48%;
+    border-radius: 50%;
+    filter: blur(65px);
+    opacity: .23;
+    pointer-events: none;
+    animation: smokeMove 10s ease-in-out infinite alternate;
+}
+
+.smoke-green {
+    background: var(--green);
+    left: -40%;
+    top: 20%;
+}
+
+.smoke-blue {
+    background: var(--blue);
+    right: -40%;
+    top: 40%;
+    animation-delay: -3s;
+}
+
+.smoke-red {
+    background: var(--red);
+    left: 20%;
+    bottom: -30%;
+    animation-delay: -6s;
+}
+
+@keyframes smokeMove {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    50% {
+        transform: translate(35px, -25px) scale(1.3) rotate(15deg);
+    }
+    100% {
+        transform: translate(-25px, 25px) scale(.9) rotate(-15deg);
+    }
+}
+
+/* المحتوى فوق الخلفية */
+
+.ui {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* الشريط العلوي */
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 15px 12px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--blue);
+    box-shadow: 0 0 12px #00baff44;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.brand-name {
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.live-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #ddd;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--red);
+    border-radius: 50%;
+    box-shadow: 0 0 9px var(--red);
+}
+
+.counters {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.counter {
+    border: 1px solid #ffffff25;
+    background: #080b10bb;
+    border-radius: 20px;
+    padding: 8px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.viewers {
+    color: var(--blue);
+}
+
+.likes {
+    color: #ff5074;
+}
+
+.likes.million {
+    background: linear-gradient(
+        90deg,
+        var(--green),
+        var(--blue),
+        var(--red),
+        var(--green)
+    );
+    background-size: 300% 100%;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: rainbow 2s linear infinite;
+}
+
+@keyframes rainbow {
+    to { background-position: 300% 0; }
+}
+
+.exit-top {
+    border: 0;
+    background: transparent;
+    font-size: 27px;
+    padding: 0 3px;
+}
+
+/* مساحة البث */
+
+.broadcast {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    touch-action: manipulation;
+}
+
+.broadcast-hint {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff45;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    pointer-events: none;
+}
+
+/* القلوب */
+
+.heart {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    animation: flyHeart 1.8s ease-out forwards;
+    filter: drop-shadow(0 0 8px #ff285866);
+}
+
+@keyframes flyHeart {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(.5) rotate(0);
+    }
+    15% { opacity: 1; }
+    100% {
+        opacity: 0;
+        transform: translateY(-220px) scale(1.35) rotate(20deg);
+    }
+}
+
+/* التعليقات */
+
+.chat-area {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    left: 12px;
+    max-height: 35%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 9px;
+    overflow-y: auto;
+    pointer-events: auto;
+    mask-image: linear-gradient(transparent, black 15%);
+}
+
+.chat-message {
+    max-width: 90%;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 5px 8px;
+    border-radius: 12px;
+    background: #030609a8;
+    border: 1px solid #ffffff0d;
+    overflow-wrap: anywhere;
+}
+
+.chat-message img,
+.avatar {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #00dfff88;
+}
+
+.chat-name {
+    color: var(--green);
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+/* أسفل الصفحة */
+
+.bottom-area {
+    position: relative;
+    padding: 8px 12px 12px;
+    background: linear-gradient(transparent, #030609aa);
+}
+
+.comment-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.comment-input {
+    flex: 1;
+    min-width: 0;
+    height: 43px;
+    border-radius: 24px;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(#070b11, #070b11) padding-box,
+        linear-gradient(90deg, var(--green), var(--blue), var(--red)) border-box;
+    color: white;
+    padding: 0 15px;
+    outline: none;
+    font-size: 13px;
+}
+
+.comment-input::placeholder {
+    color: #a9afb9;
+}
+
+.small-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #ffffff25;
+    background: #080b10;
+    font-size: 18px;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+}
+
+.control {
+    min-width: 0;
+    padding: 10px 2px 8px;
+    border-radius: 17px;
+    background: #05080dd9;
+    border: 1px solid #ffffff22;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    transition: .2s;
+}
+
+.control .icon {
+    font-size: 21px;
+}
+
+.control .label {
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.control:active,
+.control.active {
+    border-color: var(--green);
+    box-shadow: 0 0 15px #00ff9133;
+}
+
+.control.exit {
+    border-color: #ff285855;
+    color: #ff5478;
+}
+
+/* النوافذ المنبثقة */
+
+.modal {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #000b;
+    backdrop-filter: blur(8px);
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 350px;
+    max-height: 80%;
+    overflow-y: auto;
+    border-radius: 22px;
+    padding: 22px;
+    background: #0a1018;
+    border: 1px solid #00dfff66;
+    box-shadow: 0 0 35px #00baff18;
+}
+
+.modal-title {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.modal-text {
+    color: #c4ccd5;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.modal-action {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #00ff9166;
+    border-radius: 13px;
+    background: #0c241d;
+    margin-top: 8px;
+}
+
+.modal-action.secondary {
+    border-color: #ffffff25;
+    background: #151a22;
+}
+
+.toast {
+    position: absolute;
+    z-index: 30;
+    bottom: 155px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 15px;
+    background: #101821;
+    border: 1px solid #00ff9155;
+    border-radius: 13px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+    white-space: nowrap;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+@media (max-height: 650px) {
+    .top-bar { padding: 9px; }
+    .bottom-area { padding: 5px 9px 8px; }
+    .control { padding: 7px 2px; }
+    .chat-area { max-height: 30%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="live-screen">
+
+    <div class="smoke smoke-green"></div>
+    <div class="smoke smoke-blue"></div>
+    <div class="smoke smoke-red"></div>
+
+    <div class="ui">
+
+        <header class="top-bar">
+
+            <div class="brand">
+                <div class="brand-logo">DTMD</div>
+
+                <div>
+                    <div class="brand-name">DTMD LIVE</div>
+                    <div class="live-status">
+                        <span class="live-dot"></span>
+                        بث مباشر
+                    </div>
+                </div>
+            </div>
+
+            <div class="counters">
+                <div class="counter viewers">
+                    👁 <span id="viewerCount">0</span>
+                </div>
+
+                <div class="counter likes">
+                    ❤️ <span id="likeCount">0</span>
+                </div>
+            </div>
+
+            <button class="exit-top" id="exitTop" aria-label="إغلاق">×</button>
+
+        </header>
+
+        <main class="broadcast" id="broadcast">
+
+            <video id="cameraVideo" class="video" autoplay muted playsinline></video>
+
+            <div class="broadcast-hint" id="broadcastHint">
+                مساحة البث المباشر
+            </div>
+
+            <div class="chat-area" id="chatArea" aria-live="polite"></div>
+
+        </main>
+
+        <footer class="bottom-area">
+
+            <form class="comment-row" id="commentForm">
+                <input
+                    class="comment-input"
+                    id="commentInput"
+                    placeholder="اكتب تعليقًا..."
+                    maxlength="300"
+                    autocomplete="off">
+
+                <button class="small-btn" type="submit" aria-label="إرسال التعليق">➤</button>
+            </form>
+
+            <nav class="controls">
+
+                <button class="control" id="cameraBtn">
+                    <span class="icon">▣</span>
+                    <span class="label">الكاميرا</span>
+                </button>
+
+                <button class="control" id="micBtn">
+                    <span class="icon">♩</span>
+                    <span class="label">الميكروفون</span>
+                </button>
+
+                <button class="control" id="shareBtn">
+                    <span class="icon">↗</span>
+                    <span class="label">مشاركة</span>
+                </button>
+
+                <button class="control" id="settingsBtn">
+                    <span class="icon">⚙</span>
+                    <span class="label">الإعدادات</span>
+                </button>
+
+                <button class="control exit" id="exitBtn">
+                    <span class="icon">⇥</span>
+                    <span class="label">خروج</span>
+                </button>
+
+            </nav>
+        </footer>
+
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- نافذة الإعدادات -->
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-box">
+            <h2 class="modal-title">إعدادات البث</h2>
+            <p class="modal-text">
+                يمكنك تشغيل الكاميرا والميكروفون أو إيقافهما من أزرار التحكم.
+            </p>
+
+            <button class="modal-action" id="settingsCamera">تشغيل / إيقاف الكاميرا</button>
+            <button class="modal-action" id="settingsMic">تشغيل / إيقاف الميكروفون</button>
+            <button class="modal-action secondary closeModal">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- نافذة الخروج -->
+
+    <div class="modal" id="exitModal">
+        <div class="modal-box">
+            <h2 class="modal-title">الخروج من البث</h2>
+            <p class="modal-text">هل تريد الخروج من صفحة البث المباشر؟</p>
+            <button class="modal-action" id="confirmExit">نعم، خروج</button>
+            <button class="modal-action secondary closeModal">البقاء في البث</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const broadcast = $("broadcast");
+const cameraVideo = $("cameraVideo");
+const broadcastHint = $("broadcastHint");
+const chatArea = $("chatArea");
+const likeCountElement = $("likeCount");
+const viewerCountElement = $("viewerCount");
+const toast = $("toast");
+
+let likes = 0;
+let cameraStream = null;
+let cameraEnabled = false;
+let micEnabled = false;
+let toastTimer;
+
+/*
+  محاولة قراءة بيانات الملف الشخصي من التخزين المحلي.
+  إذا لم توجد بيانات، لا نضع اسمًا أو صورة شخص ثابتة.
+*/
+function getProfile() {
+    const possibleKeys = ["dtmdProfile", "profile", "userProfile", "currentUser"];
+
+    for (const key of possibleKeys) {
+        try {
+            const value = JSON.parse(localStorage.getItem(key));
+
+            if (value && typeof value === "object") {
+                return value;
+            }
+        } catch (_) {}
+    }
+
+    return {};
+}
+
+function getUserName() {
+    const profile = getProfile();
+
+    return profile.username ||
+           profile.userName ||
+           profile.name ||
+           profile.displayName ||
+           "مستخدم";
+}
+
+function getUserPhoto() {
+    const profile = getProfile();
+
+    return profile.avatar ||
+           profile.photo ||
+           profile.profileImage ||
+           profile.image ||
+           "";
+}
+
+function formatNumber(number) {
+    return number.toLocaleString("en-US");
+}
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 1800);
+}
+
+/* الضغط على مساحة البث يضيف لايكًا وقلبًا */
+
+broadcast.addEventListener("pointerdown", event => {
+    if (event.target.closest(".chat-area")) return;
+    if (event.target === cameraVideo) return;
+
+    likes++;
+
+    likeCountElement.textContent = formatNumber(likes);
+
+    if (likes >= 1000000) {
+        likeCountElement.classList.add("million");
+    }
+
+    const heart = document.createElement("span");
+    heart.className = "heart";
+
+    const heartTypes = ["❤️", "💚", "💙", "💗", "💕"];
+    heart.textContent = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+
+    heart.style.fontSize = (18 + Math.random() * 12) + "px";
+
+    const rect = broadcast.getBoundingClientRect();
+
+    heart.style.left = Math.max(
+        5,
+        Math.min(rect.width - 35, event.clientX - rect.left)
+    ) + "px";
+
+    heart.style.top = Math.max(
+        10,
+        Math.min(rect.height - 40, event.clientY - rect.top)
+    ) + "px";
+
+    broadcast.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1900);
+});
+
+/* التعليقات */
+
+$("commentForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const input = $("commentInput");
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    const message = document.createElement("div");
+    message.className = "chat-message";
+
+    const photo = getUserPhoto();
+
+    if (photo) {
+        const img = document.createElement("img");
+        img.src = photo;
+        img.alt = "";
+        img.onerror = () => img.remove();
+        message.appendChild(img);
+    } else {
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        avatar.textContent = "●";
+        avatar.style.display = "grid";
+        avatar.style.placeItems = "center";
+        message.appendChild(avatar);
+    }
+
+    const content = document.createElement("div");
+
+    const name = document.createElement("div");
+    name.className = "chat-name";
+    name.textContent = getUserName();
+
+    const body = document.createElement("div");
+    body.textContent = text;
+
+    content.appendChild(name);
+    content.appendChild(body);
+    message.appendChild(content);
+
+    chatArea.appendChild(message);
+
+    // إبقاء آخر 40 تعليقًا فقط في هذه النسخة المحلية
+    while (chatArea.children.length > 40) {
+        chatArea.firstElementChild.remove();
+    }
+
+    chatArea.scrollTop = chatArea.scrollHeight;
+    input.value = "";
+});
+
+/* الكاميرا */
+
+async function toggleCamera() {
+    if (cameraEnabled) {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
+        }
+
+        cameraStream = null;
+        cameraEnabled = false;
+        cameraVideo.srcObject = null;
+        cameraVideo.style.display = "none";
+        broadcastHint.style.display = "block";
+        $("cameraBtn").classList.remove("active");
+
+        showToast("تم إيقاف الكاميرا");
+        return;
+    }
+
+    try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+        });
+
+        cameraVideo.srcObject = cameraStream;
+        cameraVideo.style.display = "block";
+        broadcastHint.style.display = "none";
+
+        cameraEnabled = true;
+        $("cameraBtn").classList.add("active");
+
+        showToast("الكاميرا تعمل على جهازك");
+    } catch (error) {
+        showToast("تعذر تشغيل الكاميرا. تحقق من الأذونات.");
+    }
+}
+
+/* الميكروفون */
+
+async function toggleMic() {
+    try {
+        if (cameraStream) {
+            const tracks = cameraStream.getAudioTracks();
+
+            if (tracks.length) {
+                micEnabled = !micEnabled;
+                tracks.forEach(track => track.enabled = micEnabled);
+                $("micBtn").classList.toggle("active", micEnabled);
+                showToast(micEnabled ? "الميكروفون يعمل" : "الميكروفون متوقف");
+                return;
+            }
+        }
+
+        if (micEnabled) {
+            micEnabled = false;
+            $("micBtn").classList.remove("active");
+            showToast("تم إيقاف الميكروفون");
+            return;
+        }
+
+        const audioStream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        audioStream.getTracks().forEach(track => track.stop());
+
+        micEnabled = true;
+        $("micBtn").classList.add("active");
+        showToast("تم السماح باستخدام الميكروفون");
+    } catch (error) {
+        showToast("تعذر الوصول إلى الميكروفون");
+    }
+}
+
+$("cameraBtn").addEventListener("click", toggleCamera);
+$("micBtn").addEventListener("click", toggleMic);
+
+$("settingsCamera").addEventListener("click", toggleCamera);
+$("settingsMic").addEventListener("click", toggleMic);
+
+/* المشاركة */
+
+$("shareBtn").addEventListener("click", async () => {
+    try {
+        if (navigator.share) {
+            await navigator.share({
+                title: "DTMD LIVE",
+                text: "شاهد البث المباشر",
+                url: location.href
+            });
+        } else {
+            await navigator.clipboard.writeText(location.href);
+            showToast("تم نسخ رابط الصفحة");
+        }
+    } catch (_) {
+        showToast("لم تتم المشاركة");
+    }
+});
+
+/* النوافذ */
+
+$("settingsBtn").addEventListener("click", () => {
+    $("settingsModal").classList.add("open");
+});
+
+function openExitModal() {
+    $("exitModal").classList.add("open");
+}
+
+$("exitBtn").addEventListener("click", openExitModal);
+$("exitTop").addEventListener("click", openExitModal);
+
+document.querySelectorAll(".closeModal").forEach(button => {
+    button.addEventListener("click", () => {
+        button.closest(".modal").classList.remove("open");
+    });
+});
+
+document.querySelectorAll(".modal").forEach(modal => {
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            modal.classList.remove("open");
+        }
+    });
+});
+
+$("confirmExit").addEventListener("click", () => {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+    }
+
+    location.href = "index.html";
+});
+
+/*
+  عدّاد المشاهدين يبقى صفرًا حتى يتم ربطه
+  بخادم يعرض عدد المشاهدين الحقيقي.
+*/
+viewerCountElement.textContent = "0";
+</script>
+
+</body>
+</html>

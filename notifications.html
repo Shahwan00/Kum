@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>الإشعارات - DTMD</title>
+<link rel="stylesheet" href="screen-control.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      color: #202124;
+    }
+
+    header {
+      background: white;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .back {
+      border: none;
+      background: #f0f2f5;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    header h1 {
+      font-size: 22px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 22px auto;
+      padding: 0 14px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      margin: 22px 0 12px;
+    }
+
+    .notice {
+      background: white;
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px #00000008;
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .content p {
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .date {
+      color: #777;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: none;
+      padding: 10px 15px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .accept {
+      background: #1877f2;
+      color: white;
+    }
+
+    .reject {
+      background: #e9eaed;
+      color: #222;
+    }
+
+    .block-btn {
+      background: #fff0f0;
+      color: #c62828;
+    }
+
+    .empty, .status {
+      text-align: center;
+      padding: 25px 12px;
+      color: #666;
+      background: white;
+      border-radius: 14px;
+      line-height: 1.8;
+    }
+
+    .profile-link {
+      color: inherit;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .profile-link:hover {
+      color: #1877f2;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .notice {
+        align-items: flex-start;
+      }
+
+      .actions .btn {
+        padding: 9px 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <button class="back" id="backBtn" aria-label="رجوع">→</button>
+    <h1>الإشعارات</h1>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">طلبات الصداقة</h2>
+    <div id="requests" class="status">
+      جارٍ تجهيز الاتصال بقاعدة البيانات...
+    </div>
+
+    <h2 class="section-title">آخر الإشعارات</h2>
+    <div id="notifications" class="status">
+      ستظهر إشعارات حسابك هنا.
+    </div>
+  </main>
+
+  <script>
+    /*
+      سنضع إعدادات مشروع Supabase هنا في الخطوة القادمة.
+      لا تضع مفتاح service_role في هذا الملف.
+    */
+    const SUPABASE_URL = "";
+    const SUPABASE_ANON_KEY = "";
+
+    const requestsBox = document.getElementById("requests");
+    const notificationsBox = document.getElementById("notifications");
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      window.location.href = "main.html";
+    });
+
+    function showMessage(element, message) {
+      element.replaceChildren();
+      const p = document.createElement("p");
+      p.textContent = message;
+      element.appendChild(p);
+      element.className = "status";
+    }
+
+    function makeButton(label, className, callback) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn " + className;
+      button.textContent = label;
+      button.addEventListener("click", callback);
+      return button;
+    }
+
+    function makeProfileLink(userId, name) {
+      const link = document.createElement("a");
+      link.className = "profile-link";
+      link.textContent = name || "المستخدم";
+      link.href = "profile.html?id=" + encodeURIComponent(userId);
+      return link;
+    }
+
+    function makeAvatar(url) {
+      const img = document.createElement("img");
+      img.className = "avatar";
+      img.alt = "صورة المستخدم";
+      img.src = url || "default-avatar.png";
+      img.onerror = () => {
+        img.onerror = null;
+        img.removeAttribute("src");
+      };
+      return img;
+    }
+
+    function makeNotice(userId, name, avatarUrl, message, date) {
+      const card = document.createElement("article");
+      card.className = "notice";
+
+      card.appendChild(makeAvatar(avatarUrl));
+
+      const content = document.createElement("div");
+      content.className = "content";
+
+      const text = document.createElement("p");
+      text.appendChild(makeProfileLink(userId, name));
+      text.appendChild(document.createTextNode(" " + message));
+
+      content.appendChild(text);
+
+      if (date) {
+        const dateText = document.createElement("div");
+        dateText.className = "date";
+        dateText.textContent = new Date(date).toLocaleString("ar");
+        content.appendChild(dateText);
+      }
+
+      card.appendChild(content);
+      return { card, content };
+    }
+
+    async function startNotifications() {
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+        showMessage(
+          requestsBox,
+          "الصفحة جاهزة. الخطوة التالية: إضافة إعدادات Supabase وتجهيز جداول المستخدمين وطلبات الصداقة."
+        );
+
+        showMessage(
+          notificationsBox,
+          "لا توجد بيانات محمّلة بعد. لن نعرض أسماء وهمية."
+        );
+        return;
+      }
+
+      if (!window.supabase) {
+        showMessage(requestsBox, "تعذر تحميل مكتبة Supabase.");
+        return;
+      }
+
+      const db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+      );
+
+      const { data: authData, error: authError } =
+        await db.auth.getUser();
+
+      if (authError || !authData.user) {
+        showMessage(requestsBox, "سجّل الدخول إلى DTMD لعرض إشعاراتك.");
+        showMessage(notificationsBox, "يرجى تسجيل الدخول أولًا.");
+        return;
+      }
+
+      /*
+        لن نستعلم عن الجداول قبل معرفة أسمائها وأعمدتها.
+        سنربطها هنا بعد تجهيز قاعدة بياناتك.
+      */
+      showMessage(
+        requestsBox,
+        "تم التحقق من تسجيل الدخول. نحتاج الآن إلى تجهيز جداول الإشعارات وطلبات الصداقة."
+      );
+
+      showMessage(
+        notificationsBox,
+        "تم الاتصال بالحساب. ستظهر الإشعارات بعد ربط الجداول."
+      );
+    }
+
+    startNotifications().catch(error => {
+      console.error(error);
+      showMessage(requestsBox, "حدث خطأ أثناء الاتصال. تحقق من إعدادات Supabase.");
+    });
+  </script>
+</body>
+</html>

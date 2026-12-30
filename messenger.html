@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>ماسنجر DTMD</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    button {
+      border: none;
+      outline: none;
+      background: transparent;
+      box-shadow: none;
+      cursor: pointer;
+    }
+.dtmd-settings-btn {
+  font-size: 30px;
+  color: #17251c;
+  padding: 8px;
+}
+.dtmd-messenger-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #ffffff;
+}
+
+.dtmd-messenger-header h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  color: #17251c;
+}
+.dtmd-search-box {
+  position: relative;
+  width: 50%;
+  min-width: 220px;
+  margin: 12px auto 0;
+  padding: 3px;
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.dtmd-search-box::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 500%;
+  top: 50%;
+  left: 50%;
+  background: conic-gradient(
+    #ff8b99,
+    #2687ff,
+    #20c968,
+    #ff8b99
+  );
+  transform: translate(-50%, -50%);
+  animation: dtmdSearchSpin 4s linear infinite;
+  z-index: -1;
+}
+
+.dtmd-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 46px;
+  padding: 0 15px;
+  background: #ffffff;
+  border-radius: 25px;
+}
+
+.dtmd-search-icon {
+  font-size: 25px;
+  color: #17251c;
+  flex-shrink: 0;
+}
+
+#dtmdChatSearch {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  color: #17251c;
+}
+
+@keyframes dtmdSearchSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #ffffff;
+      color: #17251c;
+      font-family: Arial, sans-serif;
+      direction: rtl;
+    }
+    .dtmd-avatar-ring {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.dtmd-avatar-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    #16c65b,
+    #1687ff,
+    #ef334a,
+    #16c65b
+  );
+  animation: dtmdRingSpin 3s linear infinite;
+  display: none;
+}
+
+.dtmd-avatar-ring.dtmd-ring-active::before {
+  display: block;
+}
+
+.dtmd-avatar-ring img {
+  position: relative;
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+  background: #e8eee9;
+}
+
+@keyframes dtmdRingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dtmd-conversations {
+  width: 100%;
+  max-width: 700px;
+  margin: 24px auto 0;
+  padding: 0 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dtmd-conversation-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 4px;
+  background: transparent;
+  border: none;
+  border-radius: 14px;
+  text-align: right;
+  cursor: pointer;
+}
+.dtmd-conversation-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dtmd-conversation-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #17251c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dtmd-conversation-preview {
+  font-size: 13px;
+  color: #78847c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dtmd-conversation-time {
+  font-size: 11px;
+  color: #87958b;
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding-top: 3px;
+}
+.dtmd-online-dot {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 13px;
+  height: 13px;
+  background: #16c65b;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  z-index: 2;
+}
+.dtmd-unread-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: #16c65b;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: bold;
+}
+  </style>
+
+</head>
+
+<body>
+
+<header class="dtmd-messenger-header">
+  <h1>الرسائل</h1>
+
+  <button type="button"
+          id="dtmdMessengerSettings"
+          class="dtmd-settings-btn"
+          aria-label="إعدادات الماسنجر">
+    ⚙
+  </button>
+</header>
+
+  <div class="dtmd-search-box">
+  <div class="dtmd-search-inner">
+    <span class="dtmd-search-icon" aria-hidden="true">🔍</span>
+    <input
+      type="search"
+      id="dtmdChatSearch"
+      placeholder=""
+      aria-label="البحث في المحادثات">
+    </div>
+</div>
+
+<section class="dtmd-conversations"
+         id="dtmdConversations"
+         aria-label="قائمة المحادثات"
+         aria-live="polite">
+</section>
+<script>
+  const dtmdConversations = document.getElementById("dtmdConversations");
+const dtmdChatSearch = document.getElementById("dtmdChatSearch");
+const dtmdMessengerSettings = document.getElementById("dtmdMessengerSettings");
+dtmdMessengerSettings.addEventListener("click", () => {
+  window.location.href = "messenger-settings.html";
+});
+let dtmdAllConversations = [];
+dtmdChatSearch.addEventListener("input", () => {
+  dtmdShowConversations(dtmdAllConversations);
+});
+  function dtmdShowConversations(conversations) {
+  dtmdConversations.replaceChildren();
+
+  if (!Array.isArray(conversations)) {
+    return;
+  }
+
+  dtmdAllConversations = [...conversations];
+
+try {
+  localStorage.setItem(
+    "dtmdShareContacts",
+    JSON.stringify(conversations)
+  );
+} catch (error) {
+  console.error("خطأ في حفظ قائمة المحادثات:", error);
+}
+
+const searchText = dtmdChatSearch.value.trim().toLocaleLowerCase("ar");
+
+const filteredConversations = conversations.filter((conversation) => {
+  const name = String(conversation.name || "").toLocaleLowerCase("ar");
+  return name.includes(searchText);
+});
+
+const sortedConversations = [...filteredConversations].sort((a, b) => {
+  const timeA = new Date(a.lastMessageAt).getTime() || 0;
+  const timeB = new Date(b.lastMessageAt).getTime() || 0;
+
+  return timeB - timeA;
+});
+
+sortedConversations.forEach((conversation) => {
+const row = document.createElement("div");
+row.className = "dtmd-conversation-item";
+
+if (conversation.id) {
+  row.setAttribute("role", "link");
+  row.tabIndex = 0;
+  row.addEventListener("click", () => {
+    window.location.href =
+      "chat.html?id=" + encodeURIComponent(conversation.id);
+  });
+  row.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    row.click();
+  }
+});
+}
+
+  const avatar = document.createElement("div");
+avatar.className = "dtmd-avatar-ring";
+
+if (conversation.ringEligible === true) {
+  avatar.classList.add("dtmd-ring-active");
+}
+
+const img = document.createElement("img");
+img.alt = "صورة المستخدم";
+
+if (conversation.avatarUrl) {
+  img.src = conversation.avatarUrl;
+} else {
+  img.style.display = "none";
+}
+
+avatar.appendChild(img);
+if (
+  conversation.isOnline === true &&
+  conversation.showOnlineStatus === true
+) {
+  const onlineDot = document.createElement("span");
+  onlineDot.className = "dtmd-online-dot";
+  onlineDot.setAttribute("aria-label", "متصل الآن");
+
+  avatar.appendChild(onlineDot);
+}
+
+row.appendChild(avatar);
+
+const info = document.createElement("div");
+info.className = "dtmd-conversation-info";
+
+const name = document.createElement("div");
+name.className = "dtmd-conversation-name";
+name.textContent = conversation.name || "";
+
+const preview = document.createElement("div");
+preview.className = "dtmd-conversation-preview";
+preview.textContent = conversation.lastMessage || "";
+
+info.appendChild(name);
+info.appendChild(preview);
+row.appendChild(info);
+
+const time = document.createElement("span");
+time.className = "dtmd-conversation-time";
+time.textContent = conversation.lastMessageTime || "";
+
+row.appendChild(time);
+
+const unreadCount = Number(conversation.unreadCount);
+
+if (Number.isInteger(unreadCount) && unreadCount > 0) {
+  const unreadBadge = document.createElement("span");
+  unreadBadge.className = "dtmd-unread-count";
+  unreadBadge.textContent = unreadCount > 99 ? "99+" : String(unreadCount);
+
+  row.appendChild(unreadBadge);
+}
+
+dtmdConversations.appendChild(row);
+});
+}
+</script>
+
+</body>
+</html>
