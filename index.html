@@ -1432,7 +1432,7 @@ and (max-width:900px){
 
 </style>
 
-<script src="local-auth.js"></script>
+
 </head>
 
 
@@ -2319,6 +2319,7 @@ and (max-width:900px){
      REGISTER
 ===================================================== -->
 
+<p style="text-align:center;line-height:1.7">سيظهر اسمك واسم المستخدم وصورتك ونبذتك للمسجلين. تبقى بقية بيانات التسجيل خاصة بك. إذا كان حسابك السابق محلياً، أنشئ حساباً هنا أولاً.</p>
 <button
     id="registerButton"
     type="button"
@@ -2432,6 +2433,8 @@ and (max-width:900px){
 
 
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kum.js"></script>
 <script>
 
 /* =========================================================
@@ -4338,31 +4341,23 @@ async function registerAccount(){
 
 
 
-    /* =====================================================
-       AUTH DATA
-       مؤقت للتجربة المحلية فقط
-    ===================================================== */
-
-    if (!globalThis.crypto?.subtle) {
-        alert("افتح التطبيق عبر HTTPS لإنشاء الحساب.");
-        return;
-    }
-    const button = document.getElementById("registerButton");
+    const button=document.getElementById("registerButton");
     if (button.disabled) return;
-    button.disabled = true;
-    try{
-        const auth = await localAuth.create(email,password);
-        localAuth.saveAccount(profile, auth, true);
-    }catch(error){
-        button.disabled = false;
-        alert(
-            "تعذر حفظ الحساب. حاول استخدام صورة أصغر."
-        );
-
+    button.disabled=true;
+    try {
+        if (!await Kum.register(profile,password)) {
+            button.disabled=false;
+            document.getElementById("loginBox").classList.add("active");
+            document.getElementById("loginEmail").value=email;
+            alert("افتح رابط التأكيد في بريدك، ثم ارجع إلى هذا الجهاز وسجّل الدخول لإكمال ملفك.");
+            focusElement("loginPassword");
+            return;
+        }
+    } catch(e) {
+        button.disabled=false;
+        alert(Kum.explain(e));
         return;
     }
-
-
 
     /* =====================================================
        SUCCESS
@@ -4426,98 +4421,16 @@ async function loginAccount(){
         );
 
 
-    let auth =
-        null;
-
-
-    try{
-
-        const saved =
-            localStorage.getItem(
-                "dtmdAuth"
-            );
-
-
-        if(saved){
-
-            auth =
-                JSON.parse(
-                    saved
-                );
-        }
-
-    }catch(error){
-
-        auth =
-            null;
-    }
-
-
-
-    if(!auth){
-
-        message.textContent =
-            "✕ لا يوجد حساب محفوظ. أنشئ حساباً أولاً.";
-
-        message.className =
-            "login-message bad";
-
-        return;
-    }
-
-
-
+    message.textContent="جارٍ تسجيل الدخول…";
     try {
-        if (!email || email.toLowerCase() !== auth.email.toLowerCase() ||
-            !await localAuth.matches(auth, password)) {
-            message.textContent = "✕ البريد الإلكتروني أو كلمة المرور غير صحيحة.";
-            message.className = "login-message bad";
-            return;
-        }
-        if (!auth.hash && globalThis.crypto?.subtle) {
-            localStorage.setItem("dtmdAuth", JSON.stringify(await localAuth.create(auth.email, password)));
-        }
-        localStorage.setItem("dtmdLoggedIn", "true");
-        message.textContent =
-            "✓ تم تسجيل الدخول بنجاح.";
-
-        message.className =
-            "login-message good";
-
-
-        setTimeout(
-            function(){
-
-                window.location.href =
-                    "main.html";
-
-            },
-            600
-        );
-
-    }catch{
-        message.textContent = "تعذّر تسجيل الدخول. تحقق من التخزين واتصال HTTPS.";
-
-        message.className =
-            "login-message bad";
+        await Kum.login(email,password);
+        location.replace("main.html");
+    } catch(e) {
+        message.textContent=Kum.explain(e);
+        message.className="login-message bad";
     }
 }
-
-
-
-/* =========================================================
-   START
-========================================================= */
-
-window.addEventListener(
-    "DOMContentLoaded",
-    function(){
-
-        updateProgress();
-
-    }
-);
-
+window.addEventListener("DOMContentLoaded",updateProgress);
 </script>
 
 

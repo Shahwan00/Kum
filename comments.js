@@ -5,7 +5,7 @@ window.DTMDComments = {
     dialog.dir = "rtl";
     dialog.innerHTML = `
       <button type="button">إغلاق</button>
-      <h3>التعليقات على هذا الجهاز</h3>
+      <h3>التعليقات</h3>
       <section></section>
       <form><input required maxlength="2000" aria-label="نص التعليق" placeholder="اكتب تعليقاً"><button>إضافة</button></form>
       <output role="status"></output>`;
@@ -23,31 +23,29 @@ window.DTMDComments = {
       }
       list.scrollTop = list.scrollHeight;
     }
-    dialog.querySelector("form").onsubmit = event => {
-      event.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
-      const latest = DTMDPosts.getPosts().find(item => String(item.id) === String(post.id));
-      if (!latest) return output.textContent = "لم يعد المنشور متاحاً.";
-      Object.assign(post, latest);
-      try {
-        const author = DTMDPosts.getCurrentReactionUser();
-        if (!author.username) return output.textContent = "سجّل الدخول أولاً.";
-        post.commentList = [...(post.commentList || []), {...author,text,createdAt:Date.now()}];
-        post.comments = (Number(post.comments) || 0) + 1;
-        actions.updateActivity();
-        actions.save();
-      } catch {
-        Object.assign(post, latest, {commentList:latest.commentList || [],comments:latest.comments || 0});
-        output.textContent = "تعذر حفظ التعليق.";
-        return;
-      }
-      input.value = output.textContent = "";
+    async function reload() {
+      const rows=await Kum.result(Kum.table('comments').select('body,kum_profiles(name)',{count:'exact'})
+        .eq('post',post.id).order('created_at',{ascending:false}).limit(100));
+      post.commentList=rows.reverse().map(row=>({text:row.body,fullName:row.kum_profiles.name}));
       render();
-      actions.onChange();
+    }
+    dialog.querySelector("form").onsubmit = async event => {
+      event.preventDefault();
+      const text=input.value.trim();
+      if(!text || input.disabled)return;
+      input.disabled=true;
+      try {
+        await Kum.result(Kum.table('comments').insert({post:post.id,body:text}));
+        input.value=output.textContent="";
+        post.comments++;
+        post.refreshCounts?.();
+        actions.onChange();
+        await reload();
+      }catch(e){output.textContent=Kum.explain(e)}
+      finally{input.disabled=false;input.focus()}
     };
     document.body.append(dialog);
     dialog.showModal();
-    render();
+    reload().catch(e=>output.textContent=Kum.explain(e));
   }
 };

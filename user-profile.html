@@ -171,6 +171,8 @@
 
 <p id="otherProfileStatus" style="display:none;"></p>
   </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kum.js"></script>
 <script>
 async function dtmdLoadOtherProfile() {
   const params = new URLSearchParams(window.location.search);
@@ -179,19 +181,10 @@ async function dtmdLoadOtherProfile() {
   if (!userId) return;
 
   try {
-    const response = await fetch(
-      "/api/users/" + encodeURIComponent(userId),
-      {
-        credentials: "include",
-        headers: {
-          "Accept": "application/json"
-        }
-      }
-    );
-
-    if (!response.ok) return;
-
-    const user = await response.json();
+    await Kum.ready;
+    if(userId===Kum.me.id){location.replace("profile.html");return}
+    const [user]=await Kum.people({id:userId});
+    if(!user)throw new Error();
     const followButton = document.getElementById("otherFollowButton");
 
 if (user.isFollowing === true) {
@@ -224,7 +217,7 @@ document.getElementById("otherPostsCount").textContent =
     }
 
   } catch (error) {
-    // يبقى شكل الصورة الافتراضية حتى يتصل السيرفر
+    document.getElementById("otherProfileName").textContent="تعذّر تحميل الحساب";
   }
 }
 document.getElementById("otherFollowButton")
@@ -245,21 +238,9 @@ const isFollowing = followButton.textContent.trim() === "تتابعه";
 followButton.disabled = true;
 
 try {
-  const response = await fetch(
-    "/api/users/" + encodeURIComponent(userId) + "/follow",
-    {
-      method: isFollowing ? "DELETE" : "POST",
-      credentials: "include",
-      headers: {
-        "Accept": "application/json"
-      }
-    }
-  );
-
-  if (!response.ok) {
-    throw new Error("Follow request failed");
-  }
-
+  await Kum.follow(userId,isFollowing);
+  const count=document.getElementById("otherFollowers");
+  count.textContent=Math.max(0,Number(count.textContent || 0)+(isFollowing?-1:1));
   if (isFollowing) {
     followButton.textContent = "متابعة";
     followButton.style.background = "#00e676";
@@ -273,7 +254,7 @@ try {
   }
 
 } catch (error) {
-  console.error(error);
+  alert(Kum.explain(error));
 } finally {
   followButton.disabled = false;
 }
@@ -294,7 +275,20 @@ try {
   window.location.href =
       "chat.html?id=" + encodeURIComponent(userId);
   });
-dtmdLoadOtherProfile();
+dtmdLoadOtherProfile().then(async()=>{
+ const id=new URLSearchParams(location.search).get("id");
+ if(!id || id===Kum.me?.id)return;
+ try {
+  const posts=await Kum.feed({owner:id});
+  for (const post of posts){
+   const link=document.createElement("a");
+   link.href="main.html?post="+post.id;
+   link.textContent=post.text || (post.mediaType?.startsWith("video")?"فيديو":"صورة");
+   link.style.cssText="display:block;margin:12px;padding:12px;border:1px solid #269767;border-radius:12px;color:inherit;overflow-wrap:anywhere";
+   document.getElementById("otherProfileStatus").parentElement.append(link);
+  }
+ }catch(e){alert(Kum.explain(e))}
+});
 </script>
 </body>
 </html>

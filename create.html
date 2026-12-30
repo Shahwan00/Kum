@@ -7,7 +7,7 @@
 <main>
   <a href="main.html">العودة للرئيسية</a>
   <h1>منشور جديد</h1>
-  <p>يظهر المنشور على هذا الجهاز فقط.</p>
+  <p>يظهر المنشور لجميع المستخدمين المسجّلين. الحد الأقصى للملف 50 ميغابايت.</p>
   <form>
     <textarea aria-label="نص المنشور" rows="6" placeholder="ماذا تريد أن تشارك؟" maxlength="5000"></textarea>
     <label>صورة أو فيديو اختياري<input type="file" accept="image/*,video/*"></label>
@@ -15,28 +15,9 @@
     <output role="status"></output>
   </form>
 </main>
-<script src="posts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kum.js"></script>
 <script>
-function storeMedia(id, blob) {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open("DTMD_Local_DB");
-    req.onupgradeneeded = () => req.result.createObjectStore("media", {keyPath:"id"});
-    req.onerror = () => reject(req.error);
-    req.onsuccess = () => {
-      const db = req.result;
-      try {
-        const tx = db.transaction("media", "readwrite");
-        tx.oncomplete = resolve;
-        tx.onabort = () => reject(tx.error);
-        const store = tx.objectStore("media");
-        if (!blob) store.delete(id);
-        else if (store.keyPath === null) store.put({id,blob}, id);
-        else store.put({id,blob});
-      } catch (error) { reject(error); }
-      finally { db.close(); }
-    };
-  });
-}
 document.querySelector("form").onsubmit = async function(event) {
   event.preventDefault();
   const output = this.querySelector("output");
@@ -47,23 +28,14 @@ document.querySelector("form").onsubmit = async function(event) {
   if (!text && !file) return output.textContent = "اكتب نصاً أو اختر ملفاً.";
   if (file && !/^(image|video)\//.test(file.type)) return output.textContent = "اختر صورة أو فيديو.";
   button.disabled = true;
-  let storedId;
-  try {
-    const {id,username,fullName} = JSON.parse(localStorage.getItem("dtmdProfile") || "{}");
-    if (!username) return output.textContent = "سجّل الدخول أولاً.";
-    const post = {id:crypto.randomUUID(),author:{id,username,fullName},text,
-      createdAt:Date.now(),likes:0,comments:0};
-    if (file) {
-      await storeMedia(post.id,file);
-      storedId = post.mediaId = post.id;
-      post.mediaType = file.type;
-    }
-    DTMDPosts.savePosts([post,...DTMDPosts.getPosts()]);
-    location.replace("main.html?post=" + post.id);
-  } catch {
-    if (storedId) await storeMedia(storedId,null).catch(() => {});
-    output.textContent = "تعذّر حفظ المنشور. تحقق من مساحة التخزين وافتح الموقع عبر HTTPS.";
-  } finally { button.disabled = false; }
+  output.textContent="جارٍ النشر…";
+  try{
+    const post=await Kum.publish(text,file);
+    location.replace("main.html?post="+post.id);
+  }catch(e){
+    output.textContent=Kum.explain(e);
+    button.disabled=false;
+  }
 };
 </script>
 </html>

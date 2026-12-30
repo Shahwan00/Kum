@@ -1221,7 +1221,9 @@ textarea:focus{
     تخطي الآن  
 </button>
 
-</div>  </section>  </main>  <script>  
+</div>  </section>  </main>  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kum.js"></script>
+<script>  
   
 /* ==================================================  
    DTMD HOME PROFILE SETUP  
@@ -1239,45 +1241,8 @@ const STORAGE_KEY = "dtmdProfile";
    قراءة الحساب  
 ========================= */  
   
-function getProfile(){  
-  
-    try{  
-  
-        const saved =  
-            localStorage.getItem(STORAGE_KEY);  
-  
-        if(!saved){  
-            return null;  
-        }  
-  
-        return JSON.parse(saved);  
-  
-    }catch(error){  
-  
-        console.error(error);  
-  
-        return null;  
-    }  
-}  
-  
-  
-/* =========================  
-   حفظ الحساب  
-========================= */  
-  
-function saveProfile(profile){  
-  
-    localStorage.setItem(  
-        STORAGE_KEY,  
-        JSON.stringify(profile)  
-    );  
-}  
-  
-  
-/* =========================  
-   صورة افتراضية  
-========================= */  
-  
+function getProfile(){return Kum.me}
+async function saveProfile(profile){await Kum.save(profile)}
 function defaultAvatar(){  
   
     return "data:image/svg+xml;charset=UTF-8," +  
@@ -1657,7 +1622,7 @@ function showMessage(text,type){
    حفظ والمتابعة  
 ========================= */  
   
-function saveAndContinue(){  
+async function saveAndContinue(){  
   
     const profile =  
         getProfile();  
@@ -1727,7 +1692,7 @@ function saveAndContinue(){
   
     try{  
   
-        saveProfile(profile);  
+        await saveProfile(profile);  
   
         showMessage(  
             "✓ تم حفظ معلوماتك بنجاح",  
@@ -1783,10 +1748,9 @@ function skipHomeInfo(){
   
 document.addEventListener(  
     "DOMContentLoaded",  
-    function(){  
-  
-        const profile =  
-            loadUser();  
+    async function(){
+        await Kum.ready;
+        const profile=loadUser();  
   
   
         if(profile){  

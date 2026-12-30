@@ -1078,9 +1078,11 @@ transform: scale(1);
 }
 </style>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kum.js"></script>
 <script>
-(function () {
-
+(async function () {
+    if (!await Kum.ready) return;
     const list = document.getElementById('dtmdStoriesList');
 
     if (!list) return;
@@ -1388,13 +1390,32 @@ document.addEventListener("DOMContentLoaded", async function () {
     DTMDPosts.visibleIds = ids;
   };
   new MutationObserver(syncEmpty).observe(feed, {childList:true});
-  const posts = DTMDPosts.getPosts();
-  await DTMDPosts.render(feed, posts, { showExpired: true });
+  const more=document.createElement("button");
+  more.textContent="عرض المزيد";
+  more.style.cssText="margin:15px auto 110px;display:block;padding:12px 24px;border-radius:24px";
+  feed.after(more);
+  let offset=0;
+  document.getElementById("feedEmpty").hidden=true;
   const sharedId = new URLSearchParams(location.search).get("post");
-  if (sharedId) {
-    const target = Array.from(feed.children).find(card => card.dataset.postId === sharedId);
-    target?.scrollIntoView({block: "center"});
+  async function loadPage(){
+    more.disabled=true;
+    try {
+      const rows=await Kum.feed({offset});
+      if(!offset && sharedId && !rows.some(p=>p.id===sharedId) && /^[a-f0-9-]{36}$/i.test(sharedId))
+        rows.push(...await Kum.feed({id:sharedId}));
+      const items=new Map(DTMDPosts.items.map(p=>[p.id,p]));
+      for(const row of rows)items.set(row.id,row);
+      DTMDPosts.items=[...items.values()];
+      await DTMDPosts.render(feed,DTMDPosts.items,{showExpired:true});
+      if(!offset && sharedId)Array.from(feed.children).find(c=>c.dataset.postId===sharedId)?.scrollIntoView({block:"center"});
+      syncEmpty();
+      more.style.display=rows.length>=30?"block":"none";
+      offset+=30;
+    } catch(e){more.textContent="إعادة المحاولة";alert(Kum.explain(e))}
+    finally{more.disabled=false}
   }
+  more.onclick=loadPage;
+  await loadPage();
 });
 </script>
   <div class="empty-card" id="feedEmpty">
@@ -1424,7 +1445,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
+  await Kum.ready;
   const profileImage =
     document.getElementById("dtmdStoryProfileImage");
 

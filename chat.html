@@ -2,72 +2,77 @@
 <html lang="ar" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>المحادثة المحلية</title>
+<title>المحادثة</title>
 <link rel="stylesheet" href="local-pages.css">
 <main>
   <a href="messenger.html">الرسائل</a>
   <h1>المحادثة</h1>
-  <p>هذه الرسائل محفوظة على جهازك فقط. الإرسال إلى الطرف الآخر يحتاج إلى خادم.</p>
+  <p>المحادثة بينك وبين هذا المستخدم.</p>
   <section></section>
   <form>
     <textarea rows="3" required maxlength="4000" aria-label="نص الرسالة"></textarea>
-    <button>حفظ محلياً</button>
+    <button>إرسال</button>
     <output role="status"></output>
   </form>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kum.js"></script>
 <script>
 const id = new URLSearchParams(location.search).get("id");
-const key = "dtmd-chat-" + id;
-const form = document.querySelector("form");
-const field = form.querySelector("textarea");
-const output = form.querySelector("output");
-const list = document.querySelector("section");
-function read(key) {
-  const values = JSON.parse(localStorage.getItem(key) || "[]");
-  if (!Array.isArray(values)) throw new Error();
-  return values;
-}
-function render(messages) {
+const form=document.querySelector("form");
+const field=form.querySelector("textarea");
+const output=form.querySelector("output");
+const list=document.querySelector("section");
+const button=form.querySelector("button");
+button.disabled=true;
+let lastId,sequence=0;
+async function refresh(){
+  if(document.hidden)return;
+  const ticket=++sequence;
+  const rows=await Kum.result(Kum.table("messages").select("*")
+    .or("sender.eq."+id+",recipient.eq."+id)
+    .order("created_at",{ascending:false}).limit(100));
+  if(ticket!==sequence || lastId===rows[0]?.id)return;
+  lastId=rows[0]?.id;
   list.replaceChildren();
-  for (const message of messages) {
-    const row = document.createElement("article");
-    row.textContent = message.text;
-    if (message.sharedPostId) {
-      const link = document.createElement("a");
-      link.href = "main.html?post=" + encodeURIComponent(message.sharedPostId);
-      link.textContent = "فتح المنشور";
+  for(const item of rows.reverse()){
+    const row=document.createElement("article");
+    row.textContent=item.body;
+    if(item.sender===Kum.me.id)row.style.background="#196347";
+    else row.style.marginInlineStart="auto";
+    row.style.width="85%";
+    if(item.shared){
+      const link=document.createElement("a");
+      link.href="main.html?post="+encodeURIComponent(item.shared);
+      link.textContent="فتح المنشور";
       row.append(document.createElement("br"),link);
     }
     list.append(row);
   }
+  form.scrollIntoView({block:"nearest"});
 }
-try {
-  if (!id) throw new Error();
-  const contact = read("dtmdShareContacts").find(item => String(item.id) === id);
-  document.querySelector("h1").textContent = contact?.name || id;
-  render(read(key));
-} catch {
-  form.querySelector("button").disabled = true;
-  output.textContent = "تعذّر فتح المحادثة.";
-}
-form.onsubmit = event => {
+form.onsubmit=async event=>{
   event.preventDefault();
-  const text = field.value.trim();
-  if (!text || !id) return;
+  const text=field.value.trim();
+  if(!text || button.disabled)return;
+  button.disabled=true;
   try {
-    const contacts = read("dtmdShareContacts");
-    const messages = read(key);
-    const sentAt = new Date().toISOString();
-    messages.push({text,sentAt});
-    localStorage.setItem(key,JSON.stringify(messages));
-    field.value = "";
-    render(messages);
-    const contact = contacts.find(item => String(item.id) === id) || {id,name:id};
-    Object.assign(contact,{lastMessage:text.slice(0,100),lastMessageAt:sentAt});
-    if (!contacts.includes(contact)) contacts.push(contact);
-    localStorage.setItem("dtmdShareContacts",JSON.stringify(contacts));
-    output.textContent = "تم الحفظ على الجهاز.";
-  } catch { output.textContent = "تعذّر إكمال الحفظ."; }
+    await Kum.send(id,text);
+    field.value=output.textContent="";
+    await refresh();
+  } catch(e){output.textContent=Kum.explain(e)}
+  finally{button.disabled=false}
 };
+(async()=>{
+ try{
+  await Kum.ready;
+  if(!id || !/^[0-9a-f-]{36}$/i.test(id) || id===Kum.me.id)throw new Error();
+  const [user]=await Kum.people({id});
+  document.querySelector("h1").textContent=user.fullName;
+  await refresh();
+  button.disabled=false;
+  setInterval(()=>refresh().catch(e=>output.textContent=Kum.explain(e)),5000);
+ }catch(e){output.textContent="تعذّر فتح المحادثة."}
+})();
 </script>
 </html>

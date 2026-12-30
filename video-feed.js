@@ -196,11 +196,7 @@ followButton.addEventListener("click", async event => {
   const following = Boolean(author.isFollowing);
   followButton.disabled = true;
   try {
-    const response = await fetch("/api/users/" + encodeURIComponent(id) + "/follow", {
-      method: following ? "DELETE" : "POST", credentials: "include",
-      headers: {Accept: "application/json"}
-    });
-    if (!response.ok) throw new Error();
+    await Kum.follow(id,following);
     for (const video of this.videos) {
       const other = video.author;
       if ((other?.id || other?.userId || other?.username) === id) other.isFollowing = !following;
@@ -318,7 +314,7 @@ shareButton.addEventListener("click", event => {
 });
 videoActions.append(heartButton, commentButton, shareButton);
 overlay.appendChild(videoActions);
-heartButton.addEventListener("click", (event) => {
+heartButton.addEventListener("click", async (event) => {
   event.stopPropagation();
 
   const post = this.videos[this.currentIndex];
@@ -339,20 +335,14 @@ const alreadyLiked = DTMDPosts.getReactions(post).some(
   item => item.username === user.username
 );
 
-post.likedByMe = !alreadyLiked;
-post.myReaction = alreadyLiked ? null : "❤️";
-
+if(heartButton.disabled)return;
+heartButton.disabled=true;
 try {
-  if (alreadyLiked) {
-    DTMDPosts.removeUserReaction(post);
-  } else {
-    DTMDPosts.saveUserReaction(post, "❤️");
-  }
-} catch (error) {
-  Object.assign(post, savedPost);
-  console.error(error);
-  return;
-}
+  await Kum.react(post,alreadyLiked?null:"❤️");
+  post.refreshCounts?.();
+  if (this.videos[this.currentIndex]!==post) return;
+} catch(e){alert(Kum.explain(e));return}
+finally{heartButton.disabled=false}
 
 if (this.likesCount) {
   this.likesCount.textContent = post.likes || 0;
@@ -377,7 +367,7 @@ commentButton.addEventListener("click", (event) => {
 
   DTMDComments.open(post, {
     updateActivity: () => DTMDPosts.updateActivity(post),
-    save: () => DTMDPosts.updateSavedPost(post),
+
     onChange: () => {
   if (this.commentsCount) {
     this.commentsCount.textContent = post.comments || 0;

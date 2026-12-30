@@ -200,7 +200,7 @@ body {
 
 <body>
 
-<iframe class="home-background" src="main.html"></iframe>
+<iframe class="home-background" src="about:blank" style="display:none"></iframe>
 
 <div class="overlay">
   <div class="search-window">
@@ -236,6 +236,8 @@ body {
 
   </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kum.js"></script>
 <script>
 function dtmdCreateUserCard(user) {
   const card = document.createElement("div");
@@ -317,20 +319,7 @@ followButton.addEventListener("click", async function () {
   followButton.disabled = true;
 
   try {
-    const response = await fetch(
-      "/api/users/" + encodeURIComponent(user.id) + "/follow",
-      {
-        method: alreadyFollowing ? "DELETE" : "POST",
-        credentials: "include",
-        headers: {
-          "Accept": "application/json"
-        }
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error("Follow failed");
-    }
+    await Kum.follow(user.id,alreadyFollowing);
 if (alreadyFollowing) {
   followButton.textContent = "متابعة";
   followButton.classList.remove("following");
@@ -340,7 +329,7 @@ if (alreadyFollowing) {
 }
 
   } catch (error) {
-    alert("المتابعة غير متاحة حتى يتم ربط السيرفر ❤️");
+    alert("تعذّر تحديث المتابعة.");
   } finally {
     followButton.disabled = false;
   }
@@ -373,20 +362,8 @@ dtmdSearchInput.addEventListener("input", function () {
 
   dtmdSearchTimer = setTimeout(async function () {
     try {
-      const response = await fetch(
-        "/api/users/search?q=" + encodeURIComponent(query),
-        {credentials: "include", headers: {Accept: "application/json"}}
-      );
-
-      if (!response.ok) throw new Error("Search unavailable");
-
-      const data = await response.json();
-      const users = Array.isArray(data) ? data : data.users;
-
-      if (!Array.isArray(users)) {
-        throw new Error("Invalid search response");
-      }
-
+      await Kum.ready;
+      const users=await Kum.people({query});
       if (dtmdSearchInput.value.trim() !== query) return;
 
       dtmdUsersList.replaceChildren();

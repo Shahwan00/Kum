@@ -452,57 +452,8 @@ document.addEventListener("click", event => {
   },
 
   // قراءة المنشورات
-  getPosts() {
-    try {
-      const posts = JSON.parse(localStorage.getItem("dtmdPosts") || "[]");
-      return Array.isArray(posts) ? posts : [];
-    } catch {
-      return [];
-    }
-  },
-// حفظ المنشورات والتعليقات والردود والملصقات
-savePosts(posts) {
-  try {
-    const data = JSON.stringify(posts);
-
-    localStorage.setItem("dtmdPosts", data);
-
-    const savedData = localStorage.getItem("dtmdPosts");
-
-    if (savedData !== data) {
-      throw new Error("لم يتم تأكيد حفظ المنشورات");
-    }
-
-    try {
-      const profile = JSON.parse(
-        localStorage.getItem("dtmdProfile") || "{}"
-      );
-
-      if (Array.isArray(profile.posts)) {
-        profile.posts = profile.posts.map(oldPost => {
-          const updated = posts.find(
-            p => String(p.id) === String(oldPost.id)
-          );
-
-          return updated || oldPost;
-        });
-
-        localStorage.setItem(
-          "dtmdProfile",
-          JSON.stringify(profile)
-        );
-      }
-    } catch (error) {
-      console.error("خطأ في مزامنة البروفايل:", error);
-    }
-
-    return true;
-
-  } catch (error) {
-    console.error("فشل حفظ المنشور:", error);
-    throw error;
-  }
-},
+  items: [],
+  getPosts() {return this.items;},
   // آخر نشاط للمنشور
   lastActivity(post) {
     return Number(
@@ -603,28 +554,6 @@ savePosts(posts) {
 
 // حفظ تحديثات المنشور
 
-updateSavedPost(post) {
-if (!post || !post.id) {
-console.error("لا يمكن حفظ المنشور: المعرّف غير موجود");
-return;
-}
-
-const posts = this.getPosts();
-
-const index = posts.findIndex(
-item => String(item.id) === String(post.id)
-);
-
-if (index === -1) {
-posts.push(post);
-} else {
-posts[index] = post;
-}
-
-this.savePosts(posts);
-},
-// سجل تفاعلات المستخدمين الحقيقيين لكل منشور
-
 getCurrentReactionUser() {
   const profile = JSON.parse(
     localStorage.getItem("dtmdProfile") || "{}"
@@ -643,81 +572,7 @@ getReactions(post) {
   return post.reactions;
 },
 
-saveUserReaction(post, emoji) {
-  const user = this.getCurrentReactionUser();
-
-  if (!user.username) {
-    alert("يرجى تسجيل الدخول أولاً");
-    return false;
-  }
-
-  const reactions = this.getReactions(post);
-
-  const index = reactions.findIndex(
-    item => item.username === user.username
-  );
-
-  const reaction = {
-  username: user.username,
-  fullName: user.fullName,
-  emoji: emoji,
-  reactedAt: index !== -1 && reactions[index].reactedAt
-    ? reactions[index].reactedAt
-    : Date.now()
-};
-
-  if (index === -1) {
-    reactions.push(reaction);
-  } else {
-    reactions[index] = reaction;
-  }
-
-  if (post.reactionBaseLikes === undefined) {
-  post.reactionBaseLikes = Math.max(
-    0,
-    Number(post.likes || 0) - (index === -1 ? reactions.length - 1 : reactions.length)
-  );
-}
-
-post.likes = post.reactionBaseLikes + reactions.length;
-  this.updateActivity(post);
-  this.updateSavedPost(post);
-
-  return true;
-},
-
-
-
-removeUserReaction(post) {
-  const user = this.getCurrentReactionUser();
-
-  if (!user.username) {
-    alert("يرجى تسجيل الدخول أولاً");
-    return false;
-  }
-
-  const reactions = this.getReactions(post);
-if (post.reactionBaseLikes === undefined) {
-  post.reactionBaseLikes = Math.max(
-    0,
-    Number(post.likes || 0) - reactions.length
-  );
-}
-  post.reactions = reactions.filter(
-    item => item.username !== user.username
-  );
-
-  post.likes = Math.max(
-  0,
-  Number(post.reactionBaseLikes || 0) + post.reactions.length
-);
-  this.updateActivity(post);
-  this.updateSavedPost(post);
-
-  return true;
-},
-// نافذة مشاركة المنشور
-openShareSheet(post) {
+async openShareSheet(post) {
   document.querySelector(".dtmd-share-overlay")?.remove();
 
   const overlay = document.createElement("div");
@@ -858,15 +713,7 @@ contactsList.style.cssText = `
 `;
 
 let shareContacts = [];
-
-try {
-  shareContacts = JSON.parse(
-    localStorage.getItem("dtmdShareContacts") || "[]"
-  );
-} catch {
-  shareContacts = [];
-}
-
+try {shareContacts=await Kum.inbox()} catch(e){alert(Kum.explain(e))}
 function renderShareContacts(search = "") {
   contactsList.innerHTML = "";
 
@@ -949,7 +796,7 @@ function renderShareContacts(search = "") {
 
     person.append(avatar, label);
 
-person.addEventListener("click", () => {
+person.addEventListener("click", async () => {
 
   function showShareToast(message) {
     document.getElementById("dtmdShareToast")?.remove();
@@ -991,35 +838,10 @@ person.addEventListener("click", () => {
   }
 
   try {
-    const storageKey = "dtmd-chat-" + chatId;
-
-    const messages = JSON.parse(
-      localStorage.getItem(storageKey) || "[]"
-    );
-
-    const postLink = new URL("main.html", location.href);
-
-    postLink.searchParams.set("post", String(post.id));
-
-    messages.push({
-      text:
-        "🔗 منشور من DTMD\n" +
-        (post.text || "شاهد هذا المنشور") +
-        "\n" + postLink.href,
-
-      sentAt: new Date().toISOString(),
-
-      sharedPostId: String(post.id)
-    });
-
-    localStorage.setItem(
-      storageKey,
-      JSON.stringify(messages)
-    );
-
+    await Kum.send(chatId, (post.text || "شاهد هذا المنشور").slice(0,3900),post.id);
     overlay.remove();
 
-    showShareToast("تم الحفظ في المحادثة ✓");
+    showShareToast("تم الإرسال ✓");
 
   } catch (error) {
     console.error(error);
@@ -1531,21 +1353,6 @@ sheet.append(title, closeButton, reactionCounts, usersList);
   document.body.appendChild(overlay);
 },
 // تحديث عدد الإعجابات
-changeLike(post, liked) {
-const currentLikes = Number(post.likes || 0);
-
-post.likes = Math.max(
-0,
-currentLikes + (liked ? 1 : -1)
-);
-
-this.updateActivity(post);
-this.updateSavedPost(post);
-},
-
-
-
-
 // نافذة عرض الفيديوهات مثل TikTok
 async openVideoFeed(startPost) {
   const system = this;
@@ -2144,23 +1951,25 @@ if (savedReaction) {
       button.className = "dtmd-reaction";
       button.textContent = emoji;
 
-      button.addEventListener("click", () => {
-        const wasLiked = Boolean(post.likedByMe);
-        post.myReaction = emoji;
-        post.likedByMe = true;
-        reactions.classList.remove("show");
-        likeButton.textContent = emoji + " أعجبني";
-        likeButton.classList.add("active");
-        this.saveUserReaction(post, emoji);
-        refreshCounts();
-      });
+      button.addEventListener("click", () => applyReaction(emoji));
 
       reactions.appendChild(button);
     });
 
     card.appendChild(reactions);
 
+    async function applyReaction(emoji) {
+      if(likeButton.disabled)return;
+      likeButton.disabled=true;
+      reactions.classList.remove("show");
+      try {await Kum.react(post,emoji);refreshCounts()}
+      catch(e){alert(Kum.explain(e))}
+      finally{likeButton.disabled=false}
+    }
+    post.refreshCounts=refreshCounts;
     function refreshCounts() {
+      likeButton.textContent=post.myReaction ? post.myReaction+" أعجبني" : "💚 إعجاب";
+      likeButton.classList.toggle("active",!!post.myReaction);
       likesCount.textContent =
         "❤️ " + Number(post.likes || 0) + " إعجاب";
 
@@ -2189,25 +1998,7 @@ if (savedReaction) {
         return;
       }
 
-      const newState = !post.likedByMe;
-      post.likedByMe = newState;
-
-      if (newState) {
-        post.myReaction = "❤️";
-        likeButton.textContent = "❤️ أعجبني";
-        likeButton.classList.add("active");
-      } else {
-        post.myReaction = null;
-        likeButton.textContent = "💚 إعجاب";
-        likeButton.classList.remove("active");
-      }
-
-      if (newState) {
-  this.saveUserReaction(post, "❤️");
-} else {
-  this.removeUserReaction(post);
-}
-      refreshCounts();
+      applyReaction(post.likedByMe ? null : "❤️");
     });
 
 // التعليقات - فتح النافذة المنفصلة
@@ -2227,7 +2018,7 @@ commentButton.addEventListener("click", () => {
   if (window.DTMDComments) {
     window.DTMDComments.open(post, {
       updateActivity: () => this.updateActivity(post),
-      save: () => this.updateSavedPost(post),
+
       onChange: refreshCounts
     });
   } else {
@@ -2300,15 +2091,7 @@ moreMenu.appendChild(closeMenuButton);
 
 const currentUsername = currentProfile.username || "guest";
 
-const oldProfilePosts = Array.isArray(currentProfile.posts)
-  ? currentProfile.posts
-  : [];
-
-const isMyPost =
-  (currentProfile.username && post.author?.username === currentUsername) ||
-  oldProfilePosts.some(
-    oldPost => String(oldPost.id) === String(post.id)
-  );
+const isMyPost = post.author?.id === Kum.me.id;
 const menuOptions = [
   "⭐ مهتم",
   "🚫 غير مهتم",
@@ -2327,7 +2110,7 @@ menuOptions.forEach(option => {
   item.type = "button";
   item.textContent = option;
 
-  item.addEventListener("click", () => {
+  item.addEventListener("click", async () => {
     moreMenu.classList.remove("show");
 
 
@@ -2344,28 +2127,8 @@ menuOptions.forEach(option => {
 
       const postId = String(post.id);
 
-      // حذف المنشور من الصفحة الرئيسية
-      const allPosts = this.getPosts();
-      this.savePosts(
-        allPosts.filter(p => String(p.id) !== postId)
-      );
-
-      // حذفه من منشورات البروفايل
-      const savedProfile = JSON.parse(
-        localStorage.getItem("dtmdProfile") || "{}"
-      );
-
-      if (Array.isArray(savedProfile.posts)) {
-        savedProfile.posts = savedProfile.posts.filter(
-          p => String(p.id) !== postId
-        );
-
-        localStorage.setItem(
-          "dtmdProfile",
-          JSON.stringify(savedProfile)
-        );
-      }
-
+      try {await Kum.remove(post)} catch(e){alert(Kum.explain(e));return}
+      this.items=this.items.filter(p=>p.id!==postId);
       card.remove();
       alert("تم حذف المنشور بنجاح");
       return;

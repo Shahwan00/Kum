@@ -267,6 +267,8 @@
          aria-label="قائمة المحادثات"
          aria-live="polite">
 </section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kum.js"></script>
 <script>
   const dtmdConversations = document.getElementById("dtmdConversations");
 const dtmdChatSearch = document.getElementById("dtmdChatSearch");
@@ -286,15 +288,6 @@ dtmdChatSearch.addEventListener("input", () => {
   }
 
   dtmdAllConversations = [...conversations];
-
-try {
-  localStorage.setItem(
-    "dtmdShareContacts",
-    JSON.stringify(conversations)
-  );
-} catch (error) {
-  console.error("خطأ في حفظ قائمة المحادثات:", error);
-}
 
 const searchText = dtmdChatSearch.value.trim().toLocaleLowerCase("ar");
 
@@ -392,11 +385,16 @@ if (Number.isInteger(unreadCount) && unreadCount > 0) {
 dtmdConversations.appendChild(row);
 });
 }
-try {
-  dtmdShowConversations(JSON.parse(localStorage.getItem("dtmdShareContacts") || "[]"));
-} catch {
-  dtmdConversations.textContent = "تعذّرت قراءة المحادثات.";
+async function refreshInbox(){
+ if(document.hidden)return;
+ try{
+  const rows=await Kum.inbox();
+  dtmdShowConversations(rows);
+  if(!rows.length)dtmdConversations.textContent="ابدأ محادثة من صفحة المستخدم.";
+ }catch(e){dtmdConversations.textContent=Kum.explain(e)}
 }
+refreshInbox();
+setInterval(refreshInbox,15000);
 </script>
 
 </body>

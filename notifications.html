@@ -7,6 +7,7 @@
   <title>الإشعارات - DTMD</title>
 <link rel="stylesheet" href="screen-control.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kum.js"></script>
 
   <style>
     * {
@@ -167,7 +168,7 @@
   </header>
 
   <main class="container">
-    <h2 class="section-title">طلبات الصداقة</h2>
+    <h2 class="section-title">المتابعون الجدد</h2>
     <div id="requests" class="status">
       جارٍ تجهيز الاتصال بقاعدة البيانات...
     </div>
@@ -179,13 +180,6 @@
   </main>
 
   <script>
-    /*
-      سنضع إعدادات مشروع Supabase هنا في الخطوة القادمة.
-      لا تضع مفتاح service_role في هذا الملف.
-    */
-    const SUPABASE_URL = "";
-    const SUPABASE_ANON_KEY = "";
-
     const requestsBox = document.getElementById("requests");
     const notificationsBox = document.getElementById("notifications");
 
@@ -256,57 +250,35 @@
       return { card, content };
     }
 
-    async function startNotifications() {
-      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-        showMessage(
-          requestsBox,
-          "الصفحة جاهزة. الخطوة التالية: إضافة إعدادات Supabase وتجهيز جداول المستخدمين وطلبات الصداقة."
-        );
-
-        showMessage(
-          notificationsBox,
-          "لا توجد بيانات محمّلة بعد. لن نعرض أسماء وهمية."
-        );
-        return;
+    async function startNotifications(){
+      const me=await Kum.ready;
+      const recent=q=>Kum.result(q.order("created_at",{ascending:false}).limit(25));
+      const [followers,reactions,comments]=await Promise.all([
+        recent(Kum.table("follows").select("follower,created_at").eq("target",me.id)),
+        ...["reactions","comments"].map(t=>recent(Kum.table(t)
+          .select("author,created_at,post,kum_posts!inner(author)").eq("kum_posts.author",me.id).neq("author",me.id)))
+      ]);
+      const events=[...reactions.map(r=>({...r,label:"تفاعل مع منشورك"})),...comments.map(r=>({...r,label:"علّق على منشورك"}))]
+        .sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at));
+      const ids=[...new Set([...followers.map(f=>f.follower),...events.map(r=>r.author)])];
+      const users=ids.length?await Kum.people({ids}):[];
+      function display(box,items){
+        box.replaceChildren();
+        if(!items.length)return showMessage(box,"لا توجد إشعارات حالياً.");
+        for(const row of items){
+          const id=row.follower||row.author;
+          const user=users.find(u=>u.id===id);
+          const {card,content}=makeNotice(id,user?.fullName,user?.avatarUrl,row.label||"بدأ بمتابعتك",row.created_at);
+          if(row.post)content.append(makeButton("فتح المنشور","",()=>location.href="main.html?post="+row.post));
+          box.append(card);
+        }
       }
-
-      if (!window.supabase) {
-        showMessage(requestsBox, "تعذر تحميل مكتبة Supabase.");
-        return;
-      }
-
-      const db = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_ANON_KEY
-      );
-
-      const { data: authData, error: authError } =
-        await db.auth.getUser();
-
-      if (authError || !authData.user) {
-        showMessage(requestsBox, "سجّل الدخول إلى DTMD لعرض إشعاراتك.");
-        showMessage(notificationsBox, "يرجى تسجيل الدخول أولًا.");
-        return;
-      }
-
-      /*
-        لن نستعلم عن الجداول قبل معرفة أسمائها وأعمدتها.
-        سنربطها هنا بعد تجهيز قاعدة بياناتك.
-      */
-      showMessage(
-        requestsBox,
-        "تم التحقق من تسجيل الدخول. نحتاج الآن إلى تجهيز جداول الإشعارات وطلبات الصداقة."
-      );
-
-      showMessage(
-        notificationsBox,
-        "تم الاتصال بالحساب. ستظهر الإشعارات بعد ربط الجداول."
-      );
+      display(requestsBox,followers);
+      display(notificationsBox,events);
     }
-
-    startNotifications().catch(error => {
-      console.error(error);
-      showMessage(requestsBox, "حدث خطأ أثناء الاتصال. تحقق من إعدادات Supabase.");
+    startNotifications().catch(e=>{
+      showMessage(requestsBox,Kum.explain(e));
+      showMessage(notificationsBox,Kum.explain(e));
     });
   </script>
 </body>

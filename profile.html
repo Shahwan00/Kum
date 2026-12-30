@@ -218,7 +218,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
  .value{max-width:100%;text-align:right}.avatar-change{font-size:9px}
 }
 </style>
-<script src="local-auth.js"></script>
+
 </head>
 <body>
 
@@ -361,6 +361,8 @@ button:disabled{cursor:not-allowed;opacity:.55}
 
 <div id="toast" class="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kum.js"></script>
 <script>
 const KEY="dtmdProfile";
 let profile;
@@ -377,12 +379,13 @@ function defaults(){
  };
 }
 
-function load(){
- try{
-  profile=JSON.parse(localStorage.getItem(KEY))||defaults();
- }catch(e){profile=defaults()}
- delete profile.password;
- normalize(); render();
+async function load(){
+ try {
+  const account=await Kum.ready;
+  if(!account)return;
+  profile={...account,posts:await Kum.feed({owner:account.id})};
+  normalize();render();
+ } catch(e){toast(Kum.explain(e))}
 }
 
 function normalize(){
@@ -392,35 +395,13 @@ function normalize(){
  });
  if(!Array.isArray(profile.posts)) profile.posts=[];
 
-try {
-  const allPosts = JSON.parse(
-    localStorage.getItem("dtmdPosts") || "[]"
-  );
-
-  const myPosts = allPosts.filter(post =>
-    post.author?.username &&
-    post.author.username === profile.username
-  );
-
-  const mergedPosts = new Map(
-    profile.posts.map(post => [String(post.id), post])
-  );
-
-  myPosts.forEach(post => {
-    mergedPosts.set(String(post.id), post);
-  });
-
-  profile.posts = Array.from(mergedPosts.values())
-    .sort((a, b) => Number(b.createdAt || 0) -
-                    Number(a.createdAt || 0));
-
-} catch (error) {
-  console.error("خطأ في مزامنة المنشورات:", error);
-}
  profile.motherTongue="Ezidisch";
 }
 
-function save(){localStorage.setItem(KEY,JSON.stringify(profile))}
+async function save(){
+ const updated=await Kum.save(profile);
+ Object.assign(profile,updated);
+}
 
 function avatar(){
  return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(`
@@ -439,7 +420,7 @@ function render(){
  document.getElementById("profileBio").textContent=profile.bio||"";
  document.getElementById("followers").textContent=fmt(profile.followersCount);
  document.getElementById("following").textContent=fmt(profile.followingCount);
- document.getElementById("postCount").textContent=fmt(profile.posts.length);
+ document.getElementById("postCount").textContent=fmt(profile.postsCount??profile.posts.length);
  renderPosts();renderInfo();updateToggle();
 }
 
@@ -598,7 +579,7 @@ function updateMaritalControl(){
  }
 }
 
-function saveProfile(){
+async function saveProfile(){
  const newMarital=document.getElementById("eMarital").value;
  const changed=newMarital!==profile.maritalStatus;
  const last=Number(profile.maritalStatusChangedAt||0);
@@ -621,9 +602,12 @@ function saveProfile(){
  profile.motherTongue="Ezidisch";
  if(changed){profile.maritalStatus=newMarital;profile.maritalStatusChangedAt=Date.now()}
  try {
-  const auth=JSON.parse(localStorage.getItem("dtmdAuth"));
-  localAuth.saveAccount(profile, auth && {...auth,email});
- } catch { profile=previous; toast("تعذر حفظ البيانات");return }
+  if(email!==Kum.me.email){
+   await Kum.result(Kum.db.auth.updateUser({email}));
+   alert("راجع بريدك لتأكيد التغيير.");
+  }
+  await save();
+ } catch(e) {profile=previous;toast(Kum.explain(e));return}
  render();closeEdit();showInfo();toast("✓ تم حفظ التغييرات");
 }
 
@@ -638,7 +622,12 @@ function changeProfileImage(e){
  if(!f.type.startsWith("image/")){toast("اختر صورة فقط");return}
  if(f.size>5*1024*1024){toast("حجم الصورة يجب أن يكون أقل من 5MB");return}
  const rd=new FileReader();
- rd.onload=ev=>{profile.profileImage=ev.target.result;profile.profileImageChangedAt=Date.now();save();render();toast("🖼️ تم تغيير صورة البروفايل. يمكنك تغييرها بعد 7 أيام.")};
+ rd.onload=async ev=>{
+  const previous={...profile};
+  profile.profileImage=ev.target.result;profile.profileImageChangedAt=Date.now();
+  try{await save();render();toast("تم تغيير الصورة")}
+  catch(error){profile=previous;toast(Kum.explain(error))}
+ };
  rd.readAsDataURL(f);e.target.value="";
 }
 
@@ -656,8 +645,8 @@ function openSettings(){document.getElementById("settingsModal").classList.add("
 function closeSettings(){document.getElementById("settingsModal").classList.remove("active");document.body.style.overflow=""}
 function outsideSettings(e){if(e.target.id==="settingsModal")closeSettings()}
 
-function toggleFriends(e){
- e.stopPropagation();profile.friendsVisible=!profile.friendsVisible;save();updateToggle();
+async function toggleFriends(e){
+ e.stopPropagation();profile.friendsVisible=!profile.friendsVisible;try{await save()}catch(error){profile.friendsVisible=!profile.friendsVisible;toast(Kum.explain(error));return}updateToggle();
  toast(profile.friendsVisible?"👥 الأصدقاء ظاهرون":"🔒 الأصدقاء مخفيون");
 }
 function updateToggle(){
@@ -667,17 +656,17 @@ function updateToggle(){
 
 async function changePassword(){
  try {
- const auth = JSON.parse(localStorage.getItem("dtmdAuth"));
+
  closeSettings();
  const old=prompt("أدخل كلمة المرور الحالية:");
  if(old===null)return;
- if(!auth || !await localAuth.matches(auth,old)){toast("كلمة المرور الحالية غير صحيحة");return}
+ if((await Kum.db.auth.signInWithPassword({email:Kum.me.email,password:old})).error){toast("كلمة المرور الحالية غير صحيحة");return}
  const n=prompt("كلمة المرور الجديدة:");
  if(n===null)return;
  if(n.length<6){toast("كلمة المرور 6 أحرف على الأقل");return}
  const c=prompt("أعد كتابة كلمة المرور:");
  if(n!==c){toast("كلمتا المرور غير متطابقتين");return}
- localStorage.setItem("dtmdAuth",JSON.stringify(await localAuth.create(auth.email,n)));
+ await Kum.result(Kum.db.auth.updateUser({password:n}));
  toast("🔐 تم تغيير كلمة المرور");
  } catch {toast("تعذر تغيير كلمة المرور على هذا الجهاز")}
 }
@@ -698,7 +687,7 @@ function openPostMenu(button,index){
 
 
 
-function deletePostFromMenu(index){
+async function deletePostFromMenu(index){
  const pop=document.querySelector(".post-actions-popover");
  if(pop)pop.remove();
 
@@ -714,19 +703,9 @@ function deletePostFromMenu(index){
 
  // حذف المنشور من القائمة الرئيسية
  try{
-  const posts=JSON.parse(localStorage.getItem("dtmdPosts")||"[]");
-  const updatedPosts=posts.filter(
-   p=>String(p.id)!==String(post.id)
-  );
-
-  localStorage.setItem("dtmdPosts",JSON.stringify(updatedPosts));
-
-  // حذف المنشور من البروفايل
-  profile.posts=profile.posts.filter(
-   p=>String(p.id)!==String(post.id)
-  );
-
-  save();
+  await Kum.remove(post);
+  profile.posts.splice(index,1);
+  profile.postsCount=Math.max(0,profile.postsCount-1);
   render();
   toast("🗑️ تم حذف المنشور من البروفايل والصفحة الرئيسية");
  }catch(error){
@@ -752,7 +731,12 @@ function closeViewer(e){
 }
 
 function goHome(){window.location.href="main.html"}
-function logout(){if(confirm("هل تريد تسجيل الخروج؟")){localStorage.removeItem("dtmdLoggedIn");location.replace("index.html")}}
+async function logout(){
+ if(confirm("هل تريد تسجيل الخروج؟")){
+  try{await Kum.result(Kum.db.auth.signOut({scope:"local"}));location.replace("index.html")}
+  catch(e){toast(Kum.explain(e))}
+ }
+}
 
 function fmt(n){
  n=Number(n)||0;
